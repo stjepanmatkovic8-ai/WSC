@@ -161,7 +161,6 @@ const BRANDS=[
   {id:'fischer',name:'Fischer',bonus:{DH:1,AC:1},desc:'+1 DH & +1 AC pri potpisu i svake sezone rasta'}
 ];
 
-// Stvarne povijesne legende u mirovini (zaključno s prosincem 2026.)
 const LEGENDS=[
   {n:'Ingemar Stenmark',c:'SWE',w:86,dw:{SL:40,GS:46,SG:0,DH:0,AC:0},g:{OV:3,SL:8,GS:8,SG:0,DH:0,AC:0},og:2,os:0,ob:1,wg:3,ws:1,wb:0},
   {n:'Marcel Hirscher',c:'AUT',w:67,dw:{SL:32,GS:31,SG:1,DH:0,AC:0},g:{OV:8,SL:6,GS:6,SG:0,DH:0,AC:0},og:2,os:1,ob:0,wg:7,ws:4,wb:0},
@@ -185,7 +184,6 @@ const LEGENDS=[
   {n:'Bernhard Russi',c:'SUI',w:10,dw:{SL:0,GS:1,SG:0,DH:9,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:2,AC:0},og:1,os:1,ob:0,wg:2,ws:0,wb:0}
 ];
 
-// Stvarni početni podaci aktivnih zvijezda do prosinca 2026. (pribraja se sve iz igre)
 const ACTIVE_HIST={
   'Marco Odermatt':{w:56,dw:{SL:0,GS:30,SG:17,DH:9,AC:0},g:{OV:5,SL:0,GS:5,SG:4,DH:3,AC:0},og:2,os:1,ob:0,wg:3,ws:0,wb:0},
   'Henrik Kristoffersen':{w:34,dw:{SL:26,GS:8,SG:0,DH:0,AC:0},g:{OV:0,SL:4,GS:1,SG:0,DH:0,AC:0},og:0,os:1,ob:2,wg:2,ws:1,wb:0},
@@ -209,7 +207,6 @@ const ACTIVE_HIST={
   'Raphael Haaser':{w:2,dw:{SL:0,GS:1,SG:1,DH:0,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:0,AC:0},og:0,os:0,ob:0,wg:1,ws:1,wb:1}
 };
 
-// 132 stvarna skijaša iz 32 države (svaka disciplina 55-75+ natjecatelja, AC 45+)
 const INIT_SKIERS=[
   ['Marco Odermatt','SUI',29,{SL:56,GS:99,SG:98,DH:97,AC:86}],
   ['Henrik Kristoffersen','NOR',32,{SL:96,GS:94,SG:55,DH:45,AC:80}],
@@ -559,7 +556,6 @@ function migrateSave(){
     if(!s.majLog)s.majLog=[];
     if(!s.bestRes)s.bestRes={SL:999,GS:999,SG:999,DH:999,AC:999,OV:999,MAJ:999};
     if(!s.diary)s.diary=[];
-    // Ukloni duple Rookie unose ako postoje u starom sejvu
     let rkSeen=false;
     s.diary=s.diary.filter(x=>{
       if(x.k&&x.k.startsWith('rookie')){
@@ -569,24 +565,15 @@ function migrateSave(){
       return true;
     });
   });
-  // Popravi kontrast na starim vijestima
-  if(D.news){
-    D.news.forEach(n=>{
-      if(typeof n==='string'){
-        let w=n.includes('DNF')||n.includes('globus')||n.includes('Rookie')||n.includes('sponzor');
-        return;
-      }
-    });
-  }
 }
 
 function save(){
-  try{localStorage.setItem('fis_wc_career_v18',JSON.stringify(D));}catch(e){}
+  try{localStorage.setItem('fis_wc_career_v19',JSON.stringify(D));}catch(e){}
   updateHeader();
 }
 
 function load(){
-  let raw=localStorage.getItem('fis_wc_career_v18')||localStorage.getItem('fis_wc_career_v17')||localStorage.getItem('fis_wc_career_save');
+  let raw=localStorage.getItem('fis_wc_career_v19')||localStorage.getItem('fis_wc_career_v18')||localStorage.getItem('fis_wc_career_v17')||localStorage.getItem('fis_wc_career_save');
   if(raw){
     try{D=JSON.parse(raw);migrateSave();}catch(e){D=null;}
   }
@@ -625,7 +612,6 @@ function goTab(t,btn){
   render();
 }
 
-// Startna lista po WCSL poretku (55-75+ natjecatelja po disciplini, AC 45+)
 function eligibleField(disc){
   let minRt=disc==='AC'?71:56;
   let pool=actSk().filter(s=>s.rt[disc]>=minRt || s.isUser);
@@ -694,7 +680,6 @@ function simRace(race,userPlays=true){
     };
   });
 
-  // Ažuriraj statistike svih skijaša
   results.forEach(r=>{
     let sk=D.skiers.find(z=>z.id===r.id);
     if(!sk)return;
@@ -713,7 +698,6 @@ function simRace(race,userPlays=true){
       if(!r.dnf && !r.dnq){
         if(r.pos===1){sk.wins++;sk.dw[race.d]=(sk.dw[race.d]||0)+1;}
         if(r.pos<=3)sk.pods++;
-        // Dinamični osobni rekord po disciplini u Dnevniku karijere
         if(r.pos < (sk.bestRes[race.d]||999)){
           sk.bestRes[race.d]=r.pos;
           addDiary(sk,`best_${race.d}`,`🏅 Najbolji plasman u karijeri (${race.d}): ${r.pos}. mjesto — ${race.loc}`);
@@ -732,7 +716,6 @@ function simRace(race,userPlays=true){
         }
       }
     }else{
-      // Velika natjecanja (SP m=1, ZOI m=2) — bilježi sve nastupe i plasmane čak i bez medalje!
       let mType=race.m===2?'ZOI':'SP';
       sk.majStarts[mType]=(sk.majStarts[mType]||0)+1;
       let resStr=r.dnf?'DNF':(r.dnq?'DNQ':`${r.pos}. mjesto`);
@@ -776,10 +759,8 @@ function playNextRace(skipUser=false){
   if(skipUser){
     let u=userSk();
     u.fatigue=Math.max(0,u.fatigue-22);
-    // Simuliraj bez nastupa korisnika
     let origUser=u.isUser;
     u.isUser=false;
-    // Privremeno ga makni iz baze za tu utrku
     D.skiers=D.skiers.filter(s=>s.id!==u.id);
     simRace(nxt,false);
     u.isUser=origUser;
@@ -791,13 +772,6 @@ function playNextRace(skipUser=false){
   curTab='race';
   document.querySelectorAll('#main-nav button').forEach((b,i)=>b.classList.toggle('active',i===1));
   render();
-}
-
-function restUser(){
-  let u=userSk();
-  u.fatigue=Math.max(0,u.fatigue-25);
-  u.form=Math.min(5,u.form+1);
-  save();render();
 }
 
 function simRestOfSeason(){
@@ -814,7 +788,6 @@ function finishSeason(){
   let yr=sznLabel(D.s);
   let active=actSk();
 
-  // Poredak ukupno i po disciplinama
   let ovSort=[...active].sort((a,b)=>totPts(b)-totPts(a));
   let ovWin=ovSort[0];
   if(ovWin && totPts(ovWin)>0)ovWin.globes.OV++;
@@ -828,7 +801,6 @@ function finishSeason(){
     }else dWins[d]='-';
   });
 
-  // Rookie of the Year — isključivo jednom u debitantskoj sezoni (!s.rookieWon)
   let rookies=active.filter(s=>s.age<=21 && !s.rookieWon).sort((a,b)=>totPts(b)-totPts(a));
   let rkWin=rookies[0] && totPts(rookies[0])>0 ? rookies[0] : null;
   if(rkWin){
@@ -844,7 +816,6 @@ function finishSeason(){
 
   pushNews(`🏁 Kraj sezone ${yr}! 🏆 Veliki globus osvaja <b>${ovWin?ovWin.name:'-'}</b> (${ovWin?totPts(ovWin):0} b.). 🌟 Rookie godine: <b>${rkWin?rkWin.name:'-'}</b>.`,true);
 
-  // Spremi sezonsku statistiku svakom aktivnom skijašu + razvoj/pad
   let growthLog=[];
   active.forEach(s=>{
     let ovRank=ovSort.findIndex(x=>x.id===s.id)+1;
@@ -874,7 +845,6 @@ function finishSeason(){
       addDiary(s,'best_OV',`🏆 Najbolji ukupni plasman u Svjetskom kupu: ${ovRank}. mjesto (${yr}, ${totPts(s)} bod.)`);
     }
 
-    // Starenje, razvoj (+4 po disciplini u fazi rasta) + godišnji bonus sponzora opreme
     s.age++;
     s.fatigue=0;
     s.form=0;
@@ -893,7 +863,6 @@ function finishSeason(){
       s.rt[d]=Math.max(40,Math.min(99,s.rt[d]+delta));
     });
 
-    // Godišnji dodatni bod iz doživotnog ugovora skija tijekom faze rasta
     if(s.isUser && s.sponsor && isGrowing){
       let b=brandObj(s.sponsor);
       if(b){
@@ -909,20 +878,17 @@ function finishSeason(){
       D.lastGrowth={age:s.age,isGrowing,notes:growthLog};
     }
 
-    // Reset bodova za novu sezonu, WCSL djelomično ostaje
     DISCS.forEach(d=>{
       s.wcsl[d]=Math.round((s.pts[d]||0)*0.65 + (s.wcsl[d]||0)*0.25);
       s.pts[d]=0;
     });
 
-    // Mirovina AI skijaša
     if(!s.isUser && s.age>=35 && Math.random()<(s.age-34)*0.22){
       s.ret=true;
       pushNews(`👋 <b>${s.name}</b> (${NAT_NAMES[s.nat]}, ${s.age} god.) odlazi u skijašku mirovinu!`,false);
     }
   });
 
-  // Dodaj nove mlade regene iz svih 32 države da baza uvijek ima 130+ aktivnih skijaša
   let nats=Object.keys(FLAGS);
   while(actSk().length<132){
     let nat=nats[Math.floor(Math.random()*nats.length)];
@@ -982,12 +948,26 @@ function retireUser(){
   openNewCareer();
 }
 
+function randomizeNewCareer(){
+  let nats=Object.keys(FLAGS);
+  let nat=nats[Math.floor(Math.random()*nats.length)];
+  let fn=FIRST_NAMES[nat][Math.floor(Math.random()*FIRST_NAMES[nat].length)];
+  let ln=LAST_NAMES[nat][Math.floor(Math.random()*LAST_NAMES[nat].length)];
+  let focs=['ALL','TECH','SPEED'];
+  document.getElementById('nc-nat').value=nat;
+  document.getElementById('nc-name').value=`${fn} ${ln}`;
+  document.getElementById('nc-foc').value=focs[Math.floor(Math.random()*focs.length)];
+}
+
 function openNewCareer(){
   let opts=Object.keys(FLAGS).map(c=>`<option value="${c}" ${c==='CRO'?'selected':''}>${NAT_NAMES[c]} (${c})</option>`).join('');
   document.getElementById('modal-root').innerHTML=`
     <div class="modal-bg" onclick="if(event.target===this)closeModal()">
       <div class="modal">
-        <h3>🎿 Novi skijaš (Karijera)</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;">🎿 Novi skijaš (Karijera)</h3>
+          <button class="btn btn-sec" style="width:auto;padding:6px 10px;font-size:12px;" onclick="randomizeNewCareer()">🎲 Nasumično</button>
+        </div>
         <label>Ime i prezime skijaša</label>
         <input id="nc-name" value="Luka Horvat" placeholder="Upiši ime i prezime">
         <label>Država</label>
@@ -1262,7 +1242,6 @@ function renderWiki(){
 }
 
 function buildAllTimePool(){
-  // Spoji stvarne legende + sve skijaše iz igre (kojima su već pribrojane brojke do prosinca 2026.)
   let map=new Map();
   LEGENDS.forEach(l=>{
     map.set(l.n,{
