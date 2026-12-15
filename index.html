@@ -3,1321 +3,1422 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>FIS Svjetski Kup - Karijera Pro</title>
+<title>FIS Svjetski Kup 2026/27 - Karijera Pro</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f4c81">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
 :root{
-  --bg:#f0f4f8;--card:#ffffff;--text:#1f2937;--muted:#64748b;--border:#cbd5e1;
-  --row-border:#e2e8f0;--th-bg:#f8fafc;--th-hov:#e2e8f0;--box-bg:#f8fafc;
-  --mine-bg:#dbeafe;--mine-txt:#1e3a8a;--p1:#fef3c7;--p2:#f3f4f6;--p3:#ffedd5;
-  --ci-bg:#e2e8f0;--ci-txt:#1f2937;--tag-bg:#e2e8f0;--tag-txt:#0f172a;
-  --wiki-bg:#f8f9fa;--wiki-hd:#cedff2;--wiki-sub:#e6eef7;--wiki-txt:#202122;
+  --bg:#f1f5f9;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
+  --primary:#0f4c81;--primary-2:#1d4ed8;--accent:#0284c7;--gold:#f59e0b;
+  --silver:#94a3b8;--bronze:#b45309;--danger:#dc2626;--success:#16a34a;
+  --row-alt:#f8fafc;--user-bg:#eff6ff;--user-border:#3b82f6;
+  --warn-bg:#fef3c7;--warn-txt:#78350f;--warn-border:#f59e0b;
 }
 body.dark{
   --bg:#0b1120;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--border:#334155;
-  --row-border:#334155;--th-bg:#0f172a;--th-hov:#334155;--box-bg:#0f172a;
-  --mine-bg:#1e3a8a;--mine-txt:#dbeafe;--p1:#422006;--p2:#334155;--p3:#431407;
-  --ci-bg:#334155;--ci-txt:#f1f5f9;--tag-bg:#334155;--tag-txt:#f1f5f9;
-  --wiki-bg:#0f172a;--wiki-hd:#1e3a8a;--wiki-sub:#1e293b;--wiki-txt:#e2e8f0;
+  --primary:#38bdf8;--primary-2:#60a5fa;--accent:#0ea5e9;--gold:#fbbf24;
+  --silver:#cbd5e1;--bronze:#d97706;--danger:#f87171;--success:#4ade80;
+  --row-alt:#162032;--user-bg:#172554;--user-border:#60a5fa;
+  --warn-bg:#422006;--warn-txt:#fef3c7;--warn-border:#d97706;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:10px;font-size:15px;transition:background .2s,color .2s}
-.wrap{max-width:1180px;margin:auto}
-header{background:#0f4c81;color:#fff;padding:14px 16px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px}
-header h2{font-size:1.25rem}
-.nav{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}
-.nav button{padding:10px 14px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:#38bdf8;font-weight:bold;cursor:pointer;white-space:nowrap;flex-shrink:0;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-body:not(.dark) .nav button{color:#0f4c81}
-.nav button.act{background:#1e88e5!important;color:#fff!important;border-color:#1e88e5!important}
-.card{background:var(--card);padding:14px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.12);margin-bottom:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--row-border)}
-.tab{display:none}.tab.act{display:block}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;white-space:nowrap}
-th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--row-border)}
-th{background:var(--th-bg);position:sticky;top:0;z-index:2}
-th.srt{cursor:pointer;user-select:none}
-th.srt:hover{background:var(--th-hov)}
-.btn{padding:11px 14px;border:none;border-radius:6px;cursor:pointer;font-weight:600;color:#fff;background:#0f4c81;font-size:14px;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:5px}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.bg{background:#10b981}.br{background:#ef4444}.by{background:#f59e0b;color:#111}.bp{background:#8b5cf6}.bt{background:#0284c7}.bd{background:#334155;color:#f8fafc;border:1px solid #475569}
-input,select{padding:10px;border:1px solid var(--border);border-radius:6px;font-size:15px;width:100%;background:var(--box-bg);color:var(--text)}
-input[type="checkbox"]{width:18px;height:18px;margin:0;accent-color:#1e88e5;cursor:pointer}
-.disc-box{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--box-bg);border:1px solid var(--border);padding:10px 12px;border-radius:6px;margin-bottom:12px}
-.disc-lbl{display:inline-flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;user-select:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px;align-items:center}
-.rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:15px}
-.rec-box{background:var(--box-bg);border:1px solid var(--border);border-top:4px solid #1e88e5;border-radius:6px;padding:10px}
-.rec-box small{color:var(--muted);font-weight:bold;display:block;font-size:11px;text-transform:uppercase}
-.rec-box strong{display:block;font-size:14px;margin-top:4px;color:var(--text)}
-.rec-box span{color:#38bdf8;font-weight:bold;font-size:12px}
-body:not(.dark) .rec-box span{color:#0f4c81}
-.p1{background:var(--p1);font-weight:bold}.p2{background:var(--p2)}.p3{background:var(--p3)}
-.mine{background:var(--mine-bg)!important;border-left:4px solid #3b82f6;font-weight:bold;color:var(--mine-txt)}
-.my-banner{background:var(--mine-bg);border:2px solid #3b82f6;border-radius:8px;padding:11px 14px;margin-bottom:12px;color:var(--mine-txt);font-size:14.5px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.cal{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-height:155px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:4px}
-.ci{font-size:12px;padding:6px 9px;border-radius:5px;background:var(--ci-bg);color:var(--ci-txt)}
-.ci.maj{border:1px solid #d97706;background:#fef3c7;color:#92400e}
-.ci.fin{border:1px solid #0284c7;background:#e0f2fe;color:#075985}
-.ci.done{background:#bbf7d0;text-decoration:line-through;color:#166534;border-color:#bbf7d0}
-.ci.next{background:#fde047;font-weight:bold;border:2px solid #ca8a04;color:#000}
-.sk-link{cursor:pointer;text-decoration:underline dotted;color:inherit}.sk-link:hover{color:#38bdf8}
-.flg{display:inline-block;width:20px;height:14px;border:1px solid var(--border);vertical-align:-2px;margin-right:5px;border-radius:2px}
-.oly-ico{display:inline-block;width:24px;height:12px;vertical-align:-1px;margin-right:3px}
-.gl-ico{display:inline-block;width:16px;height:18px;vertical-align:-3px;margin-right:3px}
-.modal{display:none;position:fixed;inset:0;background:rgba(2,6,23,.75);z-index:99;align-items:center;justify-content:center;padding:10px}
-.modal.open{display:flex}
-.modal-box{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:10px;max-width:780px;width:100%;padding:16px;box-shadow:0 10px 25px rgba(0,0,0,.45);max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
-td .btn{padding:7px 10px;font-size:13px}
-.vit-tbl{white-space:normal!important;width:100%;table-layout:auto}
-.vit-tbl th,.vit-tbl td{white-space:normal!important;word-break:break-word;vertical-align:top}
-.yr-wrap{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
-.yr-tag{background:var(--tag-bg);color:var(--tag-txt);padding:2px 6px;border-radius:4px;font-size:12px;font-weight:600;display:inline-block}
-.fat-badge{padding:6px 10px;border-radius:6px;font-size:13px;font-weight:bold;display:inline-block}
-.spon-card{border:1px solid var(--border);background:var(--box-bg);border-radius:6px;padding:10px;margin-top:10px}
-.sub-nav{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-.wiki-wrap{font-family:Georgia,'Times New Roman',serif;color:var(--wiki-txt);line-height:1.65}
-.wiki-wrap h1{font-size:1.55rem;border-bottom:1px solid var(--border);padding-bottom:4px;margin:0 0 6px;font-weight:normal}
-.wiki-wrap h2{font-size:1.18rem;border-bottom:1px solid var(--border);padding-bottom:3px;margin:18px 0 8px;font-weight:normal}
-.wiki-wrap h3{font-size:1.02rem;margin:12px 0 4px;font-weight:bold}
-.wiki-sub{font-family:sans-serif;font-size:12px;color:var(--muted);margin-bottom:12px}
-.wiki-info{float:right;width:270px;background:var(--wiki-bg);border:1px solid var(--border);padding:8px;margin:0 0 12px 14px;font-family:sans-serif;font-size:12.5px}
-.wiki-info-hd{background:var(--wiki-hd);text-align:center;font-weight:bold;padding:6px;font-size:14px;margin-bottom:6px}
-.wiki-info-sub{background:var(--wiki-sub);text-align:center;font-weight:bold;padding:4px;margin:6px 0}
-.wiki-info table{margin:0;font-size:12px;white-space:normal}
-.wiki-info td{padding:4px;border-bottom:1px solid var(--row-border);vertical-align:top}
-.wiki-wrap p{margin:0 0 10px;font-size:14.5px;text-align:justify}
-@media (max-width:600px){
-  header{flex-direction:column;align-items:stretch;text-align:center}
-  header > div:last-child{justify-content:center}
-  header .btn{flex:1;padding:10px 6px;font-size:12.5px}
-  #t1 .card > div:first-of-type,
-  #t3 .card > div:not(.grid):not(.disc-box),
-  #t4 .card > div:not(.cal){display:flex;flex-direction:column;gap:8px}
-  #t1 .card > div:first-of-type .btn,
-  #t3 .card > div:not(.grid):not(.disc-box) .btn,
-  #t4 .card > div:not(.cal) .btn{width:100%;padding:13px;font-size:15px}
-  .grid{grid-template-columns:1fr 1fr}
-  .grid > input:first-child,.grid > select:first-of-type{grid-column:span 2}
-  .wiki-info{float:none;width:100%;margin:0 0 12px 0}
-}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.45;padding-bottom:40px;}
+header{background:linear-gradient(135deg,#092c4c,#0f4c81);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+.hdr-top{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.hdr-title{font-weight:800;font-size:16px;letter-spacing:.3px;display:flex;align-items:center;gap:6px;}
+.hdr-sub{font-size:11px;opacity:.88;margin-top:2px;}
+.btn-sm{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;}
+.nav{display:flex;overflow-x:auto;gap:6px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:58px;z-index:45;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.nav button{flex:0 0 auto;background:var(--row-alt);color:var(--text);border:1px solid var(--border);padding:8px 12px;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.nav button.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+body.dark .nav button.active{color:#0b1120;}
+.wrap{max-width:980px;margin:0 auto;padding:12px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.card h2,.card h3{margin:0 0 10px 0;font-size:16px;display:flex;align-items:center;gap:6px;}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;}
+.stat-box{background:var(--row-alt);border:1px solid var(--border);border-radius:10px;padding:9px 10px;}
+.stat-lbl{font-size:11px;color:var(--muted);font-weight:600;}
+.stat-val{font-size:15px;font-weight:800;margin-top:2px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--primary);color:#fff;border:none;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;width:100%;}
+body.dark .btn{color:#0b1120;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.btn-sec{background:var(--row-alt);color:var(--text);border:1px solid var(--border);}
+body.dark .btn-sec{color:var(--text);}
+.btn-ok{background:var(--success);color:#fff !important;}
+.btn-warn{background:var(--gold);color:#0f172a !important;}
+.btn-del{background:var(--danger);color:#fff !important;width:auto;padding:6px 10px;font-size:12px;}
+.tbl-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:10px;margin-top:6px;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+th,td{padding:8px 7px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;}
+th{background:var(--row-alt);font-weight:700;color:var(--muted);font-size:11.5px;position:sticky;top:0;}
+tr:nth-child(even) td{background:var(--row-alt);}
+tr.user-row td{background:var(--user-bg) !important;font-weight:700;border-top:1px solid var(--user-border);border-bottom:1px solid var(--user-border);}
+.num{text-align:right;font-variant-numeric:tabular-nums;}
+.ctr{text-align:center;}
+.pill{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;background:var(--row-alt);border:1px solid var(--border);}
+.p-SL{color:#0284c7;border-color:#0284c7;}
+.p-GS{color:#d97706;border-color:#d97706;}
+.p-SG{color:#16a34a;border-color:#16a34a;}
+.p-DH{color:#dc2626;border-color:#dc2626;}
+.p-AC{color:#7c3aed;border-color:#7c3aed;}
+.p-MAJ{background:#fef3c7;color:#92400e;border-color:#f59e0b;}
+.flag{display:inline-block;vertical-align:middle;margin-right:4px;border-radius:2px;box-shadow:0 0 1px rgba(0,0,0,.4);}
+.news-item{padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--row-alt);margin-bottom:7px;font-size:12.5px;color:var(--text);}
+.news-warn{background:var(--warn-bg) !important;color:var(--warn-txt) !important;border-color:var(--warn-border) !important;font-weight:600;}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.subtabs button{padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--row-alt);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;}
+.subtabs button.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+input,select{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:13.5px;margin-top:4px;margin-bottom:10px;}
+.diary-txt{white-space:normal !important;min-width:190px;}
+.bar{height:8px;background:var(--border);border-radius:6px;overflow:hidden;margin-top:4px;}
+.bar-fill{height:100%;background:var(--primary);}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:100;display:flex;align-items:center;justify-content:center;padding:12px;}
+.modal{background:var(--card);color:var(--text);border-radius:16px;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;padding:16px;border:1px solid var(--border);}
 </style>
 </head>
 <body>
-<div class="wrap">
 <header>
-  <div><h2 id="mainTitle" style="margin:0">⛷️ FIS Svjetski Kup 2026/27</h2><small id="hdr">Sezona 1 • Utrka: 0/40</small></div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap">
-    <button class="btn bd" id="thmBtn" onclick="togDark()">🌙 Dark</button>
-    <button class="btn bp" id="ageBtn" onclick="togAge()">Starenje: UKLJ</button>
-    <button class="btn by" id="nsBtn" onclick="newSzn()" disabled>Završi & Nova Sezona</button>
-    <button class="btn br" onclick="rst()">Reset</button>
+  <div class="hdr-top">
+    <div>
+      <div class="hdr-title">⛷️ FIS Svjetski Kup <span id="hdr-yr">2026/27</span></div>
+      <div class="hdr-sub" id="hdr-sub">Karijera Pro • Sezona 1</div>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button class="btn-sm" onclick="toggleDark()" id="btn-dark">🌙 Dark</button>
+      <button class="btn-sm" onclick="openNewCareer()">➕ Novi</button>
+    </div>
   </div>
 </header>
-<div class="nav">
-  <button class="tb act" onclick="tab('t1',this)">🏁 Utrka</button>
-  <button class="tb" onclick="tab('t2',this)">🏆 Poretci & WCSL</button>
-  <button class="tb" onclick="tab('t6',this)">⭐ Moj Skijaš</button>
-  <button class="tb" onclick="tab('t5',this)">🏛️ Hall of Fame</button>
-  <button class="tb" onclick="tab('t3',this)">✏️ Svi Skijaši</button>
-  <button class="tb" onclick="tab('t4',this)">📅 Kalendar</button>
-  <button class="tb" onclick="tab('t7',this)">📰 Vijesti</button>
+
+<div class="nav" id="main-nav">
+  <button class="active" onclick="goTab('dash',this)">🏠 Karijera</button>
+  <button onclick="goTab('race',this)">🏁 Utrka</button>
+  <button onclick="goTab('stand',this)">🏆 Poredak</button>
+  <button onclick="goTab('cal',this)">📅 Kalendar</button>
+  <button onclick="goTab('wiki',this)">📖 Wikipedia</button>
+  <button onclick="goTab('hof',this)">🏛️ Hall of Fame</button>
+  <button onclick="goTab('all',this)">🎿 Svi Skijaši</button>
+  <button onclick="goTab('news',this)">📰 Vijesti</button>
 </div>
 
-<div id="t1" class="tab act">
-  <div class="card">
-    <h3 id="nxt" style="margin-top:0">Sljedeća utrka: Sölden (GS)</h3>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn bg" id="b1" onclick="race1()">▶ Simuliraj sljedeću utrku</button>
-      <button class="btn" id="ba" onclick="raceAll()">⏩ Simuliraj ostatak sezone</button>
-    </div>
-    <div id="cal" class="cal"></div>
-  </div>
-  <div class="card" id="res"><p style="color:var(--muted);margin:0">Rezultati utrke će se prikazati ovdje.</p></div>
-</div>
-
-<div id="t2" class="tab"><div class="card">
-  <div class="sub-nav">
-    <button class="btn" id="btnSznSt" onclick="setStMode('szn')">📊 Poredak sezone (Globusi)</button>
-    <button class="btn bd" id="btnWcslSt" onclick="setStMode('wcsl')">🎿 WCSL Startna lista (Startni brojevi)</button>
-  </div>
-  <div id="sznBox">
-    <select id="flt" onchange="sortSt(this.value)">
-      <option value="tot">🏆 Ukupni poredak (Veliki globus)</option>
-      <option value="SL">Slalom (SL)</option>
-      <option value="GS">Veleslalom (GS)</option>
-      <option value="SG">Super-G (SG)</option>
-      <option value="DH">Spust (DH)</option>
-      <option value="AC">Alpska kombinacija (AC)</option>
-      <option value="w">Pobjede u sezoni</option>
-    </select>
-    <table><thead><tr>
-      <th>#</th><th>Skijaš (klikni za profil)</th><th>Država</th><th>God</th>
-      <th class="srt" onclick="sortSt('tot')">Ukupno ⇅</th>
-      <th class="srt" onclick="sortSt('SL')">SL ⇅</th>
-      <th class="srt" onclick="sortSt('GS')">GS ⇅</th>
-      <th class="srt" onclick="sortSt('SG')">SG ⇅</th>
-      <th class="srt" onclick="sortSt('DH')">DH ⇅</th>
-      <th class="srt" onclick="sortSt('AC')">AC ⇅</th>
-      <th class="srt" onclick="sortSt('w')">Pob ⇅</th>
-    </tr></thead><tbody id="stb"></tbody></table>
-  </div>
-  <div id="wcslBox" style="display:none">
-    <p style="font-size:13px;color:var(--muted);margin-top:0"><b>WCSL (World Cup Start List)</b> određuje startne brojeve u utrkama (preneseni WCSL + bodovi iz tekuće sezone).</p>
-    <div id="myWcslCard"></div>
-    <select id="wcslDisc" onchange="drawWcsl()">
-      <option value="SL">🎿 WCSL Slalom (SL)</option>
-      <option value="GS">⛷️ WCSL Veleslalom (GS)</option>
-      <option value="SG">⚡ WCSL Super-G (SG)</option>
-      <option value="DH">🏔️ WCSL Spust (DH)</option>
-      <option value="AC">🔀 WCSL Kombinacija (AC)</option>
-    </select>
-    <table><thead><tr>
-      <th>Start #</th><th>Jakosna skupina</th><th>Skijaš</th><th>Država</th><th>Preneseni WCSL</th><th>Tekuća sez.</th><th>Ukupni WCSL</th>
-    </tr></thead><tbody id="wcslTb"></tbody></table>
-  </div>
-</div></div>
-
-<div id="t6" class="tab">
-  <div class="card" id="myProf"></div>
-  <div class="card" id="myRetList"></div>
-</div>
-
-<div id="t5" class="tab">
-  <div class="card">
-    <h3 style="margin-top:0">👑 Rekorderi Svjetskog kupa</h3>
-    <div id="hofCards" class="rec-grid"></div>
-    <h3 style="margin-top:10px">🏰 Kraljevi klasika (Najviše pobjeda na kultnim stazama)</h3>
-    <div id="hofClassics" class="rec-grid"></div>
-    <h3 style="margin-top:10px">🌟 Vječna ljestvica Globusa i Pobjeda (Klikni za rangiranje ⇅)</h3>
-    <table><thead><tr>
-      <th>#</th><th>Skijaš</th><th>Država</th>
-      <th class="srt" onclick="sortHof('tot')">Veliki ⇅</th>
-      <th class="srt" onclick="sortHof('SL')">SL ⇅</th>
-      <th class="srt" onclick="sortHof('GS')">GS ⇅</th>
-      <th class="srt" onclick="sortHof('SG')">SG ⇅</th>
-      <th class="srt" onclick="sortHof('DH')">DH ⇅</th>
-      <th class="srt" onclick="sortHof('AC')">AC ⇅</th>
-      <th class="srt" onclick="sortHof('smallG')">Mali ⇅</th>
-      <th class="srt" onclick="sortHof('allG')">Svi ⇅</th>
-      <th class="srt" onclick="sortHof('cw')">Pobjede ⇅</th>
-    </tr></thead><tbody id="hofAll"></tbody></table>
-  </div>
-  <div class="card">
-    <h3 style="margin-top:0">🏅 Vječna ljestvica Medalja — ZOI & Svjetsko Prvenstvo (Klikni za rangiranje ⇅)</h3>
-    <table><thead><tr>
-      <th>#</th><th>Skijaš</th><th>Država</th>
-      <th class="srt" onclick="sortMed('totG')">🥇 Zlato ⇅</th>
-      <th class="srt" onclick="sortMed('totS')">🥈 Srebro ⇅</th>
-      <th class="srt" onclick="sortMed('totB')">🥉 Bronca ⇅</th>
-      <th class="srt" onclick="sortMed('allM')">Ukupno ⇅</th>
-      <th class="srt" onclick="sortMed('zoi')">ZOI (🥇/🥈/🥉) ⇅</th>
-      <th class="srt" onclick="sortMed('sp')">🏅 SP (🥇/🥈/🥉) ⇅</th>
-    </tr></thead><tbody id="hofMed"></tbody></table>
-  </div>
-  <div class="card">
-    <h3 style="margin-top:0">📜 Osvajači globusa i Rookie of the Year po sezonama</h3>
-    <table><thead><tr><th>Sezona</th><th>Veliki globus</th><th>SL</th><th>GS</th><th>SG</th><th>DH</th><th>AC</th><th>🌟 Rookie (≤21)</th></tr></thead><tbody id="hofSzn"></tbody></table>
-  </div>
-</div>
-
-<div id="t3" class="tab"><div class="card">
-  <h3 id="ft" style="margin-top:0">Kreiraj svog novog skijaša (svijetli plavo ⭐)</h3><input type="hidden" id="eid">
-  <div class="grid">
-    <input id="sn" placeholder="Ime i prezime">
-    <select id="sc">
-      <option value="CRO">Hrvatska (CRO)</option><option value="SLO">Slovenija (SLO)</option>
-      <option value="BIH">BiH (BIH)</option><option value="SRB">Srbija (SRB)</option>
-      <option value="AUT">Austrija (AUT)</option><option value="SUI">Švicarska (SUI)</option>
-      <option value="NOR">Norveška (NOR)</option><option value="ITA">Italija (ITA)</option>
-      <option value="FRA">Francuska (FRA)</option><option value="GER">Njemačka (GER)</option>
-      <option value="USA">SAD (USA)</option><option value="CAN">Kanada (CAN)</option>
-      <option value="SWE">Švedska (SWE)</option><option value="FIN">Finska (FIN)</option>
-      <option value="BEL">Belgija (BEL)</option><option value="GBR">V. Britanija (GBR)</option>
-      <option value="BRA">Brazil (BRA)</option><option value="BUL">Bugarska (BUL)</option>
-      <option value="AND">Andora (AND)</option><option value="POL">Poljska (POL)</option>
-      <option value="CZE">Češka (CZE)</option><option value="SVK">Slovačka (SVK)</option>
-      <option value="ESP">Španjolska (ESP)</option><option value="JPN">Japan (JPN)</option>
-      <option value="KOR">J. Koreja (KOR)</option><option value="AUS">Australija (AUS)</option>
-      <option value="NZL">N. Zeland (NZL)</option><option value="ARG">Argentina (ARG)</option>
-      <option value="CHI">Čile (CHI)</option><option value="LIE">Lihtenštajn (LIE)</option>
-      <option value="LAT">Latvija (LAT)</option><option value="EST">Estonija (EST)</option>
-      <option value="LTU">Litva (LTU)</option><option value="UKR">Ukrajina (UKR)</option>
-      <option value="GRE">Grčka (GRE)</option>
-    </select>
-    <select id="sarch" onchange="setArch(this.value)" title="Specijalnost">
-      <option value="all">🏆 All-rounder (64)</option>
-      <option value="tech">🎿 Tehničar (SL/GS 76)</option>
-      <option value="spd">🏔️ Brzinac (SG/DH 76)</option>
-    </select>
-    <input type="number" id="sage" value="19" min="17" max="42" title="Godine">
-    <input type="number" id="ssl" value="64" min="1" max="99" title="Slalom">
-    <input type="number" id="sgs" value="64" min="1" max="99" title="Veleslalom">
-    <input type="number" id="ssg" value="64" min="1" max="99" title="Super-G">
-    <input type="number" id="sdh" value="64" min="1" max="99" title="Spust">
-  </div>
-  <div class="disc-box">
-    <b>🎂 Datum rođenja (za profil & Wikipediju):</b>
-    <select id="sbday" style="width:auto;padding:7px 10px"></select>
-    <select id="sbmon" style="width:auto;padding:7px 10px" onchange="fillDays()">
-      <option value="1">Siječanj</option><option value="2">Veljača</option><option value="3">Ožujak</option>
-      <option value="4">Travanj</option><option value="5">Svibanj</option><option value="6">Lipanj</option>
-      <option value="7">Srpanj</option><option value="8">Kolovoz</option><option value="9">Rujan</option>
-      <option value="10">Listopad</option><option value="11">Studeni</option><option value="12">Prosinac</option>
-    </select>
-    <button class="btn bt" type="button" style="padding:7px 11px;font-size:13px" onclick="rndBday()">🎲 Random datum</button>
-  </div>
-  <div class="disc-box">
-    <b>🎿 Discipline koje vozi:</b>
-    <label class="disc-lbl"><input type="checkbox" id="dsl" checked onchange="updFatPrev()"> SL</label>
-    <label class="disc-lbl"><input type="checkbox" id="dgs" checked onchange="updFatPrev()"> GS</label>
-    <label class="disc-lbl"><input type="checkbox" id="dsg" checked onchange="updFatPrev()"> SG</label>
-    <label class="disc-lbl"><input type="checkbox" id="ddh" checked onchange="updFatPrev()"> DH</label>
-    <label class="disc-lbl"><input type="checkbox" id="dac" checked onchange="updFatPrev()"> AC (Komb.)</label>
-    <span id="fatPrev" style="margin-left:auto;font-size:13px"></span>
-  </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="btn bg" onclick="saveSk()">💾 Spremi skijaša</button>
-    <button class="btn bt" onclick="rndIdentity()">🎲 Random ime i država</button>
-    <button class="btn bp" onclick="rndSkills()">🎲 Random ocjene</button>
-    <button class="btn by" onclick="defSkills()">↩ Vrati Default ocjene</button>
-    <button class="btn" onclick="clr()">Odustani</button>
-  </div>
-</div><div class="card">
-  <table><thead><tr><th>Skijaš</th><th>Država</th><th>God</th><th>Disc.</th><th>SL</th><th>GS</th><th>SG</th><th>DH</th><th>Akcije</th></tr></thead><tbody id="elb"></tbody></table>
-</div></div>
-
-<div id="t4" class="tab"><div class="card">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-    <h3 style="margin:0">Uredi kalendar ili generiraj novi raspored</h3>
-    <button class="btn bp" onclick="rerollCal()">🎲 Generiraj novi random kalendar</button>
-  </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-    <input id="nl" placeholder="Novo skijalište (npr. Sljeme)">
-    <select id="nd"><option value="SL">SL</option><option value="GS">GS</option><option value="SG">SG</option><option value="DH">DH</option><option value="AC">AC</option></select>
-    <button class="btn bg" onclick="addCal()">+ Dodaj utrku</button>
-  </div>
-  <table><thead><tr><th>#</th><th>Skijalište</th><th>Disciplina</th><th>Tip</th><th>Status</th><th>Obriši</th></tr></thead><tbody id="clb"></tbody></table>
-</div></div>
-
-<div id="t7" class="tab"><div class="card">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-    <h3 style="margin:0">📰 FIS Vijesti</h3>
-    <button class="btn br" style="padding:6px 10px;font-size:12px" onclick="D.news=[];sv();drawNews()">Očisti</button>
-  </div>
-  <div id="newsFeed" style="display:flex;flex-direction:column;gap:8px"></div>
-</div></div>
-</div>
-
-<div id="skMod" class="modal" onclick="if(event.target==this)this.classList.remove('open')"><div class="modal-box" id="modBody"></div></div>
+<div class="wrap" id="app"></div>
+<div id="modal-root"></div>
 
 <script>
-const OLY_SVG=`<svg class="oly-ico" viewBox="0 0 60 28" aria-label="ZOI"><circle cx="11" cy="10" r="7.5" fill="none" stroke="#0081c8" stroke-width="2.2"/><circle cx="30" cy="10" r="7.5" fill="none" stroke="#111111" stroke-width="2.2"/><circle cx="49" cy="10" r="7.5" fill="none" stroke="#ee334e" stroke-width="2.2"/><circle cx="20.5" cy="18" r="7.5" fill="none" stroke="#fcb131" stroke-width="2.2"/><circle cx="39.5" cy="18" r="7.5" fill="none" stroke="#00a651" stroke-width="2.2"/></svg>`;
-
-const BIG_GL_SVG=`<svg class="gl-ico" viewBox="0 0 36 44" aria-label="Veliki globus"><defs><radialGradient id="gBig" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#fff8dc"/><stop offset="45%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#b45309"/></radialGradient></defs><circle cx="18" cy="15" r="13" fill="url(#gBig)" stroke="#92400e" stroke-width="1.3"/><ellipse cx="18" cy="15" rx="6.5" ry="13" fill="none" stroke="#fef3c7" stroke-width="0.9"/><ellipse cx="18" cy="15" rx="13" ry="5" fill="none" stroke="#fef3c7" stroke-width="0.9"/><path d="M12,27 L24,27 L27,40 L9,40 Z" fill="#1e293b" stroke="#475569" stroke-width="1"/><rect x="11" y="31" width="14" height="3" fill="#fbbf24"/></svg>`;
-
-const SML_GL_SVG=`<svg class="gl-ico" viewBox="0 0 36 44" aria-label="Mali globus"><defs><radialGradient id="gSml" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#f0f9ff"/><stop offset="45%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0369a1"/></radialGradient></defs><circle cx="18" cy="16" r="11" fill="url(#gSml)" stroke="#075985" stroke-width="1.3"/><ellipse cx="18" cy="16" rx="5.5" ry="11" fill="none" stroke="#e0f2fe" stroke-width="0.9"/><ellipse cx="18" cy="16" rx="11" ry="4.2" fill="none" stroke="#e0f2fe" stroke-width="0.9"/><path d="M13,26.5 L23,26.5 L26,40 L10,40 Z" fill="#334155" stroke="#64748b" stroke-width="1"/><rect x="12" y="30.5" width="12" height="2.5" fill="#7dd3fc"/></svg>`;
-
-const FLG={
-CRO:'<rect width="30" height="7" fill="#f00"/><rect y="7" width="30" height="7" fill="#fff"/><rect y="14" width="30" height="7" fill="#171796"/><rect x="11" y="5" width="8" height="9" fill="#f00"/><rect x="13" y="7" width="4" height="5" fill="#fff"/>',
-SLO:'<rect width="30" height="7" fill="#fff"/><rect y="7" width="30" height="7" fill="#003da5"/><rect y="14" width="30" height="7" fill="#ed1c24"/><rect x="6" y="4" width="5" height="6" fill="#003da5"/>',
-BIH:'<rect width="30" height="21" fill="#002395"/><polygon points="7,0 24,0 24,21" fill="#fecb00"/>',
-SRB:'<rect width="30" height="7" fill="#c6363c"/><rect y="7" width="30" height="7" fill="#0c4076"/><rect y="14" width="30" height="7" fill="#fff"/><rect x="8" y="6" width="5" height="8" fill="#edb92e"/>',
-AUT:'<rect width="30" height="7" fill="#ed2939"/><rect y="7" width="30" height="7" fill="#fff"/><rect y="14" width="30" height="7" fill="#ed2939"/>',
-SUI:'<rect width="30" height="21" fill="#d52b1e"/><rect x="13" y="4" width="4" height="13" fill="#fff"/><rect x="8.5" y="8.5" width="13" height="4" fill="#fff"/>',
-NOR:'<rect width="30" height="21" fill="#ba0c2f"/><rect x="8" width="5" height="21" fill="#fff"/><rect y="8" width="30" height="5" fill="#fff"/><rect x="9.2" width="2.6" height="21" fill="#00205b"/><rect y="9.2" width="30" height="2.6" fill="#00205b"/>',
-ITA:'<rect width="10" height="21" fill="#009246"/><rect x="10" width="10" height="21" fill="#fff"/><rect x="20" width="10" height="21" fill="#ce2b37"/>',
-FRA:'<rect width="10" height="21" fill="#002395"/><rect x="10" width="10" height="21" fill="#fff"/><rect x="20" width="10" height="21" fill="#ed2939"/>',
-GER:'<rect width="30" height="7" fill="#000"/><rect y="7" width="30" height="7" fill="#d00"/><rect y="14" width="30" height="7" fill="#ffce00"/>',
-USA:'<rect width="30" height="21" fill="#b22234"/><rect y="3" width="30" height="3" fill="#fff"/><rect y="9" width="30" height="3" fill="#fff"/><rect y="15" width="30" height="3" fill="#fff"/><rect width="13" height="11" fill="#3c3b6e"/>',
-CAN:'<rect width="8" height="21" fill="#d80621"/><rect x="8" width="14" height="21" fill="#fff"/><rect x="22" width="8" height="21" fill="#d80621"/><polygon points="15,5 12,11 14,11 14,16 16,16 16,11 18,11" fill="#d80621"/>',
-SWE:'<rect width="30" height="21" fill="#006aa7"/><rect x="9" width="4" height="21" fill="#fecc02"/><rect y="8.5" width="30" height="4" fill="#fecc02"/>',
-FIN:'<rect width="30" height="21" fill="#fff"/><rect x="9" width="4" height="21" fill="#003580"/><rect y="8.5" width="30" height="4" fill="#003580"/>',
-BEL:'<rect width="10" height="21" fill="#000000"/><rect x="10" width="10" height="21" fill="#fdda24"/><rect x="20" width="10" height="21" fill="#ef3340"/>',
-GBR:'<rect width="30" height="21" fill="#012169"/><rect x="12" width="6" height="21" fill="#fff"/><rect y="7.5" width="30" height="6" fill="#fff"/><rect x="13.2" width="3.6" height="21" fill="#c8102e"/><rect y="8.7" width="30" height="3.6" fill="#c8102e"/>',
-BRA:'<rect width="30" height="21" fill="#009c3b"/><polygon points="15,2 27,10.5 15,19 3,10.5" fill="#ffdf00"/><circle cx="15" cy="10.5" r="4.5" fill="#002776"/>',
-BUL:'<rect width="30" height="7" fill="#fff"/><rect y="7" width="30" height="7" fill="#00966e"/><rect y="14" width="30" height="7" fill="#d62612"/>',
-AND:'<rect width="10" height="21" fill="#10069f"/><rect x="10" width="10" height="21" fill="#fedd00"/><rect x="20" width="10" height="21" fill="#d50032"/>',
-POL:'<rect width="30" height="10.5" fill="#fff"/><rect y="10.5" width="30" height="10.5" fill="#dc143c"/>',
-CZE:'<rect width="30" height="10.5" fill="#fff"/><rect y="10.5" width="30" height="10.5" fill="#d7141a"/><polygon points="0,0 14,10.5 0,21" fill="#11457e"/>',
-SVK:'<rect width="30" height="7" fill="#fff"/><rect y="7" width="30" height="7" fill="#0b4ea2"/><rect y="14" width="30" height="7" fill="#ee1c25"/><rect x="7" y="6" width="5" height="8" fill="#ee1c25"/>',
-ESP:'<rect width="30" height="5" fill="#aa151b"/><rect y="5" width="30" height="11" fill="#f1bf00"/><rect y="16" width="30" height="5" fill="#aa151b"/>',
-JPN:'<rect width="30" height="21" fill="#fff"/><circle cx="15" cy="10.5" r="5.5" fill="#bc002d"/>',
-KOR:'<rect width="30" height="21" fill="#fff"/><circle cx="15" cy="10.5" r="5" fill="#cd2e3a"/><path d="M15,5.5 A2.5,2.5 0 0,1 15,10.5 A2.5,2.5 0 0,0 15,15.5 A5,5 0 0,1 15,5.5" fill="#0047a0"/>',
-AUS:'<rect width="30" height="21" fill="#00008b"/><rect width="14" height="10" fill="#012169"/><rect x="6" width="2" height="10" fill="#fff"/><rect y="4" width="14" height="2" fill="#fff"/><circle cx="23" cy="6" r="1.4" fill="#fff"/><circle cx="23" cy="15" r="1.4" fill="#fff"/><circle cx="7" cy="15.5" r="2" fill="#fff"/>',
-NZL:'<rect width="30" height="21" fill="#00247d"/><rect x="12" height="10" fill="#c8102e"/><circle cx="23" cy="6" r="1.5" fill="#c8102e"/><circle cx="23" cy="15" r="1.5" fill="#c8102e"/>',
-ARG:'<rect width="30" height="7" fill="#74acdf"/><rect y="7" width="30" height="7" fill="#fff"/><rect y="14" width="30" height="7" fill="#74acdf"/><circle cx="15" cy="10.5" r="2.2" fill="#f6b40e"/>',
-CHI:'<rect width="30" height="10.5" fill="#fff"/><rect y="10.5" width="30" height="10.5" fill="#d52b1e"/><rect width="11" height="10.5" fill="#0039a6"/><circle cx="5.5" cy="5.2" r="2" fill="#fff"/>',
-LIE:'<rect width="30" height="10.5" fill="#002b7f"/><rect y="10.5" width="30" height="10.5" fill="#ce1126"/><circle cx="6" cy="5.5" r="2.2" fill="#ffd83d"/>',
-LAT:'<rect width="30" height="8" fill="#9e3039"/><rect y="8" width="30" height="5" fill="#fff"/><rect y="13" width="30" height="8" fill="#9e3039"/>',
-EST:'<rect width="30" height="7" fill="#0072ce"/><rect y="7" width="30" height="7" fill="#000000"/><rect y="14" width="30" height="7" fill="#fff"/>',
-LTU:'<rect width="30" height="7" fill="#fdb913"/><rect y="7" width="30" height="7" fill="#006a44"/><rect y="14" width="30" height="7" fill="#c1272d"/>',
-UKR:'<rect width="30" height="10.5" fill="#0057b7"/><rect y="10.5" width="30" height="10.5" fill="#ffd700"/>',
-GRE:'<rect width="30" height="21" fill="#0d5eaf"/><rect y="3" width="30" height="2.3" fill="#fff"/><rect y="7.5" width="30" height="2.3" fill="#fff"/><rect y="12" width="30" height="2.3" fill="#fff"/><rect y="16.5" width="30" height="2.3" fill="#fff"/><rect width="11" height="11" fill="#0d5eaf"/><rect x="4.5" width="2" height="11" fill="#fff"/><rect y="4.5" width="11" height="2" fill="#fff"/>'
+const FLAGS={
+  AUT:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="4" fill="#ed2939"/><rect y="4" width="18" height="4" fill="#fff"/><rect y="8" width="18" height="4" fill="#ed2939"/></svg>',
+  SUI:'<svg class="flag" width="14" height="14" viewBox="0 0 14 14"><rect width="14" height="14" fill="#d52b1e"/><rect x="6" y="3" width="2" height="8" fill="#fff"/><rect x="3" y="6" width="8" height="2" fill="#fff"/></svg>',
+  NOR:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="12" fill="#ba0c2f"/><rect x="5" width="3" height="12" fill="#fff"/><rect y="4.5" width="18" height="3" fill="#fff"/><rect x="5.75" width="1.5" height="12" fill="#00205b"/><rect y="5.25" width="18" height="1.5" fill="#00205b"/></svg>',
+  ITA:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="6" height="12" fill="#009246"/><rect x="6" width="6" height="12" fill="#fff"/><rect x="12" width="6" height="12" fill="#ce2b37"/></svg>',
+  FRA:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="6" height="12" fill="#002395"/><rect x="6" width="6" height="12" fill="#fff"/><rect x="12" width="6" height="12" fill="#ed2939"/></svg>',
+  GER:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="4" fill="#000"/><rect y="4" width="18" height="4" fill="#dd0000"/><rect y="8" width="18" height="4" fill="#ffce00"/></svg>',
+  USA:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="12" fill="#b22234"/><rect y="2" width="18" height="2" fill="#fff"/><rect y="6" width="18" height="2" fill="#fff"/><rect y="10" width="18" height="2" fill="#fff"/><rect width="8" height="7" fill="#3c3b6e"/></svg>',
+  CAN:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="4.5" height="12" fill="#ff0000"/><rect x="4.5" width="9" height="12" fill="#fff"/><rect x="13.5" width="4.5" height="12" fill="#ff0000"/><circle cx="9" cy="6" r="2.2" fill="#ff0000"/></svg>',
+  SWE:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="12" fill="#006aa7"/><rect x="5" width="2.5" height="12" fill="#fecc02"/><rect y="4.75" width="18" height="2.5" fill="#fecc02"/></svg>',
+  SLO:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="4" fill="#fff"/><rect y="4" width="18" height="4" fill="#005ce6"/><rect y="8" width="18" height="4" fill="#ed1c24"/><circle cx="4.5" cy="4.2" r="1.3" fill="#005ce6"/></svg>',
+  CRO:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="4" fill="#ff0000"/><rect y="4" width="18" height="4" fill="#fff"/><rect y="8" width="18" height="4" fill="#171796"/><rect x="7.5" y="3.5" width="3" height="3.5" fill="#ff0000"/></svg>',
+  BRA:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="12" fill="#009c3b"/><polygon points="9,1.5 16.5,6 9,10.5 1.5,6" fill="#ffdf00"/><circle cx="9" cy="6" r="2.4" fill="#002776"/></svg>',
+  JPN:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="12" fill="#fff"/><circle cx="9" cy="6" r="3.4" fill="#bc002d"/></svg>',
+  CHN:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="12" fill="#de2910"/><circle cx="4" cy="3.5" r="1.6" fill="#ffde00"/></svg>',
+  KOR:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="12" fill="#fff"/><circle cx="9" cy="6" r="3" fill="#cd2e3a"/><path d="M6,6 A3,3 0 0,0 12,6 Z" fill="#0047a0"/></svg>',
+  NZL:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="12" fill="#00247d"/><rect width="8" height="6" fill="#cc142b"/><circle cx="14" cy="4" r="1" fill="#cc142b"/><circle cx="14" cy="8.5" r="1" fill="#cc142b"/></svg>',
+  CHI:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="6" fill="#fff"/><rect y="6" width="18" height="6" fill="#d52b1e"/><rect width="6" height="6" fill="#0039a6"/><circle cx="3" cy="3" r="1.2" fill="#fff"/></svg>',
+  ARG:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="4" fill="#74acdf"/><rect y="4" width="18" height="4" fill="#fff"/><rect y="8" width="18" height="4" fill="#74acdf"/><circle cx="9" cy="6" r="1.4" fill="#f6b40e"/></svg>',
+  ESP:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="3" fill="#aa151b"/><rect y="3" width="18" height="6" fill="#f1bf00"/><rect y="9" width="18" height="3" fill="#aa151b"/></svg>',
+  AND:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="6" height="12" fill="#0018a8"/><rect x="6" width="6" height="12" fill="#fedf00"/><rect x="12" width="6" height="12" fill="#d52b1e"/></svg>',
+  CZE:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="6" fill="#fff"/><rect y="6" width="18" height="6" fill="#d7141a"/><polygon points="0,0 9,6 0,12" fill="#11457e"/></svg>',
+  SVK:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="4" fill="#fff"/><rect y="4" width="18" height="4" fill="#0b4ea2"/><rect y="8" width="18" height="4" fill="#ee1c25"/><rect x="4" y="3.5" width="3" height="4.5" fill="#ee1c25"/></svg>',
+  POL:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="6" fill="#fff"/><rect y="6" width="18" height="6" fill="#dc143c"/></svg>',
+  BUL:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="4" fill="#fff"/><rect y="4" width="18" height="4" fill="#00966e"/><rect y="8" width="18" height="4" fill="#d62612"/></svg>',
+  FIN:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="12" fill="#fff"/><rect x="5" width="3" height="12" fill="#003580"/><rect y="4.5" width="18" height="3" fill="#003580"/></svg>',
+  BEL:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="6" height="12" fill="#000"/><rect x="6" width="6" height="12" fill="#fdda24"/><rect x="12" width="6" height="12" fill="#ef3340"/></svg>',
+  NED:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="4" fill="#ae1c28"/><rect y="4" width="18" height="4" fill="#fff"/><rect y="8" width="18" height="4" fill="#21468b"/></svg>',
+  GRE:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="12" fill="#0d5eaf"/><rect y="2" width="18" height="1.5" fill="#fff"/><rect y="5" width="18" height="1.5" fill="#fff"/><rect y="8" width="18" height="1.5" fill="#fff"/><rect width="7" height="7" fill="#0d5eaf"/><rect x="2.8" width="1.4" height="7" fill="#fff"/><rect y="2.8" width="7" height="1.4" fill="#fff"/></svg>',
+  GBR:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="12" fill="#012169"/><rect x="7.5" width="3" height="12" fill="#fff"/><rect y="4.5" width="18" height="3" fill="#fff"/><rect x="8.1" width="1.8" height="12" fill="#c8102e"/><rect y="5.1" width="18" height="1.8" fill="#c8102e"/></svg>',
+  MON:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="6" fill="#ce1126"/><rect y="6" width="18" height="6" fill="#fff"/></svg>',
+  LIE:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="6" fill="#002b7f"/><rect y="6" width="18" height="6" fill="#ce1126"/><circle cx="4" cy="3" r="1.4" fill="#ffd83d"/></svg>',
+  LUX:'<svg class="flag" width="18" height="12" viewBox="0 0 18 12"><rect width="18" height="4" fill="#ef3340"/><rect y="4" width="18" height="4" fill="#fff"/><rect y="8" width="18" height="4" fill="#00a3e0"/></svg>'
 };
-const fSvg=c=>`<svg class="flg" viewBox="0 0 30 21">${FLG[c]||'<rect width="30" height="21" fill="#cbd5e1"/>'}</svg>`;
-const fTxt=c=>`${fSvg(c)}${c}`;
-
-const VENUE_NAT={
-  "Sölden":"AUT","Kitzbühel":"AUT","Schladming":"AUT","Flachau":"AUT","Gurgl":"AUT","Saalbach":"AUT","Innsbruck":"AUT",
-  "Adelboden":"SUI","Wengen":"SUI","Crans-Montana":"SUI","Lenzerheide":"SUI","St. Moritz":"SUI",
-  "Val d'Isère":"FRA","Chamonix":"FRA","Courchevel":"FRA","Francuske Alpe":"FRA",
-  "Val Gardena":"ITA","Alta Badia":"ITA","Madonna di Campiglio":"ITA","Bormio":"ITA","Cortina":"ITA","Santa Caterina":"ITA",
-  "Levi":"FIN",
-  "Garmisch":"GER",
-  "Sljeme":"CRO","Zagreb":"CRO",
-  "Kranjska Gora":"SLO",
-  "Bansko":"BUL",
-  "Naeba":"JPN","Sapporo":"JPN",
-  "Jasná":"SVK",
-  "Soldeu":"AND",
-  "Beaver Creek":"USA","Copper Mountain":"USA","Palisades Tahoe":"USA","Aspen":"USA","Sun Valley":"USA","Vail":"USA","Salt Lake City":"USA",
-  "Lake Louise":"CAN",
-  "Kvitfjell":"NOR","Hafjell":"NOR","Narvik":"NOR","Lillehammer":"NOR"
+const NAT_NAMES={
+  AUT:'Austrija',SUI:'Švicarska',NOR:'Norveška',ITA:'Italija',FRA:'Francuska',GER:'Njemačka',
+  USA:'SAD',CAN:'Kanada',SWE:'Švedska',SLO:'Slovenija',CRO:'Hrvatska',BRA:'Brazil',
+  JPN:'Japan',CHN:'Kina',KOR:'Južna Koreja',NZL:'Novi Zeland',CHI:'Čile',ARG:'Argentina',
+  ESP:'Španjolska',AND:'Andora',CZE:'Češka',SVK:'Slovačka',POL:'Poljska',BUL:'Bugarska',
+  FIN:'Finska',BEL:'Belgija',NED:'Nizozemska',GRE:'Grčka',GBR:'Velika Britanija',
+  MON:'Monako',LIE:'Lihtenštajn',LUX:'Luksemburg'
 };
-function venueNat(loc){
-  if(!loc)return null;
-  for(let k of Object.keys(VENUE_NAT))if(loc.includes(k))return VENUE_NAT[k];
-  return null;
-}
-function fmtEv(txt){
-  let n=venueNat(txt);
-  let flg=n?fSvg(n):'';
-  if(/^ZOI\s/.test(txt))return txt.replace(/^ZOI\s/,`${OLY_SVG} ZOI ${flg}`);
-  if(/^SP\s/.test(txt))return txt.replace(/^SP\s/,`🏅 SP ${flg}`);
-  return `${flg}${txt}`;
-}
+const DISCS=['SL','GS','SG','DH','AC'];
+const DISC_NAME={SL:'Slalom',GS:'Veleslalom',SG:'Super-G',DH:'Spust',AC:'Alpska kombinacija'};
+const WC_PTS=[100,80,60,50,45,40,36,32,29,26,24,22,20,18,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1];
 
-const MONTHS_GEN=["siječnja","veljače","ožujka","travnja","svibnja","lipnja","srpnja","kolovoza","rujna","listopada","studenoga","prosinca"];
-const DAYS_IN_MON=[0,31,28,31,30,31,30,31,31,30,31,30,31];
-function fillDays(selDay){
-  let m=+(document.getElementById('sbmon')?.value||1);
-  let el=document.getElementById('sbday');if(!el)return;
-  let cur=selDay||+el.value||15,max=DAYS_IN_MON[m]||31;
-  if(cur>max)cur=max;
-  el.innerHTML=Array.from({length:max},(_,i)=>`<option value="${i+1}" ${i+1===cur?'selected':''}>${i+1}.</option>`).join('');
-}
-function rndBday(){
-  let m=Math.floor(Math.random()*12)+1;
-  let d=Math.floor(Math.random()*DAYS_IN_MON[m])+1;
-  document.getElementById('sbmon').value=m;
-  fillDays(d);
-}
-function fmtBday(s){
-  let bYear=(2025+D.s)-(s.a||19);
-  if(s.bday&&s.bmon)return `${s.bday}. ${MONTHS_GEN[s.bmon-1]} ${bYear}.`;
-  return `${bYear}.`;
-}
-
-const PTS=[100,80,60,50,45,40,36,32,29,26,24,22,20,18,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1];
-const FIN_PTS=[100,80,60,50,45,40,36,32,29,26,24,22,20,18,16];
-
-const CLASSICS_KEY=["Kitzbühel","Wengen","Adelboden","Schladming","Bormio"];
-const FIXED_RACES=[
-  {l:"Sölden",d:"GS",cl:1},{l:"Levi",d:"SL",cl:1},{l:"Val d'Isère",d:"GS",cl:1},{l:"Val d'Isère",d:"SL",cl:1},
-  {l:"Val Gardena",d:"DH",cl:1},{l:"Val Gardena",d:"SG",cl:1},{l:"Alta Badia",d:"GS",cl:1},
-  {l:"Madonna di Campiglio",d:"SL",cl:1},{l:"Bormio",d:"DH",cl:1},{l:"Bormio",d:"AC",cl:1},
-  {l:"Adelboden",d:"GS",cl:1},{l:"Adelboden",d:"SL",cl:1},{l:"Wengen",d:"DH",cl:1},{l:"Wengen",d:"SL",cl:1},
-  {l:"Kitzbühel",d:"SG",cl:1},{l:"Kitzbühel",d:"DH",cl:1},{l:"Kitzbühel",d:"SL",cl:1},
-  {l:"Schladming",d:"GS",cl:1},{l:"Schladming",d:"SL",cl:1},{l:"Garmisch",d:"DH",cl:1}
+const BRANDS=[
+  {id:'atomic',name:'Atomic',bonus:{SL:1,GS:1},desc:'+1 SL & +1 GS pri potpisu i svake sezone rasta'},
+  {id:'head',name:'Head',bonus:{SG:1,DH:1},desc:'+1 SG & +1 DH pri potpisu i svake sezone rasta'},
+  {id:'stoeckli',name:'Stöckli',bonus:{GS:1,SG:1},desc:'+1 GS & +1 SG pri potpisu i svake sezone rasta'},
+  {id:'rossignol',name:'Rossignol',bonus:{SL:1,AC:1},desc:'+1 SL & +1 AC pri potpisu i svake sezone rasta'},
+  {id:'fischer',name:'Fischer',bonus:{DH:1,AC:1},desc:'+1 DH & +1 AC pri potpisu i svake sezone rasta'}
 ];
 
-const ROT_POOL={
-  SL:[{l:"Sljeme (Zagreb)",d:"SL"},{l:"Flachau",d:"SL"},{l:"Chamonix",d:"SL"},{l:"Gurgl",d:"SL"},{l:"Naeba (Japan)",d:"SL"},{l:"Kranjska Gora",d:"SL"},{l:"Palisades Tahoe",d:"SL"}],
-  GS:[{l:"Beaver Creek",d:"GS"},{l:"Kranjska Gora",d:"GS"},{l:"Bansko",d:"GS"},{l:"Palisades Tahoe",d:"GS"},{l:"Aspen",d:"GS"},{l:"Naeba (Japan)",d:"GS"},{l:"Jasná",d:"GS"}],
-  SG:[{l:"Beaver Creek",d:"SG"},{l:"Copper Mountain",d:"SG"},{l:"Cortina",d:"SG"},{l:"Kvitfjell",d:"SG"},{l:"Saalbach",d:"SG"},{l:"Lake Louise",d:"SG"},{l:"Crans-Montana",d:"SG"}],
-  DH:[{l:"Beaver Creek",d:"DH"},{l:"Lake Louise",d:"DH"},{l:"Kvitfjell",d:"DH"},{l:"Crans-Montana",d:"DH"},{l:"Saalbach",d:"DH"},{l:"Aspen",d:"DH"},{l:"Cortina",d:"DH"}],
-  AC:[{l:"Wengen",d:"AC"},{l:"Chamonix",d:"AC"},{l:"Crans-Montana",d:"AC"},{l:"Kvitfjell",d:"AC"},{l:"Santa Caterina",d:"AC"}]
+// Stvarne povijesne legende u mirovini (zaključno s prosincem 2026.)
+const LEGENDS=[
+  {n:'Ingemar Stenmark',c:'SWE',w:86,dw:{SL:40,GS:46,SG:0,DH:0,AC:0},g:{OV:3,SL:8,GS:8,SG:0,DH:0,AC:0},og:2,os:0,ob:1,wg:3,ws:1,wb:0},
+  {n:'Marcel Hirscher',c:'AUT',w:67,dw:{SL:32,GS:31,SG:1,DH:0,AC:0},g:{OV:8,SL:6,GS:6,SG:0,DH:0,AC:0},og:2,os:1,ob:0,wg:7,ws:4,wb:0},
+  {n:'Hermann Maier',c:'AUT',w:54,dw:{SL:0,GS:14,SG:24,DH:15,AC:1},g:{OV:4,SL:0,GS:3,SG:5,DH:2,AC:0},og:2,os:1,ob:1,wg:3,ws:2,wb:1},
+  {n:'Alberto Tomba',c:'ITA',w:50,dw:{SL:35,GS:15,SG:0,DH:0,AC:0},g:{OV:1,SL:4,GS:4,SG:0,DH:0,AC:0},og:3,os:2,ob:0,wg:2,ws:0,wb:2},
+  {n:'Marc Girardelli',c:'LUX',w:46,dw:{SL:16,GS:7,SG:9,DH:3,AC:11},g:{OV:5,SL:3,GS:1,SG:0,DH:2,AC:4},og:0,os:2,ob:0,wg:4,ws:4,wb:3},
+  {n:'Pirmin Zurbriggen',c:'SUI',w:40,dw:{SL:2,GS:7,SG:10,DH:10,AC:11},g:{OV:4,SL:0,GS:3,SG:4,DH:2,AC:3},og:1,os:0,ob:1,wg:4,ws:4,wb:1},
+  {n:'Aksel Lund Svindal',c:'NOR',w:36,dw:{SL:0,GS:4,SG:17,DH:14,AC:1},g:{OV:2,SL:0,GS:1,SG:5,DH:2,AC:1},og:2,os:1,ob:1,wg:5,ws:2,wb:2},
+  {n:'Benjamin Raich',c:'AUT',w:36,dw:{SL:14,GS:14,SG:1,DH:0,AC:7},g:{OV:1,SL:3,GS:2,SG:0,DH:0,AC:3},og:2,os:0,ob:2,wg:3,ws:6,wb:1},
+  {n:'Alexis Pinturault',c:'FRA',w:34,dw:{SL:3,GS:18,SG:1,DH:0,AC:10},g:{OV:1,SL:0,GS:1,SG:0,DH:0,AC:4},og:0,os:1,ob:2,wg:3,ws:1,wb:4},
+  {n:'Bode Miller',c:'USA',w:33,dw:{SL:5,GS:9,SG:5,DH:8,AC:6},g:{OV:2,SL:0,GS:1,SG:2,DH:0,AC:3},og:1,os:3,ob:2,wg:4,ws:1,wb:0},
+  {n:'Stephan Eberharter',c:'AUT',w:29,dw:{SL:0,GS:0,SG:6,DH:18,AC:0},g:{OV:2,SL:0,GS:0,SG:2,DH:3,AC:0},og:1,os:2,ob:1,wg:3,ws:1,wb:0},
+  {n:'Phil Mahre',c:'USA',w:27,dw:{SL:9,GS:7,SG:0,DH:0,AC:11},g:{OV:3,SL:1,GS:2,SG:0,DH:0,AC:4},og:1,os:1,ob:0,wg:1,ws:0,wb:0},
+  {n:'Ivica Kostelić',c:'CRO',w:26,dw:{SL:15,GS:0,SG:1,DH:0,AC:9},g:{OV:1,SL:2,GS:0,SG:0,DH:0,AC:3},og:0,os:4,ob:0,wg:1,ws:1,wb:1},
+  {n:'Franz Klammer',c:'AUT',w:25,dw:{SL:0,GS:0,SG:0,DH:25,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:5,AC:0},og:1,os:0,ob:0,wg:1,ws:1,wb:0},
+  {n:'Ted Ligety',c:'USA',w:25,dw:{SL:0,GS:24,SG:0,DH:0,AC:1},g:{OV:0,SL:0,GS:5,SG:0,DH:0,AC:0},og:2,os:0,ob:0,wg:5,ws:0,wb:2},
+  {n:'Peter Müller',c:'SUI',w:24,dw:{SL:0,GS:0,SG:2,DH:19,AC:3},g:{OV:0,SL:0,GS:0,SG:0,DH:2,AC:0},og:0,os:2,ob:0,wg:1,ws:2,wb:0},
+  {n:'Kjetil André Aamodt',c:'NOR',w:21,dw:{SL:1,GS:6,SG:5,DH:1,AC:8},g:{OV:1,SL:1,GS:1,SG:1,DH:0,AC:5},og:4,os:2,ob:2,wg:5,ws:4,wb:3},
+  {n:'Beat Feuz',c:'SUI',w:16,dw:{SL:0,GS:0,SG:3,DH:13,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:4,AC:0},og:1,os:1,ob:1,wg:1,ws:0,wb:2},
+  {n:'Didier Cuche',c:'SUI',w:21,dw:{SL:0,GS:3,SG:6,DH:12,AC:0},g:{OV:0,SL:0,GS:1,SG:1,DH:4,AC:0},og:0,os:1,ob:0,wg:1,ws:2,wb:1},
+  {n:'Bernhard Russi',c:'SUI',w:10,dw:{SL:0,GS:1,SG:0,DH:9,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:2,AC:0},og:1,os:1,ob:0,wg:2,ws:0,wb:0}
+];
+
+// Stvarni početni podaci aktivnih zvijezda do prosinca 2026. (pribraja se sve iz igre)
+const ACTIVE_HIST={
+  'Marco Odermatt':{w:56,dw:{SL:0,GS:30,SG:17,DH:9,AC:0},g:{OV:5,SL:0,GS:5,SG:4,DH:3,AC:0},og:2,os:1,ob:0,wg:3,ws:0,wb:0},
+  'Henrik Kristoffersen':{w:34,dw:{SL:26,GS:8,SG:0,DH:0,AC:0},g:{OV:0,SL:4,GS:1,SG:0,DH:0,AC:0},og:0,os:1,ob:2,wg:2,ws:1,wb:0},
+  'Dominik Paris':{w:24,dw:{SL:0,GS:0,SG:5,DH:19,AC:0},g:{OV:0,SL:0,GS:0,SG:1,DH:0,AC:0},og:0,os:0,ob:0,wg:1,ws:1,wb:0},
+  'Aleksander Aamodt Kilde':{w:21,dw:{SL:0,GS:0,SG:9,DH:12,AC:0},g:{OV:1,SL:0,GS:0,SG:2,DH:2,AC:0},og:0,os:1,ob:1,wg:0,ws:2,wb:0},
+  'Clément Noël':{w:15,dw:{SL:15,GS:0,SG:0,DH:0,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:0,AC:0},og:1,os:0,ob:0,wg:0,ws:0,wb:0},
+  'Vincent Kriechmayr':{w:18,dw:{SL:0,GS:0,SG:5,DH:13,AC:0},g:{OV:0,SL:0,GS:0,SG:1,DH:0,AC:0},og:0,os:0,ob:0,wg:2,ws:1,wb:1},
+  'Loïc Meillard':{w:7,dw:{SL:3,GS:3,SG:0,DH:0,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:0,AC:0},og:0,os:0,ob:1,wg:2,ws:1,wb:1},
+  'Lucas Pinheiro Braathen':{w:8,dw:{SL:5,GS:3,SG:0,DH:0,AC:0},g:{OV:0,SL:1,GS:0,SG:0,DH:0,AC:0},og:0,os:1,ob:0,wg:0,ws:0,wb:0},
+  'Manuel Feller':{w:6,dw:{SL:6,GS:0,SG:0,DH:0,AC:0},g:{OV:0,SL:1,GS:0,SG:0,DH:0,AC:0},og:0,os:0,ob:0,wg:0,ws:1,wb:0},
+  'Cyprien Sarrazin':{w:5,dw:{SL:0,GS:0,SG:1,DH:4,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:0,AC:0},og:0,os:0,ob:0,wg:0,ws:0,wb:0},
+  'Filip Zubčić':{w:3,dw:{SL:0,GS:3,SG:0,DH:0,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:0,AC:0},og:0,os:0,ob:0,wg:0,ws:1,wb:0},
+  'Atle Lie McGrath':{w:4,dw:{SL:4,GS:0,SG:0,DH:0,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:0,AC:0},og:0,os:0,ob:0,wg:0,ws:1,wb:0},
+  'Timon Haugan':{w:4,dw:{SL:4,GS:0,SG:0,DH:0,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:0,AC:0},og:0,os:0,ob:0,wg:0,ws:0,wb:0},
+  'Linus Straßer':{w:5,dw:{SL:5,GS:0,SG:0,DH:0,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:0,AC:0},og:0,os:0,ob:0,wg:0,ws:0,wb:1},
+  'Daniel Yule':{w:7,dw:{SL:7,GS:0,SG:0,DH:0,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:0,AC:0},og:0,os:0,ob:0,wg:0,ws:0,wb:0},
+  'Dave Ryding':{w:1,dw:{SL:1,GS:0,SG:0,DH:0,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:0,AC:0},og:0,os:0,ob:0,wg:0,ws:0,wb:0},
+  'Ryan Cochran-Siegle':{w:1,dw:{SL:0,GS:0,SG:1,DH:0,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:0,AC:0},og:0,os:1,ob:0,wg:0,ws:0,wb:0},
+  'Alexander Schmid':{w:0,dw:{SL:0,GS:0,SG:0,DH:0,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:0,AC:0},og:0,os:0,ob:0,wg:1,ws:0,wb:0},
+  'Franjo von Allmen':{w:4,dw:{SL:0,GS:0,SG:1,DH:3,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:0,AC:0},og:1,os:0,ob:0,wg:2,ws:0,wb:0},
+  'Raphael Haaser':{w:2,dw:{SL:0,GS:1,SG:1,DH:0,AC:0},g:{OV:0,SL:0,GS:0,SG:0,DH:0,AC:0},og:0,os:0,ob:0,wg:1,ws:1,wb:1}
 };
-const FIN_HOSTS=["Sun Valley","Saalbach","Soldeu","Lenzerheide","Courchevel","Hafjell"];
 
-const SP_HOST=["Crans-Montana","Narvik","Val Gardena","Vail","St. Moritz","Cortina"];
-const ZOI_HOST=["Francuske Alpe","Salt Lake City","Sapporo","Innsbruck","Lillehammer"];
+// 132 stvarna skijaša iz 32 države (svaka disciplina 55-75+ natjecatelja, AC 45+)
+const INIT_SKIERS=[
+  ['Marco Odermatt','SUI',29,{SL:56,GS:99,SG:98,DH:97,AC:86}],
+  ['Henrik Kristoffersen','NOR',32,{SL:96,GS:94,SG:55,DH:45,AC:80}],
+  ['Loïc Meillard','SUI',30,{SL:95,GS:95,SG:82,DH:65,AC:94}],
+  ['Lucas Pinheiro Braathen','BRA',26,{SL:96,GS:95,SG:62,DH:50,AC:82}],
+  ['Atle Lie McGrath','NOR',26,{SL:95,GS:90,SG:65,DH:52,AC:83}],
+  ['Timon Haugan','NOR',30,{SL:94,GS:87,SG:55,DH:45,AC:78}],
+  ['Clément Noël','FRA',29,{SL:97,GS:62,SG:45,DH:40,AC:72}],
+  ['Manuel Feller','AUT',34,{SL:94,GS:86,SG:50,DH:42,AC:75}],
+  ['Linus Straßer','GER',34,{SL:93,GS:74,SG:48,DH:40,AC:72}],
+  ['Cyprien Sarrazin','FRA',32,{SL:45,GS:76,SG:94,DH:96,AC:82}],
+  ['Franjo von Allmen','SUI',25,{SL:48,GS:72,SG:94,DH:96,AC:85}],
+  ['Vincent Kriechmayr','AUT',35,{SL:45,GS:74,SG:95,DH:95,AC:84}],
+  ['Dominik Paris','ITA',37,{SL:40,GS:60,SG:92,DH:95,AC:78}],
+  ['Aleksander Aamodt Kilde','NOR',34,{SL:52,GS:80,SG:94,DH:95,AC:88}],
+  ['Raphael Haaser','AUT',29,{SL:55,GS:90,SG:93,DH:84,AC:91}],
+  ['Filip Zubčić','CRO',33,{SL:85,GS:93,SG:66,DH:52,AC:84}],
+  ['Alexander Steen Olsen','NOR',25,{SL:91,GS:92,SG:58,DH:45,AC:80}],
+  ['Žan Kranjec','SLO',34,{SL:74,GS:93,SG:55,DH:45,AC:76}],
+  ['Gino Caviezel','SUI',34,{SL:62,GS:90,SG:89,DH:72,AC:87}],
+  ['Thomas Tumler','SUI',37,{SL:55,GS:91,SG:84,DH:68,AC:80}],
+  ['Stefan Brennsteiner','AUT',35,{SL:58,GS:91,SG:62,DH:48,AC:75}],
+  ['Marco Schwarz','AUT',31,{SL:91,GS:90,SG:86,DH:82,AC:95}],
+  ['Daniel Yule','SUI',33,{SL:92,GS:60,SG:42,DH:38,AC:70}],
+  ['Tanguy Nef','SUI',30,{SL:91,GS:72,SG:48,DH:40,AC:74}],
+  ['Ramon Zenhäusern','SUI',34,{SL:90,GS:55,SG:40,DH:36,AC:68}],
+  ['Marc Rochat','SUI',34,{SL:90,GS:58,SG:42,DH:38,AC:68}],
+  ['Fabio Gstrein','AUT',29,{SL:91,GS:75,SG:48,DH:40,AC:74}],
+  ['Johannes Strolz','AUT',34,{SL:89,GS:72,SG:65,DH:60,AC:90}],
+  ['Michael Matt','AUT',33,{SL:89,GS:64,SG:45,DH:38,AC:72}],
+  ['Dominik Raschner','AUT',32,{SL:88,GS:78,SG:52,DH:42,AC:76}],
+  ['Adrian Pertl','AUT',30,{SL:88,GS:66,SG:45,DH:38,AC:70}],
+  ['Joshua Sturm','AUT',25,{SL:86,GS:82,SG:52,DH:42,AC:76}],
+  ['Patrick Feurstein','AUT',30,{SL:62,GS:89,SG:65,DH:50,AC:76}],
+  ['Lukas Feurstein','AUT',25,{SL:55,GS:87,SG:89,DH:78,AC:86}],
+  ['Stefan Babinsky','AUT',30,{SL:42,GS:68,SG:90,DH:90,AC:80}],
+  ['Daniel Hemetsberger','AUT',35,{SL:40,GS:62,SG:89,DH:91,AC:78}],
+  ['Otmar Striedinger','AUT',35,{SL:40,GS:58,SG:87,DH:89,AC:76}],
+  ['Daniel Danklmaier','AUT',33,{SL:42,GS:60,SG:87,DH:88,AC:78}],
+  ['Christopher Neumayer','AUT',34,{SL:40,GS:56,SG:84,DH:87,AC:74}],
+  ['Nils Allegre','FRA',32,{SL:45,GS:68,SG:91,DH:91,AC:82}],
+  ['Maxence Muzaton','FRA',36,{SL:42,GS:58,SG:86,DH:90,AC:78}],
+  ['Blaise Giezendanner','FRA',35,{SL:40,GS:58,SG:86,DH:88,AC:76}],
+  ['Adrien Theaux','FRA',42,{SL:40,GS:55,SG:84,DH:86,AC:74}],
+  ['Matthieu Bailet','FRA',30,{SL:42,GS:62,SG:87,DH:88,AC:78}],
+  ['Nils Alphand','FRA',30,{SL:42,GS:64,SG:86,DH:87,AC:78}],
+  ['Paco Rassat','FRA',28,{SL:89,GS:74,SG:48,DH:40,AC:74}],
+  ['Steven Amiez','FRA',28,{SL:90,GS:70,SG:45,DH:38,AC:72}],
+  ['Leo Anguenot','FRA',28,{SL:76,GS:89,SG:56,DH:44,AC:78}],
+  ['Thibaut Favrot','FRA',32,{SL:68,GS:88,SG:58,DH:45,AC:76}],
+  ['Victor Muffat-Jeandet','FRA',37,{SL:85,GS:85,SG:68,DH:60,AC:88}],
+  ['Alexis Monney','SUI',26,{SL:44,GS:68,SG:91,DH:93,AC:83}],
+  ['Stefan Rogentin','SUI',32,{SL:44,GS:72,SG:92,DH:91,AC:84}],
+  ['Justin Murisier','SUI',34,{SL:62,GS:86,SG:90,DH:90,AC:91}],
+  ['Niels Hintermann','SUI',31,{SL:42,GS:60,SG:88,DH:92,AC:80}],
+  ['Arnaud Boisset','SUI',28,{SL:42,GS:65,SG:90,DH:89,AC:80}],
+  ['Lars Rösti','SUI',28,{SL:40,GS:60,SG:85,DH:88,AC:76}],
+  ['Josua Mettler','SUI',28,{SL:45,GS:72,SG:86,DH:87,AC:82}],
+  ['Fadri Janutin','SUI',26,{SL:84,GS:87,SG:55,DH:44,AC:78}],
+  ['Livio Simonet','SUI',28,{SL:78,GS:86,SG:54,DH:42,AC:76}],
+  ['Mattia Casse','ITA',36,{SL:42,GS:66,SG:92,DH:92,AC:80}],
+  ['Guglielmo Bosca','ITA',33,{SL:42,GS:66,SG:91,DH:89,AC:80}],
+  ['Florian Schieder','ITA',31,{SL:40,GS:60,SG:86,DH:91,AC:78}],
+  ['Christof Innerhofer','ITA',42,{SL:42,GS:60,SG:85,DH:87,AC:80}],
+  ['Pietro Zazzi','ITA',32,{SL:40,GS:60,SG:85,DH:86,AC:76}],
+  ['Giovanni Franzoni','ITA',25,{SL:56,GS:84,SG:89,DH:87,AC:88}],
+  ['Luca De Aliprandini','ITA',36,{SL:62,GS:91,SG:62,DH:48,AC:76}],
+  ['Alex Vinatzer','ITA',27,{SL:91,GS:87,SG:52,DH:42,AC:78}],
+  ['Filippo Della Vite','ITA',25,{SL:74,GS:89,SG:54,DH:42,AC:76}],
+  ['Tobias Kastlunger','ITA',27,{SL:87,GS:78,SG:48,DH:40,AC:74}],
+  ['Tommaso Sala','ITA',31,{SL:88,GS:68,SG:45,DH:38,AC:72}],
+  ['Stefano Gross','ITA',40,{SL:86,GS:58,SG:40,DH:35,AC:68}],
+  ['Simon Maurberger','ITA',31,{SL:84,GS:82,SG:55,DH:45,AC:80}],
+  ['Hannes Zingerle','ITA',31,{SL:66,GS:85,SG:54,DH:42,AC:74}],
+  ['Adrian Smiseth Sejersted','NOR',32,{SL:42,GS:64,SG:90,DH:91,AC:80}],
+  ['Fredrik Møller','NOR',26,{SL:48,GS:82,SG:90,DH:86,AC:84}],
+  ['Rasmus Windingstad','NOR',33,{SL:65,GS:88,SG:76,DH:62,AC:82}],
+  ['Sebastian Foss-Solevåg','NOR',35,{SL:88,GS:62,SG:42,DH:36,AC:70}],
+  ['Eirik Hystad Solberg','NOR',24,{SL:86,GS:82,SG:50,DH:40,AC:75}],
+  ['Simen Sellæg','NOR',26,{SL:44,GS:68,SG:84,DH:85,AC:78}],
+  ['Alexander Schmid','GER',32,{SL:68,GS:90,SG:65,DH:48,AC:78}],
+  ['Anton Grammel','GER',28,{SL:66,GS:86,SG:56,DH:44,AC:76}],
+  ['Julian Rauchfuss','GER',32,{SL:72,GS:85,SG:54,DH:42,AC:76}],
+  ['Sebastian Holzmann','GER',33,{SL:87,GS:64,SG:44,DH:38,AC:70}],
+  ['Fabian Gratz','GER',29,{SL:70,GS:84,SG:52,DH:42,AC:74}],
+  ['Romed Baumann','GER',40,{SL:42,GS:60,SG:86,DH:89,AC:78}],
+  ['Simon Jocher','GER',30,{SL:45,GS:66,SG:87,DH:87,AC:82}],
+  ['Dominik Schwaiger','GER',35,{SL:40,GS:58,SG:84,DH:86,AC:74}],
+  ['Luis Vogt','GER',24,{SL:42,GS:64,SG:83,DH:85,AC:76}],
+  ['River Radamus','USA',28,{SL:68,GS:90,SG:86,DH:74,AC:87}],
+  ['Ryan Cochran-Siegle','USA',34,{SL:44,GS:72,SG:92,DH:92,AC:84}],
+  ['Bryce Bennett','USA',34,{SL:38,GS:56,SG:86,DH:92,AC:74}],
+  ['Jared Goldberg','USA',35,{SL:40,GS:60,SG:87,DH:89,AC:78}],
+  ['Sam Morse','USA',30,{SL:40,GS:58,SG:84,DH:87,AC:75}],
+  ['Kyle Negomir','USA',28,{SL:44,GS:66,SG:85,DH:85,AC:80}],
+  ['Tommy Ford','USA',37,{SL:60,GS:88,SG:56,DH:44,AC:74}],
+  ['Bridger Gile','USA',27,{SL:72,GS:85,SG:54,DH:42,AC:76}],
+  ['Jett Seymour','USA',28,{SL:86,GS:64,SG:44,DH:38,AC:70}],
+  ['Luke Winters','USA',29,{SL:85,GS:68,SG:48,DH:40,AC:74}],
+  ['Benjamin Ritchie','USA',26,{SL:87,GS:70,SG:45,DH:38,AC:72}],
+  ['James Crawford','CAN',29,{SL:46,GS:74,SG:92,DH:92,AC:88}],
+  ['Cameron Alexander','CAN',29,{SL:40,GS:62,SG:89,DH:93,AC:78}],
+  ['Jeffrey Read','CAN',29,{SL:42,GS:64,SG:88,DH:88,AC:80}],
+  ['Brodie Seger','CAN',31,{SL:42,GS:64,SG:87,DH:88,AC:80}],
+  ['Broderick Thompson','CAN',32,{SL:42,GS:62,SG:85,DH:86,AC:78}],
+  ['Erik Read','CAN',35,{SL:83,GS:84,SG:58,DH:46,AC:82}],
+  ['Liam Wallace','CAN',27,{SL:78,GS:82,SG:52,DH:42,AC:75}],
+  ['Kristoffer Jakobsen','SWE',32,{SL:91,GS:68,SG:45,DH:38,AC:72}],
+  ['Fabian Ax Swartz','SWE',22,{SL:86,GS:80,SG:48,DH:40,AC:74}],
+  ['William Hansson','SWE',25,{SL:83,GS:82,SG:50,DH:40,AC:74}],
+  ['Mattias Rönngren','SWE',33,{SL:68,GS:84,SG:54,DH:42,AC:74}],
+  ['Miha Hrobat','SLO',31,{SL:42,GS:64,SG:89,DH:91,AC:80}],
+  ['Martin Čater','SLO',34,{SL:40,GS:58,SG:85,DH:87,AC:76}],
+  ['Nejc Naraločnik','SLO',27,{SL:40,GS:58,SG:82,DH:84,AC:74}],
+  ['Štefan Hadalin','SLO',31,{SL:85,GS:80,SG:52,DH:42,AC:82}],
+  ['Tijan Marovt','SLO',28,{SL:82,GS:74,SG:46,DH:38,AC:72}],
+  ['Samuel Kolega','CRO',27,{SL:90,GS:78,SG:46,DH:38,AC:74}],
+  ['Istok Rodeš','CRO',30,{SL:87,GS:64,SG:44,DH:36,AC:70}],
+  ['Tvrtko Ljutić','CRO',24,{SL:81,GS:79,SG:48,DH:40,AC:73}],
+  ['Dave Ryding','GBR',40,{SL:89,GS:54,SG:40,DH:35,AC:68}],
+  ['Billy Major','GBR',30,{SL:86,GS:62,SG:44,DH:38,AC:70}],
+  ['Laurie Taylor','GBR',30,{SL:85,GS:60,SG:42,DH:36,AC:68}],
+  ['Albert Popov','BUL',29,{SL:90,GS:76,SG:45,DH:38,AC:72}],
+  ['Kamen Zlatkov','BUL',29,{SL:81,GS:70,SG:44,DH:36,AC:68}],
+  ['Sam Maes','BEL',28,{SL:84,GS:88,SG:54,DH:42,AC:78}],
+  ['Armand Marchant','BEL',29,{SL:87,GS:74,SG:48,DH:40,AC:75}],
+  ['Joan Verdú','AND',31,{SL:60,GS:91,SG:76,DH:62,AC:80}],
+  ['Joaquim Salarich','ESP',32,{SL:85,GS:56,SG:40,DH:35,AC:68}],
+  ['Albert Ortega','ESP',28,{SL:68,GS:81,SG:66,DH:56,AC:80}],
+  ['Juan del Campo','ESP',32,{SL:82,GS:64,SG:44,DH:36,AC:70}],
+  ['Eduard Hallberg','FIN',23,{SL:86,GS:81,SG:48,DH:40,AC:74}],
+  ['Jesper Pohjolainen','FIN',25,{SL:81,GS:76,SG:46,DH:38,AC:71}],
+  ['Elian Lehto','FIN',26,{SL:42,GS:62,SG:85,DH:88,AC:78}],
+  ['AJ Ginnis','GRE',32,{SL:88,GS:56,SG:40,DH:35,AC:68}],
+  ['Jan Zabystřan','CZE',28,{SL:56,GS:76,SG:86,DH:86,AC:84}],
+  ['Filip Forejtek','CZE',29,{SL:64,GS:78,SG:74,DH:72,AC:78}],
+  ['Adam Žampa','SVK',36,{SL:81,GS:84,SG:58,DH:48,AC:80}],
+  ['Andreas Žampa','SVK',33,{SL:66,GS:82,SG:56,DH:45,AC:75}],
+  ['Piotr Habdas','POL',28,{SL:79,GS:78,SG:46,DH:38,AC:72}],
+  ['Michał Jasiczek','POL',32,{SL:80,GS:60,SG:42,DH:36,AC:68}],
+  ['Yohei Koyama','JPN',28,{SL:84,GS:66,SG:44,DH:36,AC:70}],
+  ['Seigo Kato','JPN',28,{SL:74,GS:83,SG:50,DH:40,AC:74}],
+  ['Shiro Aihara','JPN',25,{SL:81,GS:72,SG:45,DH:38,AC:71}],
+  ['Mingfu Xu','CHN',29,{SL:44,GS:64,SG:77,DH:79,AC:74}],
+  ['Yangming Zhang','CHN',32,{SL:54,GS:72,SG:75,DH:76,AC:75}],
+  ['Donghyun Jung','KOR',38,{SL:82,GS:75,SG:46,DH:38,AC:72}],
+  ['Sam Hadley','NZL',25,{SL:78,GS:77,SG:48,DH:40,AC:72}],
+  ['Willis Feasey','NZL',34,{SL:58,GS:76,SG:74,DH:72,AC:76}],
+  ['Henrik von Appen','CHI',32,{SL:42,GS:62,SG:83,DH:84,AC:78}],
+  ['Tiziano Gravier','ARG',24,{SL:64,GS:79,SG:72,DH:68,AC:77}],
+  ['Maarten Meiners','NED',34,{SL:64,GS:81,SG:56,DH:45,AC:74}],
+  ['Arnaud Alessandria','MON',33,{SL:42,GS:60,SG:78,DH:80,AC:75}],
+  ['Marco Pfiffner','LIE',32,{SL:56,GS:70,SG:79,DH:80,AC:78}]
+];
 
-function pickN(arr,n){let cp=[...arr];for(let i=cp.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[cp[i],cp[j]]=[cp[j],cp[i]]}return cp.slice(0,n)}
+const FIRST_NAMES={
+  AUT:['Lukas','Maximilian','Felix','Tobias','Julian','Florian','Moritz','Sebastian','Simon','David'],
+  SUI:['Noel','Luca','Nino','Livio','Sandro','Gian','Reto','Silvan','Ramon','Cédric'],
+  NOR:['Sivert','Aksel','Kasper','Mikkel','Sander','Eirik','Håkon','Vetle','Oskar','Simen'],
+  ITA:['Matteo','Lorenzo','Alessandro','Davide','Andrea','Marco','Federico','Riccardo','Nicolò','Simone'],
+  FRA:['Antoine','Hugo','Théo','Maxime','Arthur','Léo','Clément','Jules','Mathis','Victor'],
+  GER:['Jonas','Leon','Paul','Finn','Luis','Niklas','Jakob','Tim','Elias','Linus'],
+  USA:['Liam','Noah','Ethan','Caleb','Owen','Mason','Logan','Aiden','Cole','Hunter'],
+  CAN:['Jack','Liam','Lucas','Noah','Benjamin','William','Nathan','Samuel','Gabriel','Xavier'],
+  SWE:['Erik','Axel','Filip','Oscar','Gustav','Viktor','Albin','Emil','Anton','Hugo'],
+  SLO:['Žan','Rok','Miha','Anže','Luka','Nejc','Jaka','Klemen','Vid','Tilen'],
+  CRO:['Marko','Luka','Ivan','Filip','Petar','Matej','Borna','Tin','Karlo','Ante'],
+  BRA:['Lucas','Gabriel','Mateus','Rafael','Pedro','Bruno','Tiago','Felipe','Henrique','Caio'],
+  JPN:['Haruto','Ren','Yuto','Sota','Riku','Kaito','Asahi','Minato','Hayato','Takumi'],
+  CHN:['Wei','Hao','Jun','Ming','Zhiqiang','Jian','Bo','Chen','Lei','Yu'],
+  KOR:['Minho','Jisung','Hyunwoo','Seojun','Dohyun','Gunwoo','Jihoon','Taehyun'],
+  NZL:['Liam','Jack','George','Oliver','Harry','Charlie','Max','Sam'],
+  CHI:['Matías','Benjamín','Vicente','Martín','Joaquín','Sebastián','Tomás','Diego'],
+  ARG:['Mateo','Bautista','Juan','Santiago','Valentín','Nicolás','Facundo','Franco'],
+  ESP:['Alejandro','Pablo','Álvaro','Adrián','Javier','Carlos','Iker','Marc'],
+  AND:['Joan','Marc','Pau','Àlex','Pol','Biel','Oriol','Roger'],
+  CZE:['Jan','Jakub','Tomáš','Ondřej','Filip','Matěj','Lukáš','Vojtěch'],
+  SVK:['Jakub','Samuel','Adam','Tomáš','Martin','Lukáš','Matej','Filip'],
+  POL:['Kacper','Jakub','Szymon','Jan','Filip','Mikołaj','Wojciech','Piotr'],
+  BUL:['Georgi','Dimitar','Ivan','Nikolay','Aleksandar','Petar','Martin','Kaloyan'],
+  FIN:['Eetu','Leo','Onni','Väinö','Elias','Oliver','Noel','Aaro'],
+  BEL:['Arthur','Noah','Louis','Liam','Jules','Lucas','Victor','Mathis'],
+  NED:['Daan','Sem','Milan','Levi','Luuk','Bram','Finn','Jesse'],
+  GRE:['Giorgos','Dimitris','Konstantinos','Nikos','Giannis','Alexandros','Christos'],
+  GBR:['Oliver','George','Arthur','Noah','Harry','Leo','Charlie','Jack'],
+  MON:['Louis','Pierre','Alexandre','Nicolas','Julien','Thomas'],
+  LIE:['Lukas','Fabian','Marco','Simon','David','Jonas'],
+  LUX:['Noah','Leo','Louis','Gabriel','Liam','Ben']
+};
+const LAST_NAMES={
+  AUT:['Gruber','Huber','Bauer','Wagner','Müller','Pichler','Steiner','Moser','Mayer','Hofer'],
+  SUI:['Müller','Meier','Schmid','Keller','Weber','Huber','Schneider','Meyer','Steiner','Frei'],
+  NOR:['Hansen','Johansen','Olsen','Larsen','Andersen','Pedersen','Nilsen','Kristiansen','Jensen','Karlsen'],
+  ITA:['Rossi','Russo','Ferrari','Esposito','Bianchi','Romano','Colombo','Ricci','Marino','Greco'],
+  FRA:['Martin','Bernard','Thomas','Petit','Robert','Richard','Durand','Dubois','Moreau','Laurent'],
+  GER:['Müller','Schmidt','Schneider','Fischer','Weber','Meyer','Wagner','Becker','Schulz','Hoffmann'],
+  USA:['Smith','Johnson','Williams','Brown','Jones','Miller','Davis','Wilson','Anderson','Taylor'],
+  CAN:['Smith','Brown','Tremblay','Martin','Roy','Gagnon','Lee','Wilson','Johnson','MacDonald'],
+  SWE:['Andersson','Johansson','Karlsson','Nilsson','Eriksson','Larsson','Olsson','Persson','Svensson','Gustafsson'],
+  SLO:['Novak','Horvat','Kovačič','Krajnc','Zupančič','Potočnik','Kovač','Mlakar','Vidmar','Kos'],
+  CRO:['Horvat','Kovačević','Babić','Marić','Jurić','Novak','Kovačić','Knežević','Vuković','Marković'],
+  BRA:['Silva','Santos','Oliveira','Souza','Rodrigues','Ferreira','Alves','Pereira','Lima','Gomes'],
+  JPN:['Sato','Suzuki','Takahashi','Tanaka','Watanabe','Ito','Yamamoto','Nakamura','Kobayashi','Kato'],
+  CHN:['Wang','Li','Zhang','Liu','Chen','Yang','Huang','Zhao','Wu','Zhou'],
+  KOR:['Kim','Lee','Park','Choi','Jung','Kang','Cho','Yoon'],
+  NZL:['Smith','Wilson','Williams','Brown','Taylor','Jones','Williamson','Scott'],
+  CHI:['González','Muñoz','Rojas','Díaz','Pérez','Soto','Contreras','Silva'],
+  ARG:['González','Rodríguez','Gómez','Fernández','López','Díaz','Martínez','Pérez'],
+  ESP:['García','Rodríguez','González','Fernández','López','Martínez','Sánchez','Pérez'],
+  AND:['Font','Vila','Pujol','Soler','Riba','Torres','Martí','Casals'],
+  CZE:['Novák','Svoboda','Novotný','Dvořák','Černý','Procházka','Kučera','Veselý'],
+  SVK:['Horváth','Kováč','Varga','Tóth','Nagy','Baláž','Szabó','Molnár'],
+  POL:['Nowak','Kowalski','Wiśniewski','Wójcik','Kowalczyk','Kamiński','Lewandowski','Zieliński'],
+  BUL:['Ivanov','Georgiev','Dimitrov','Petrov','Nikolov','Hristov','Stoyanov','Todorov'],
+  FIN:['Korhonen','Virtanen','Mäkinen','Nieminen','Mäkelä','Hämäläinen','Laine','Heikkinen'],
+  BEL:['Peeters','Janssens','Maes','Jacobs','Mertens','Willems','Claes','Goossens'],
+  NED:['De Jong','Jansen','De Vries','Van den Berg','Van Dijk','Bakker','Janssen','Visser'],
+  GRE:['Papadopoulos','Vlahos','Angelopoulos','Nikolaidis','Georgiou','Petridis','Oikonomou'],
+  GBR:['Smith','Jones','Taylor','Brown','Williams','Wilson','Johnson','Davies'],
+  MON:['Rinaldi','Grimaldi','Biancheri','Pastor','Viale','Crovetto'],
+  LIE:['Frick','Beck','Vogt','Büchel','Marxer','Hasler'],
+  LUX:['Schmit','Muller','Weber','Hoffmann','Wagner','Thill']
+};
 
-function buildCal(szn){
-  let rot=[
-    ...pickN(ROT_POOL.SL,2),
-    ...pickN(ROT_POOL.GS,2),
-    ...pickN(ROT_POOL.SG,3),
-    ...pickN(ROT_POOL.DH,2),
-    ...pickN(ROT_POOL.AC,2)
-  ];
-  let fh=FIN_HOSTS[(szn-1)%FIN_HOSTS.length];
-  let finals=[
-    {l:`${fh} (Finale)`,d:"DH",fin:1},
-    {l:`${fh} (Finale)`,d:"SG",fin:1},
-    {l:`${fh} (Finale)`,d:"GS",fin:1},
-    {l:`${fh} (Finale)`,d:"SL",fin:1}
-  ];
-  let c=[
-    FIXED_RACES[0],FIXED_RACES[1],rot[0],rot[4],rot[7],
-    FIXED_RACES[2],FIXED_RACES[3],FIXED_RACES[4],FIXED_RACES[5],FIXED_RACES[6],FIXED_RACES[7],
-    FIXED_RACES[8],FIXED_RACES[9],rot[2],rot[9],
-    FIXED_RACES[10],FIXED_RACES[11],FIXED_RACES[12],FIXED_RACES[13],
-    FIXED_RACES[14],FIXED_RACES[15],FIXED_RACES[16],
-    FIXED_RACES[17],FIXED_RACES[18],FIXED_RACES[19],
-    rot[1],rot[3],rot[5],rot[6],rot[8],rot[10],
-    ...finals
-  ].map(x=>({...x}));
+const BASE_CAL=[
+  {loc:'Sölden',nat:'AUT',d:'GS',m:0},{loc:'Levi',nat:'FIN',d:'SL',m:0},{loc:'Gurgl',nat:'AUT',d:'SL',m:0},
+  {loc:'Copper Mountain',nat:'USA',d:'GS',m:0},{loc:'Beaver Creek',nat:'USA',d:'DH',m:0},{loc:'Beaver Creek',nat:'USA',d:'SG',m:0},{loc:'Beaver Creek',nat:'USA',d:'GS',m:0},
+  {loc:'Val d\'Isère',nat:'FRA',d:'GS',m:0},{loc:'Val d\'Isère',nat:'FRA',d:'SL',m:0},
+  {loc:'Val Gardena',nat:'ITA',d:'SG',m:0},{loc:'Val Gardena',nat:'ITA',d:'DH',m:0},
+  {loc:'Alta Badia',nat:'ITA',d:'GS',m:0},{loc:'Alta Badia',nat:'ITA',d:'SL',m:0},
+  {loc:'Madonna di Campiglio',nat:'ITA',d:'SL',m:0},
+  {loc:'Bormio',nat:'ITA',d:'DH',m:0},{loc:'Bormio',nat:'ITA',d:'AC',m:0},
+  {loc:'Adelboden',nat:'SUI',d:'GS',m:0},{loc:'Adelboden',nat:'SUI',d:'SL',m:0},
+  {loc:'Wengen',nat:'SUI',d:'AC',m:0},{loc:'Wengen',nat:'SUI',d:'DH',m:0},{loc:'Wengen',nat:'SUI',d:'SL',m:0},
+  {loc:'Kitzbühel',nat:'AUT',d:'SG',m:0},{loc:'Kitzbühel',nat:'AUT',d:'DH',m:0},{loc:'Kitzbühel',nat:'AUT',d:'SL',m:0},
+  {loc:'Schladming',nat:'AUT',d:'GS',m:0},{loc:'Schladming',nat:'AUT',d:'SL',m:0},
+  {loc:'Garmisch-Partenkirchen',nat:'GER',d:'DH',m:0},{loc:'Garmisch-Partenkirchen',nat:'GER',d:'AC',m:0},
+  {loc:'Chamonix',nat:'FRA',d:'SL',m:0},
+  {loc:'Crans-Montana',nat:'SUI',d:'DH',m:0},{loc:'Crans-Montana',nat:'SUI',d:'SG',m:0},
+  {loc:'Kranjska Gora',nat:'SLO',d:'GS',m:0},{loc:'Kranjska Gora',nat:'SLO',d:'SL',m:0},
+  {loc:'Kvitfjell',nat:'NOR',d:'DH',m:0},{loc:'Kvitfjell',nat:'NOR',d:'SG',m:0},
+  {loc:'Sun Valley (Finale)',nat:'USA',d:'DH',m:0},{loc:'Sun Valley (Finale)',nat:'USA',d:'SG',m:0},{loc:'Sun Valley (Finale)',nat:'USA',d:'GS',m:0},{loc:'Sun Valley (Finale)',nat:'USA',d:'SL',m:0}
+];
 
-  if(szn%4===1 || szn%4===3){
-    let idx=Math.floor((szn-1)/2)%SP_HOST.length;
-    let h=SP_HOST[idx];
-    c.splice(25,0,
-      {l:`SP ${h}`,d:"DH",t:"SP"},
-      {l:`SP ${h}`,d:"SG",t:"SP"},
-      {l:`SP ${h}`,d:"GS",t:"SP"},
-      {l:`SP ${h}`,d:"SL",t:"SP"},
-      {l:`SP ${h}`,d:"AC",t:"SP"}
-    );
-  }else if(szn%4===0){
-    let idx=(Math.floor(szn/4)-1)%ZOI_HOST.length;
-    let h=ZOI_HOST[idx];
-    c.splice(25,0,
-      {l:`ZOI ${h}`,d:"DH",t:"ZOI"},
-      {l:`ZOI ${h}`,d:"SG",t:"ZOI"},
-      {l:`ZOI ${h}`,d:"GS",t:"ZOI"},
-      {l:`ZOI ${h}`,d:"SL",t:"ZOI"},
-      {l:`ZOI ${h}`,d:"AC",t:"ZOI"}
-    );
-  }
-  return c;
+const MAJOR_HOSTS={
+  2027:{t:'SP',name:'Svjetsko prvenstvo Crans-Montana 2027',nat:'SUI'},
+  2029:{t:'SP',name:'Svjetsko prvenstvo Narvik 2029',nat:'NOR'},
+  2030:{t:'ZOI',name:'ZOI Francuske Alpe 2030',nat:'FRA'},
+  2031:{t:'SP',name:'Svjetsko prvenstvo Val Gardena 2031',nat:'ITA'},
+  2033:{t:'SP',name:'Svjetsko prvenstvo 2033',nat:'AUT'},
+  2034:{t:'ZOI',name:'ZOI Salt Lake City 2034',nat:'USA'}
+};
+
+let D=null, curTab='dash', standSub='OV', wikiSub='prof', hofSub='alltime', allSub='ALL';
+
+function sznLabel(s){let y=2026+s;return `${y}/${String(y+1).slice(-2)}`;}
+function actSk(){return D.skiers.filter(s=>!s.ret);}
+function userSk(){return D.skiers.find(s=>s.isUser);}
+function totPts(s){return DISCS.reduce((a,d)=>a+(s.pts[d]||0),0);}
+function skFlag(c){return FLAGS[c]||FLAGS.AUT;}
+function brandObj(id){return BRANDS.find(b=>b.id===id);}
+
+function makeSkier(id,name,nat,age,rt,isUser=false){
+  let hist=ACTIVE_HIST[name];
+  return {
+    id,name,nat,age,rt,isUser,ret:false,
+    pts:{SL:0,GS:0,SG:0,DH:0,AC:0},
+    wcsl:{SL:rt.SL>75?(rt.SL-70)*12:0,GS:rt.GS>75?(rt.GS-70)*12:0,SG:rt.SG>75?(rt.SG-70)*12:0,DH:rt.DH>75?(rt.DH-70)*12:0,AC:rt.AC>75?(rt.AC-70)*10:0},
+    wins:hist?hist.w:0,
+    dw:hist?{...hist.dw}:{SL:0,GS:0,SG:0,DH:0,AC:0},
+    pods:hist?Math.round(hist.w*2.4):0,
+    globes:hist?{...hist.g}:{OV:0,SL:0,GS:0,SG:0,DH:0,AC:0},
+    medals:hist?{og:hist.og,os:hist.os,ob:hist.ob,wg:hist.wg,ws:hist.ws,wb:hist.wb}:{og:0,os:0,ob:0,wg:0,ws:0,wb:0},
+    majStarts:{ZOI:0,SP:0},
+    majBest:{ZOI:999,SP:999},
+    majLog:[],
+    seasons:[],
+    diary:[],
+    bestRes:{SL:999,GS:999,SG:999,DH:999,AC:999,OV:999,MAJ:999},
+    rookieWon:false,
+    sponsor:null,
+    fatigue:0,
+    form:0,
+    starts:0
+  };
 }
 
-const SPONSORS={
-  atomic:{name:"Atomic",bonus:{SL:1,GS:1},goal:"Osvoji barem 120 bodova u sezoni"},
-  head:{name:"Head",bonus:{SG:1,DH:1},goal:"Osvoji barem 120 bodova u sezoni"},
-  rossignol:{name:"Rossignol",bonus:{SL:1,AC:1},goal:"Ostvari barem 1 Top 12 plasman"},
-  fischer:{name:"Fischer",bonus:{GS:1,SG:1},goal:"Ostvari barem 1 Top 12 plasman"},
-  stockli:{name:"Stöckli",bonus:{SL:1,GS:1,SG:1,DH:1},goal:"Osvoji barem 1 postolje u sezoni"}
-};
+function addDiary(sk,key,txt,ageOverride,sznOverride){
+  if(!sk.diary)sk.diary=[];
+  let age=ageOverride!==undefined?ageOverride:sk.age;
+  let szn=sznOverride!==undefined?sznOverride:sznLabel(D.s);
+  let idx=sk.diary.findIndex(x=>x.k===key);
+  let entry={k:key,age,szn,txt};
+  if(idx>=0)sk.diary[idx]=entry;
+  else sk.diary.push(entry);
+}
 
-const mkD=arr=>({SL:arr.includes('SL'),GS:arr.includes('GS'),SG:arr.includes('SG'),DH:arr.includes('DH'),AC:arr.includes('AC')});
+function buildCalendar(s){
+  let cal=BASE_CAL.map((r,i)=>({...r,id:i,done:false,res:null}));
+  let yr=2027+s;
+  let maj=MAJOR_HOSTS[yr];
+  if(!maj && yr%2===1) maj={t:'SP',name:`Svjetsko prvenstvo ${yr}`,nat:'AUT'};
+  if(!maj && (yr-2026)%4===0) maj={t:'ZOI',name:`Zimske olimpijske igre ${yr}`,nat:'SUI'};
+  if(maj){
+    let ins=26;
+    let mRaces=['DH','SG','AC','GS','SL'].map((d,k)=>({
+      loc:`${maj.name}`,nat:maj.nat,d,m:maj.t==='ZOI'?2:1,done:false,res:null
+    }));
+    cal.splice(ins,0,...mRaces);
+  }
+  return cal;
+}
 
-function seedWcsl(s){
-  let w={SL:0,GS:0,SG:0,DH:0,AC:0};
-  if(s.m)return w;
-  ['SL','GS','SG','DH'].forEach(d=>{
-    if((!s.discs||s.discs[d])&&s[d]>=75)w[d]=Math.round(Math.pow(s[d]-72,2)*0.95);
+function createNewCareer(name,nat,focus){
+  let uRt={SL:63,GS:63,SG:62,DH:62,AC:64};
+  if(focus==='TECH'){uRt.SL=67;uRt.GS=67;uRt.AC=66;}
+  else if(focus==='SPEED'){uRt.SG=67;uRt.DH=67;uRt.AC=65;}
+  else {uRt.SL=65;uRt.GS=65;uRt.SG=65;uRt.DH=65;uRt.AC=67;}
+  let skiers=[makeSkier(1,name.trim()||'Luka Horvat',nat,19,uRt,true)];
+  INIT_SKIERS.forEach((it,idx)=>{
+    skiers.push(makeSkier(idx+2,it[0],it[1],it[2],{...it[3]},false));
   });
-  let acSk=Math.round((s.SL+s.DH)/2);
-  if((!s.discs||s.discs.AC)&&acSk>=72)w.AC=Math.round(Math.pow(acSk-70,2)*0.5);
-  return w;
+  let u=skiers[0];
+  D={
+    s:0,
+    skiers,
+    nextId:skiers.length+2,
+    cal:buildCalendar(0),
+    news:[],
+    hofSeasons:[],
+    retiredUsers:D&&D.retiredUsers?D.retiredUsers:[],
+    lastSim:null,
+    lastGrowth:null
+  };
+  addDiary(u,'debut',`🎿 Debi u Svjetskom kupu (${sznLabel(0)})!`);
+  pushNews(`Sezona ${sznLabel(0)} počinje u Söldenu! ${u.name} (${NAT_NAMES[u.nat]}) debitira u Svjetskom kupu.`,false);
+  save();
 }
 
-const DEF=[
-{id:1,n:"Marco Odermatt",c:"SUI",a:29,SL:45,GS:98,SG:97,DH:95,discs:mkD(['GS','SG','DH'])},
-{id:2,n:"Filip Zubčić",c:"CRO",a:33,SL:81,GS:91,SG:62,DH:45,discs:mkD(['SL','GS'])},
-{id:3,n:"Henrik Kristoffersen",c:"NOR",a:32,SL:93,GS:92,SG:50,DH:40,discs:mkD(['SL','GS'])},
-{id:4,n:"Loïc Meillard",c:"SUI",a:30,SL:91,GS:90,SG:79,DH:58,discs:mkD(['SL','GS','SG','AC'])},
-{id:5,n:"Manuel Feller",c:"AUT",a:34,SL:94,GS:83,SG:45,DH:40,discs:mkD(['SL','GS'])},
-{id:6,n:"Cyprien Sarrazin",c:"FRA",a:32,SL:45,GS:68,SG:91,DH:96,discs:mkD(['SG','DH'])},
-{id:7,n:"Vincent Kriechmayr",c:"AUT",a:35,SL:40,GS:65,SG:93,DH:93,discs:mkD(['SG','DH'])},
-{id:8,n:"Linus Strasser",c:"GER",a:34,SL:92,GS:70,SG:45,DH:40,discs:mkD(['SL','GS'])},
-{id:9,n:"Samuel Kolega",c:"CRO",a:27,SL:84,GS:65,SG:40,DH:35,discs:mkD(['SL'])},
-{id:10,n:"Istok Rodeš",c:"CRO",a:30,SL:81,GS:55,SG:35,DH:30,discs:mkD(['SL'])},
-{id:11,n:"Aleksander Kilde",c:"NOR",a:34,SL:50,GS:75,SG:94,DH:95,discs:mkD(['SG','DH'])},
-{id:12,n:"Lucas Braathen",c:"BRA",a:26,SL:92,GS:90,SG:65,DH:45,discs:mkD(['SL','GS'])},
-{id:13,n:"Clément Noël",c:"FRA",a:29,SL:95,GS:50,SG:40,DH:35,discs:mkD(['SL'])},
-{id:14,n:"Dominik Paris",c:"ITA",a:37,SL:35,GS:55,SG:89,DH:92,discs:mkD(['SG','DH'])},
-{id:15,n:"Žan Kranjec",c:"SLO",a:34,SL:65,GS:91,SG:50,DH:40,discs:mkD(['SL','GS'])},
-{id:16,n:"Atle Lie McGrath",c:"NOR",a:26,SL:90,GS:86,SG:72,DH:52,discs:mkD(['SL','GS','AC'])},
-{id:17,n:"Timon Haugan",c:"NOR",a:30,SL:90,GS:82,SG:60,DH:45,discs:mkD(['SL','GS'])},
-{id:18,n:"Marco Schwarz",c:"AUT",a:31,SL:89,GS:88,SG:83,DH:78,discs:mkD(['SL','GS','SG','AC'])},
-{id:19,n:"Alexander Steen Olsen",c:"NOR",a:25,SL:87,GS:89,SG:60,DH:45,discs:mkD(['SL','GS'])},
-{id:20,n:"Thomas Tumler",c:"SUI",a:37,SL:55,GS:88,SG:76,DH:55,discs:mkD(['GS','SG'])},
-{id:21,n:"Gino Caviezel",c:"SUI",a:34,SL:50,GS:86,SG:83,DH:65,discs:mkD(['GS','SG'])},
-{id:22,n:"Stefan Brennsteiner",c:"AUT",a:35,SL:50,GS:87,SG:68,DH:45,discs:mkD(['GS'])},
-{id:23,n:"Raphael Haaser",c:"AUT",a:29,SL:62,GS:83,SG:88,DH:82,discs:mkD(['GS','SG','DH','AC'])},
-{id:24,n:"Nils Allègre",c:"FRA",a:32,SL:40,GS:62,SG:89,DH:88,discs:mkD(['SG','DH'])},
-{id:25,n:"Franjo von Allmen",c:"SUI",a:25,SL:45,GS:65,SG:89,DH:92,discs:mkD(['SG','DH'])},
-{id:26,n:"Alexis Monney",c:"SUI",a:26,SL:48,GS:60,SG:86,DH:90,discs:mkD(['SG','DH','AC'])},
-{id:27,n:"Justin Murisier",c:"SUI",a:34,SL:68,GS:82,SG:85,DH:87,discs:mkD(['GS','SG','DH','AC'])},
-{id:28,n:"Mattia Casse",c:"ITA",a:36,SL:35,GS:55,SG:87,DH:88,discs:mkD(['SG','DH'])},
-{id:29,n:"Guglielmo Bosca",c:"ITA",a:33,SL:35,GS:58,SG:86,DH:84,discs:mkD(['SG','DH'])},
-{id:30,n:"Bryce Bennett",c:"USA",a:34,SL:30,GS:45,SG:78,DH:87,discs:mkD(['SG','DH'])},
-{id:31,n:"Ryan Cochran-Siegle",c:"USA",a:34,SL:55,GS:68,SG:87,DH:88,discs:mkD(['SG','DH','AC'])},
-{id:32,n:"River Radamus",c:"USA",a:28,SL:70,GS:85,SG:80,DH:68,discs:mkD(['GS','SG','AC'])},
-{id:33,n:"James Crawford",c:"CAN",a:29,SL:58,GS:65,SG:88,DH:89,discs:mkD(['SG','DH','AC'])},
-{id:34,n:"Cameron Alexander",c:"CAN",a:29,SL:35,GS:55,SG:84,DH:88,discs:mkD(['SG','DH'])},
-{id:35,n:"Daniel Yule",c:"SUI",a:33,SL:91,GS:55,SG:40,DH:35,discs:mkD(['SL'])},
-{id:36,n:"Marc Rochat",c:"SUI",a:34,SL:88,GS:55,SG:40,DH:35,discs:mkD(['SL'])},
-{id:37,n:"Fabio Gstrein",c:"AUT",a:29,SL:87,GS:70,SG:45,DH:40,discs:mkD(['SL'])},
-{id:38,n:"Johannes Strolz",c:"AUT",a:34,SL:86,GS:72,SG:68,DH:68,discs:mkD(['SL','AC'])},
-{id:39,n:"Alex Vinatzer",c:"ITA",a:27,SL:88,GS:81,SG:45,DH:40,discs:mkD(['SL','GS'])},
-{id:40,n:"Tommaso Sala",c:"ITA",a:31,SL:85,GS:65,SG:40,DH:35,discs:mkD(['SL'])},
-{id:41,n:"Kristoffer Jakobsen",c:"SWE",a:32,SL:88,GS:68,SG:40,DH:35,discs:mkD(['SL'])},
-{id:42,n:"Dave Ryding",c:"GBR",a:40,SL:87,GS:50,SG:35,DH:30,discs:mkD(['SL'])},
-{id:43,n:"Albert Popov",c:"BUL",a:29,SL:86,GS:62,SG:40,DH:35,discs:mkD(['SL'])},
-{id:44,n:"Joan Verdú",c:"AND",a:31,SL:55,GS:87,SG:70,DH:50,discs:mkD(['GS','SG'])},
-{id:45,n:"Miha Hrobat",c:"SLO",a:31,SL:45,GS:55,SG:83,DH:87,discs:mkD(['SG','DH'])},
-{id:46,n:"Stefan Babinsky",c:"AUT",a:30,SL:45,GS:58,SG:85,DH:84,discs:mkD(['SG','DH'])},
-{id:47,n:"Alexis Pinturault",c:"FRA",a:35,SL:83,GS:86,SG:80,DH:70,discs:mkD(['SL','GS','SG','AC'])},
-{id:48,n:"Tanguy Nef",c:"SUI",a:30,SL:86,GS:65,SG:40,DH:35,discs:mkD(['SL'])},
-{id:49,n:"Ramon Zenhäusern",c:"SUI",a:34,SL:85,GS:50,SG:35,DH:30,discs:mkD(['SL'])},
-{id:50,n:"Luca Aerni",c:"SUI",a:33,SL:84,GS:76,SG:62,DH:62,discs:mkD(['SL','GS','AC'])},
-{id:51,n:"Filippo Della Vite",c:"ITA",a:25,SL:65,GS:85,SG:55,DH:40,discs:mkD(['GS'])},
-{id:52,n:"Giovanni Borsotti",c:"ITA",a:36,SL:55,GS:82,SG:65,DH:45,discs:mkD(['GS'])},
-{id:53,n:"Florian Schieder",c:"ITA",a:31,SL:35,GS:50,SG:82,DH:87,discs:mkD(['SG','DH'])},
-{id:54,n:"Otmar Striedinger",c:"AUT",a:35,SL:35,GS:48,SG:83,DH:86,discs:mkD(['SG','DH'])},
-{id:55,n:"Daniel Hemetsberger",c:"AUT",a:35,SL:40,GS:55,SG:85,DH:87,discs:mkD(['SG','DH'])},
-{id:56,n:"Adrian Smiseth Sejersted",c:"NOR",a:32,SL:45,GS:60,SG:87,DH:86,discs:mkD(['SG','DH'])},
-{id:57,n:"Rasmus Windingstad",c:"NOR",a:33,SL:60,GS:83,SG:76,DH:55,discs:mkD(['GS','SG'])},
-{id:58,n:"Brodie Seger",c:"CAN",a:31,SL:52,GS:60,SG:83,DH:84,discs:mkD(['SG','DH','AC'])},
-{id:59,n:"Jeffrey Read",c:"CAN",a:29,SL:50,GS:58,SG:84,DH:83,discs:mkD(['SG','DH','AC'])},
-{id:60,n:"Jared Goldberg",c:"USA",a:35,SL:45,GS:55,SG:81,DH:84,discs:mkD(['SG','DH'])},
-{id:61,n:"Benjamin Ritchie",c:"USA",a:26,SL:83,GS:64,SG:40,DH:35,discs:mkD(['SL'])},
-{id:62,n:"Jett Seymour",c:"USA",a:28,SL:81,GS:60,SG:40,DH:35,discs:mkD(['SL'])},
-{id:63,n:"Steven Amiez",c:"FRA",a:28,SL:86,GS:62,SG:40,DH:35,discs:mkD(['SL'])},
-{id:64,n:"Paco Rassat",c:"FRA",a:28,SL:83,GS:65,SG:40,DH:35,discs:mkD(['SL'])},
-{id:65,n:"Maxence Muzaton",c:"FRA",a:36,SL:35,GS:45,SG:80,DH:85,discs:mkD(['SG','DH'])},
-{id:66,n:"Blaise Giezendanner",c:"FRA",a:35,SL:35,GS:48,SG:83,DH:84,discs:mkD(['SG','DH'])},
-{id:67,n:"Armand Marchant",c:"BEL",a:29,SL:82,GS:68,SG:45,DH:35,discs:mkD(['SL'])},
-{id:68,n:"Laurie Taylor",c:"GBR",a:30,SL:81,GS:55,SG:35,DH:30,discs:mkD(['SL'])}
-].map(s=>({...s,m:0,ret:0,pot:99,tp:0,spon:null,sponYrs:0,diary:[],ms:{},p:{SL:0,GS:0,SG:0,DH:0,AC:0},wcsl:seedWcsl(s),w:0,cw:0,wd:{SL:0,GS:0,SG:0,DH:0,AC:0},pod:0,st:0,ptsAll:0,best:{SL:99,GS:99,SG:99,DH:99,AC:99},bestTot:999,sznLog:[],g:{tot:0,SL:0,GS:0,SG:0,DH:0,AC:0,log:[]},med:{zoi:[0,0,0],sp:[0,0,0],log:[]},clWins:{}}));
-
-const FN={
-AUT:["Lukas","Tobias","Moritz","Jakob","Felix","Jonas","Maximilian","Julian","Sebastian","Florian","David","Simon","Paul","Leon","Elias"],
-SUI:["Noel","Livio","Janis","Lukas","Nico","Sven","Gian","Andrin","Reto","Fabian","Cedric","Ramon","Silvan","Dario","Nino"],
-NOR:["Sander","Eirik","Marius","Kasper","Vetle","Oskar","Magnus","Kristian","Sindre","Tobias","Aksel","Sivert","Jørgen","Henrik","Simen"],
-ITA:["Matteo","Lorenzo","Luca","Davide","Simone","Filippo","Andrea","Alessandro","Gabriele","Riccardo","Marco","Federico","Edoardo","Tommaso","Pietro"],
-FRA:["Hugo","Mathis","Lucas","Théo","Nathan","Enzo","Léo","Gabriel","Louis","Arthur","Raphaël","Jules","Clément","Bastien","Maxime"],
-GER:["Leon","Finn","Jonas","Noah","Elias","Luis","Paul","Felix","Lukas","Ben","Max","Tim","Julian","Anton","Moritz"],
-CRO:["Luka","Matej","Ivan","Marko","Petar","Filip","Josip","Ante","Karlo","Lovro","Bruno","David","Tin","Fran","Jan"],
-USA:["Cole","Liam","Mason","Ethan","Logan","Owen","Caleb","Hunter","Wyatt","Dylan","Austin","Nolan","Gavin","Blake","Chase"],
-SLO:["Jan","Tadej","Nejc","Rok","Anže","Miha","Žiga","Gašper","Tim","Blaž","Nik","Aljaž","Vid","Jaka","Klemen"],
-CAN:["Liam","Noah","William","James","Benjamin","Lucas","Henry","Alexander","Mason","Michael","Ethan","Daniel","Jacob","Logan","Jack"],
-SWE:["William","Liam","Noah","Hugo","Oliver","Lucas","Nils","Elias","Oscar","Adam","Filip","Axel","Viktor","Anton","Gustav"],
-FIN:["Leo","Elias","Oliver","Eino","Väinö","Onni","Niilo","Aapo","Leevi","Toivo","Joel","Akseli","Mikael","Aleksi","Sami"],
-BEL:["Arthur","Noah","Louis","Liam","Jules","Lucas","Adam","Victor","Gabriel","Finn","Matteo","Leon","Mathis","Thomas","Dries"],
-GBR:["Oliver","George","Arthur","Noah","Muhammad","Leo","Oscar","Harry","Archie","Jack","Henry","Charlie","Freddie","Thomas","Alfie"],
-BIH:["Amar","Tarik","Haris","Adnan","Mirza","Kenan","Emir","Dario","Luka","Marko","Vedran","Dino","Eldar","Faruk","Alen"],
-SRB:["Luka","Stefan","Nikola","Aleksandar","Marko","Miloš","Nemanja","Filip","Uroš","Vuk","Petar","Dušan","Ognjen","Matija","Relja"],
-CZE:["Jakub","Jan","Tomáš","Matyáš","Adam","Filip","Vojtěch","Ondřej","David","Lukáš","Matěj","Daniel","Štěpán","Marek","Petr"],
-SVK:["Jakub","Adam","Samuel","Michal","Tomáš","Filip","Lukáš","Martin","Matej","Oliver","Dávid","Patrik","Marek","Peter","Šimon"],
-POL:["Antoni","Jan","Aleksander","Franciszek","Jakub","Szymon","Mikołaj","Leon","Filip","Stanisław","Wojciech","Adam","Kacper","Piotr","Michał"],
-ESP:["Hugo","Mateo","Martín","Lucas","Leo","Daniel","Alejandro","Manuel","Pablo","Álvaro","Adrián","Mario","Diego","Javier","Carlos"],
-JPN:["Haruto","Riku","Haruki","Hinata","Kaito","Asahi","Sota","Minato","Ren","Yuto","Sho","Kenta","Daiki","Takumi","Kenji"],
-KOR:["Minjun","Seojun","Dooyoon","Jiho","Jihun","Yejun","Hajun","Juwon","Geonwoo","Hyunwoo","Jiwon","Seungmin","Taeyang","Junseo","Siwoo"],
-AUS:["Oliver","Noah","Jack","William","Leo","Lucas","Henry","Charlie","Thomas","Liam","Hudson","Harvey","Oscar","Harry","Hunter"],
-BRA:["Miguel","Arthur","Gael","Théo","Heitor","Ravi","Davi","Bernardo","Noah","Gabriel","Samuel","Pedro","João","Lucas","Matheus"],
-BUL:["Aleksandar","Georgi","Martin","Kaloyan","Boris","Dimitar","Nikolay","Viktor","Ivan","Daniel","Stefan","Kristian","Petar","Teodor","Yoan"],
-AND:["Marc","Joan","Pau","Àlex","Pol","Eric","Martí","Jan","Biel","Nil","Roger","Arnau","Oriol","Guillem","Xavier"],
-NZL:["Oliver","Jack","Noah","Leo","Lucas","George","Charlie","William","Thomas","Hunter","Liam","Mason","James","Max","Finn"],
-ARG:["Mateo","Bautista","Juan","Felipe","Bruno","Noah","Benjamín","Thiago","Santino","Valentino","Liam","Lucas","Lorenzo","Joaquín","Tomás"],
-CHI:["Mateo","Gaspar","Liam","Lucas","Santiago","Benjamín","Vicente","Agustín","Maximiliano","Tomás","Alonso","Joaquín","José","Martín","Matías"],
-LIE:["Lukas","Noah","Leon","Elias","Jonas","David","Simon","Julian","Fabian","Nico","Marco","Manuel","Tobias","Florian","Philipp"],
-LAT:["Roberts","Gustavs","Jēkabs","Markuss","Kārlis","Ralfs","Emīls","Adrians","Olivers","Daniels","Artūrs","Kristers","Matīss","Toms","Ričards"],
-EST:["Robin","Rasmus","Oliver","Jakob","Sebastian","Hugo","Mark","Kristjan","Karl","Marten","Henri","Kaspar","Gregor","Kevin","Martin"],
-LTU:["Lukas","Matas","Nojus","Kajus","Jokūbas","Dominykas","Benas","Herkus","Jonas","Adomas","Emilis","Domas","Gabrielius","Tomas","Rokas"],
-UKR:["Artem","Dmytro","Maksym","Ivan","Oleksandr","Bohdan","Taras","Andriy","Vladyslav","Mykhailo","Denys","Yaroslav","Nazar","Roman","Pavlo"],
-GRE:["Georgios","Ioannis","Konstantinos","Dimitrios","Nikolaos","Panagiotis","Vasileios","Christos","Athanasios","Michail","Alexandros","Angelos","Stefanos","Spyridon","Filippos"]
-};
-const LN={
-AUT:["Gruber","Maier","Hofer","Steiner","Pichler","Weber","Huber","Bauer","Wagner","Moser","Eder","Leitner","Haas","Fuchs","Berger"],
-SUI:["Keller","Schmid","Frei","Baumann","Moser","Gerber","Brunner","Weber","Meier","Graf","Wyss","Roth","Küng","Zürcher","Vogel"],
-NOR:["Solberg","Hagen","Dahl","Lund","Bakke","Holm","Lie","Moen","Strand","Berge","Nygård","Haugen","Vik","Ødegård","Lunde"],
-ITA:["Bianchi","Rossi","Conti","Gallo","Moretti","Greco","Ferrari","Russo","Romano","Colombo","Ricci","Marino","De Luca","Costa","Giordano"],
-FRA:["Laurent","Moreau","Petit","Bernard","Roux","Girard","Faure","Andre","Mercier","Blanc","Guerin","Boyer","Garnier","Chevalier","Roche"],
-GER:["Müller","Schmidt","Schneider","Fischer","Weber","Meyer","Wagner","Becker","Schulz","Hoffmann","Schäfer","Koch","Bauer","Richter","Klein"],
-CRO:["Horvat","Kovačić","Babić","Jurić","Novak","Knežević","Vuković","Matić","Tomić","Kovač","Petrović","Marković","Božić","Radić","Šimić"],
-USA:["Miller","Davis","Taylor","Clark","Moore","Wright","Walker","Hall","Allen","Young","King","Scott","Adams","Baker","Harrison"],
-SLO:["Novak","Kralj","Zupan","Vidmar","Kovač","Golob","Turk","Božič","Korošec","Bizjak","Hribar","Kotnik","Kavčič","Rozman","Mlakar"],
-CAN:["Smith","Brown","Tremblay","Martin","Roy","Wilson","MacDonald","Gagnon","Johnson","Taylor","Anderson","Campbell","Leblanc","Lee","Jones"],
-SWE:["Andersson","Johansson","Karlsson","Nilsson","Eriksson","Larsson","Olsson","Persson","Svensson","Gustafsson","Pettersson","Jonsson","Jansson","Hansson","Bengtsson"],
-FIN:["Korhonen","Virtanen","Mäkinen","Nieminen","Mäkelä","Hämäläinen","Laine","Heikkinen","Koskinen","Järvinen","Lehtonen","Lehtinen","Saarinen","Salminen","Heinonen"],
-BEL:["Peeters","Janssens","Maes","Jacobs","Mertens","Willems","Claes","Goossens","Wouters","De Smet","Dubois","Lambert","Dupont","Laurent","Simon"],
-GBR:["Smith","Jones","Taylor","Brown","Williams","Wilson","Johnson","Davies","Patel","Robinson","Wright","Thompson","Evans","Walker","White"],
-BIH:["Hodžić","Kovačević","Marković","Tomić","Delić","Hadžić","Halilović","Babić","Marić","Jovanović","Petrović","Savić","Begić","Imamović","Bašić"],
-SRB:["Jovanović","Petrović","Nikolić","Marković","Đorđević","Stojanović","Ilić","Stanković","Pavlović","Milošević","Radović","Popović","Kostić","Todorović","Lukić"],
-CZE:["Novák","Svoboda","Novotný","Dvořák","Černý","Procházka","Kučera","Veselý","Horák","Němec","Marek","Pospíšil","Hájek","Král","Jelínek"],
-SVK:["Varga","Kováč","Nagy","Tóth","Horváth","Baláž","Szabó","Molnár","Lukáč","Kollár","Hudák","Oravec","Polák","Gajdoš","Šimko"],
-POL:["Nowak","Kowalski","Wiśniewski","Wójcik","Kowalczyk","Kamiński","Lewandowski","Zieliński","Szymański","Woźniak","Dąbrowski","Kozłowski","Jankowski","Mazur","Kwiatkowski"],
-ESP:["García","Rodríguez","González","Fernández","López","Martínez","Sánchez","Pérez","Gómez","Martin","Jiménez","Ruiz","Hernández","Díaz","Moreno"],
-JPN:["Sato","Suzuki","Takahashi","Tanaka","Watanabe","Ito","Yamamoto","Nakamura","Kobayashi","Kato","Yoshida","Yamada","Sasaki","Yamaguchi","Matsumoto"],
-KOR:["Kim","Lee","Park","Choi","Jung","Kang","Cho","Yoon","Jang","Lim","Han","Oh","Seo","Shin","Kwon"],
-AUS:["Smith","Jones","Williams","Brown","Wilson","Taylor","Johnson","White","Martin","Anderson","Thompson","Nguyen","Thomas","Walker","Harris"],
-BRA:["Silva","Santos","Oliveira","Souza","Rodrigues","Ferreira","Alves","Pereira","Lima","Gomes","Costa","Ribeiro","Martins","Carvalho","Almeida"],
-BUL:["Ivanov","Georgiev","Dimitrov","Petrov","Nikolov","Hristov","Stoyanov","Todorov","Iliev","Vasilev","Marinov","Atanasov","Angelov","Kolev","Popov"],
-AND:["Martínez","García","López","Sánchez","Rodríguez","Fernández","Pérez","González","Gómez","Ruiz","Díaz","Álvarez","Moreno","Muñoz","Torres"],
-NZL:["Smith","Wilson","Williams","Brown","Taylor","Jones","Singh","Wang","Anderson","Thompson","White","Walker","Harris","Martin","Cooper"],
-ARG:["González","Rodríguez","Gómez","Fernández","López","Díaz","Martínez","Pérez","Romero","Sánchez","Álvarez","Torres","Ruiz","Ramírez","Flores"],
-CHI:["González","Muñoz","Rojas","Díaz","Pérez","Soto","Contreras","Silva","Martínez","Sepúlveda","Morales","Rodríguez","López","Fuentes","Hernández"],
-LIE:["Vogt","Beck","Frick","Marxer","Büchel","Hasler","Ospelt","Ritter","Schädler","Kranz","Gassner","Nigg","Kindle","Frommelt","Biedermann"],
-LAT:["Bērziņš","Kalniņš","Ozoliņš","Jansons","Ozols","Liepiņš","Krūmiņš","Balodis","Eglītis","Zariņš","Pētersons","Vītols","Kļaviņš","Kārkliņš","Vanags"],
-EST:["Tamm","Saar","Sepp","Mägi","Kask","Kukk","Rebane","Ilves","Pärn","Koppel","Kaasik","Lepp","Oja","Kuusk","Karu"],
-LTU:["Kazlauskas","Jankauskas","Petrauskas","Pocius","Stankevičius","Vasiliauskas","Žukauskas","Butkus","Paulauskas","Urbonas","Kavaliauskas","Sakalauskas","Žilinskas","Mockus","Navickas"],
-UKR:["Melnyk","Shevchenko","Boyko","Kovalenko","Bondarenko","Tkachenko","Kovalchuk","Kravchenko","Oliynyk","Shevchuk","Polishchuk","Bondar","Tkachuk","Moroz","Marchenko"],
-GRE:["Papadopoulos","Vlahos","Angelopoulos","Nikolaidis","Georgiou","Petridis","Athanasiadis","Dimitriadis","Konstantinidis","Papageorgiou","Makris","Oikonomou","Panagiotopoulos","Pappas","Christodoulou"]
-};
-const NAT_ADJ={CRO:'hrvatski',SLO:'slovenski',BIH:'bosanskohercegovački',SRB:'srpski',AUT:'austrijski',SUI:'švicarski',NOR:'norveški',ITA:'talijanski',FRA:'francuski',GER:'njemački',USA:'američki',CAN:'kanadski',SWE:'švedski',FIN:'finski',BEL:'belgijski',GBR:'britanski',BRA:'brazilski',BUL:'bugarski',AND:'andorski',POL:'poljski',CZE:'češki',SVK:'slovački',ESP:'španjolski',JPN:'japanski',KOR:'južnokorejski',AUS:'australski',NZL:'novozelandski',ARG:'argentinski',CHI:'čileanski',LIE:'lihtenštajnski',LAT:'latvijski',EST:'estonski',LTU:'litavski',UKR:'ukrajinski',GRE:'grčki'};
-const NAT_FULL={CRO:'Hrvatska',SLO:'Slovenija',BIH:'Bosna i Hercegovina',SRB:'Srbija',AUT:'Austrija',SUI:'Švicarska',NOR:'Norveška',ITA:'Italija',FRA:'Francuska',GER:'Njemačka',USA:'SAD',CAN:'Kanada',SWE:'Švedska',FIN:'Finska',BEL:'Belgija',GBR:'Velika Britanija',BRA:'Brazil',BUL:'Bugarska',AND:'Andora',POL:'Poljska',CZE:'Češka',SVK:'Slovačka',ESP:'Španjolska',JPN:'Japan',KOR:'Južna Koreja',AUS:'Australija',NZL:'Novi Zeland',ARG:'Argentina',CHI:'Čile',LIE:'Lihtenštajn',LAT:'Latvija',EST:'Estonija',LTU:'Litva',UKR:'Ukrajina',GRE:'Grčka'};
-
-let hCol='tot',hDir=-1,sCol='tot',sDir=-1,mCol='totG',mDir=-1,stMode='szn';
-let D=JSON.parse(localStorage.getItem('fisWC17'))||{s:1,r:0,dark:false,ageOn:true,cal:buildCal(1),sk:JSON.parse(JSON.stringify(DEF)),hist:[],news:[]};
-
-function migrate(){
-  D.sk.forEach(s=>{
-    if(!s.discs)s.discs={SL:true,GS:true,SG:true,DH:true,AC:true};
-    if(s.discs.AC===undefined)s.discs.AC=(s.SL>=65&&s.DH>=65);
-    if(s.p.AC===undefined)s.p.AC=0;
-    if(!s.wcsl)s.wcsl=seedWcsl(s);
-    if(s.sponYrs===undefined)s.sponYrs=s.spon?2:0;
-    if(s.wd.AC===undefined)s.wd.AC=0;
-    if(s.best.AC===undefined)s.best.AC=99;
-    if(s.bestTot===undefined)s.bestTot=999;
-    if(!s.sznLog)s.sznLog=[];
-    if(s.g.AC===undefined)s.g.AC=0;
-    if(!s.clWins)s.clWins={};
-  });
-  if(!D.news)D.news=[];
-}
-migrate();
-
-function wcslPts(s,d){return ((s.wcsl&&s.wcsl[d])||0)+(s.p[d]||0)}
-
-function applyTheme(){
-  document.body.classList.toggle('dark',!!D.dark);
-  let b=document.getElementById('thmBtn');
-  if(b)b.innerText=D.dark?'☀️ Light':'🌙 Dark';
-}
-function togDark(){D.dark=!D.dark;applyTheme();sv()}
-
-function fmtMin(sec){let m=Math.floor(sec/60),s=(sec%60).toFixed(2);return m+':'+(s<10?'0':'')+s}
-function sznYr(s){let y1=2025+s,y2=(y1+1)%100;return y1+'/'+(y2<10?'0':'')+y2}
-function actSk(){return D.sk.filter(s=>!s.ret)}
-function skLink(s){return `<span class="sk-link" onclick="openSk(${s.id})">${s.m?'⭐ ':''}${s.n}</span>`}
-
-function discCount(s){let dc=s.discs||{SL:true,GS:true,SG:true,DH:true,AC:true};return ['SL','GS','SG','DH','AC'].filter(k=>dc[k]).length}
-function fatigueInfo(s,raceIdx){
-  let cnt=discCount(s),prog=raceIdx/Math.max(1,D.cal.length);
-  if(cnt<=2)return{mod:0.22,dnfMod:-0.01,lbl:'⚡ Specijalist (Svjež)',col:'#10b981'};
-  if(cnt===3)return{mod:0,dnfMod:0,lbl:'⚖️ Uravnoteženo (3 disc.)',col:'#3b82f6'};
-  if(cnt===4){
-    let late=prog>0.55;
-    return{mod:late?-0.38:-0.12,dnfMod:late?0.025:0.005,lbl:late?'😓 Umor u 2. dijelu sezone (4 disc.)':'⚠️ Težak raspored (4 disc.)',col:'#f59e0b'};
-  }
-  let late=prog>0.45;
-  return{mod:late?-0.75:-0.28,dnfMod:late?0.05:0.015,lbl:late?'🥵 Ekstremni umor (Svih 5 disc.)':'🔥 Veliko opterećenje (5 disc.)',col:'#ef4444'};
-}
-function effSkill(s,disc){
-  let base=disc==='AC'?Math.round((s.DH+s.SL)/2):s[disc];
-  if(s.spon&&SPONSORS[s.spon]&&SPONSORS[s.spon].bonus[disc])base=Math.min(99,base+SPONSORS[s.spon].bonus[disc]);
-  return base;
-}
-
-function sv(){
-  localStorage.setItem('fisWC17',JSON.stringify(D));
-  applyTheme();
-  document.getElementById('mainTitle').innerText=`⛷️ FIS Svjetski Kup ${sznYr(D.s)}`;
-  document.getElementById('hdr').innerText=`Sezona ${D.s} (${sznYr(D.s)}) • Utrka: ${D.r}/${D.cal.length}`;
-  document.getElementById('ageBtn').innerText='Starenje: '+(D.ageOn?'UKLJ':'ISKLJ');
-  let done=D.r>=D.cal.length;
-  document.getElementById('b1').disabled=done;
-  document.getElementById('ba').disabled=done;
-  document.getElementById('nsBtn').disabled=!done;
-  if(done){
-    document.getElementById('nxt').innerHTML='🏆 Sezona je završena! Kliknite "Završi & Nova Sezona".';
-  }else{
-    let cur=D.cal[D.r];
-    let tag=cur.t?' — UTRKA ZA MEDALJE (Kvota max 4/državi)':(cur.fin?' — ZAVRŠNICA SEZONE (Samo Top 25)':'');
-    document.getElementById('nxt').innerHTML=`Sljedeća utrka (${D.r+1}/${D.cal.length}): ${fmtEv(cur.l)} (${cur.d})${tag}`;
-  }
-  document.getElementById('cal').innerHTML=D.cal.map((c,i)=>`<span class="ci ${c.t?'maj':(c.fin?'fin':'')} ${i<D.r?'done':(i==D.r?'next':'')}">${i+1}. ${fmtEv(c.l)} (${c.d})</span>`).join('');
-}
-
-function tab(id,b){
-  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act'));
-  document.querySelectorAll('.tb').forEach(x=>x.classList.remove('act'));
-  document.getElementById(id).classList.add('act');
-  b.classList.add('act');
-  if(id=='t2'){drawSt();drawWcsl()}
-  if(id=='t3')drawEd();
-  if(id=='t4')drawCal();
-  if(id=='t5')drawHof();
-  if(id=='t6')drawProf();
-  if(id=='t7')drawNews();
-}
-function togAge(){D.ageOn=!D.ageOn;sv()}
-
-function setStMode(m){
-  stMode=m;
-  document.getElementById('sznBox').style.display=m==='szn'?'block':'none';
-  document.getElementById('wcslBox').style.display=m==='wcsl'?'block':'none';
-  document.getElementById('btnSznSt').className=m==='szn'?'btn':'btn bd';
-  document.getElementById('btnWcslSt').className=m==='wcsl'?'btn':'btn bd';
-  if(m==='szn')drawSt();else drawWcsl();
-}
-
-function drawWcsl(){
-  let d=document.getElementById('wcslDisc').value;
-  let pool=actSk().filter(s=>!s.discs||s.discs[d]);
-  pool.sort((a,b)=>(wcslPts(b,d)-wcslPts(a,d))||(effSkill(b,d)-effSkill(a,d)));
-  let mySk=actSk().find(s=>s.m);
-  let myCard=document.getElementById('myWcslCard');
-  if(myCard){
-    if(mySk){
-      let idx=pool.findIndex(x=>x.id===mySk.id);
-      if(idx>=0){
-        let stNo=idx+1,prev=(mySk.wcsl&&mySk.wcsl[d])||0,cur=mySk.p[d]||0;
-        let grp=stNo<=7?'1. jakosna skupina (1–7)':(stNo<=15?'1. jakosna skupina (8–15)':(stNo<=30?'2. jakosna skupina (16–30)':'Izvan Top 30 (Kvalifikanti)'));
-        myCard.innerHTML=`<div class="my-banner"><div>⭐ <b>${mySk.n}</b> (${d}): Startni broj <span style="font-size:17px"><b>#${stNo}</b></span> • <small>${grp}</small></div><div>WCSL: <b>${prev+cur} bod.</b> <small>(preneseno ${prev} + sezona ${cur})</small></div></div>`;
-      }else{
-        myCard.innerHTML=`<div class="my-banner"><span>⭐ <b>${mySk.n}</b> ne vozi disciplinu <b>${d}</b>.</span></div>`;
+function migrateSave(){
+  if(!D)return;
+  if(!D.retiredUsers)D.retiredUsers=[];
+  if(!D.hofSeasons)D.hofSeasons=[];
+  D.skiers.forEach(s=>{
+    if(!s.majStarts)s.majStarts={ZOI:0,SP:0};
+    if(!s.majBest)s.majBest={ZOI:999,SP:999};
+    if(!s.majLog)s.majLog=[];
+    if(!s.bestRes)s.bestRes={SL:999,GS:999,SG:999,DH:999,AC:999,OV:999,MAJ:999};
+    if(!s.diary)s.diary=[];
+    // Ukloni duple Rookie unose ako postoje u starom sejvu
+    let rkSeen=false;
+    s.diary=s.diary.filter(x=>{
+      if(x.k&&x.k.startsWith('rookie')){
+        if(rkSeen)return false;
+        rkSeen=true;s.rookieWon=true;
       }
-    }else myCard.innerHTML='';
+      return true;
+    });
+  });
+  // Popravi kontrast na starim vijestima
+  if(D.news){
+    D.news.forEach(n=>{
+      if(typeof n==='string'){
+        let w=n.includes('DNF')||n.includes('globus')||n.includes('Rookie')||n.includes('sponzor');
+        return;
+      }
+    });
   }
-  document.getElementById('wcslTb').innerHTML=pool.map((s,i)=>{
-    let stNo=i+1;
-    let grp=stNo<=7?'1. jakosna (1–7)':(stNo<=15?'1. jakosna (8–15)':(stNo<=30?'2. jakosna (16–30)':'30+ (Kvalifikanti)'));
-    let prev=(s.wcsl&&s.wcsl[d])||0,cur=s.p[d]||0;
-    return `<tr class="${s.m?'mine':(stNo<=7?'p1':(stNo<=15?'p2':''))}"><td><b>${stNo}.</b></td><td><small>${grp}</small></td><td>${skLink(s)}</td><td>${fTxt(s.c)}</td><td>${prev}</td><td>+${cur}</td><td><b>${prev+cur}</b></td></tr>`;
-  }).join('');
 }
 
-function addDiary(s,key,txt){if(!s.ms)s.ms={};if(s.ms[key])return;s.ms[key]=1;if(!s.diary)s.diary=[];s.diary.push({a:s.a,y:sznYr(D.s),txt})}
-function addNews(txt,bg,customTag){D.news.unshift({s:D.s,r:D.r,tag:customTag||'',txt,bg:bg||'var(--box-bg)'});if(D.news.length>30)D.news.length=30}
-
-function drawNews(){
-  const feed=document.getElementById('newsFeed');
-  if(!feed)return;
-  feed.innerHTML=D.news.map(n=>`<div style="padding:10px;border-radius:6px;background:${n.bg};border:1px solid var(--border);border-left:4px solid #1e88e5;font-size:14px"><b>[${n.tag||('Sez '+n.s+' • #'+n.r)}]</b> ${fmtEv(n.txt)}</div>`).join('')||'<p style="color:var(--muted);margin:0">Još nema novih vijesti. Odvozite utrku!</p>';
+function save(){
+  try{localStorage.setItem('fis_wc_career_v18',JSON.stringify(D));}catch(e){}
+  updateHeader();
 }
 
-function openWiki(id){
-  let s=D.sk.find(x=>x.id==id);if(!s||!s.ret)return;
-  let adj=NAT_ADJ[s.c]||'alpski',natName=NAT_FULL[s.c]||s.c,z=s.med.zoi,sp=s.med.sp,smG=s.g.SL+s.g.GS+s.g.SG+s.g.DH+(s.g.AC||0);
-  let dNames={SL:'slalomu',GS:'veleslalomu',SG:'superveleslalomu',DH:'spustu',AC:'alpskoj kombinaciji'};
-  let bestD=['SL','GS','SG','DH','AC'].sort((a,b)=>((s.wd[b]||0)-(s.wd[a]||0))||((s[b]||0)-(s[a]||0)))[0];
-  let slog=s.sznLog||[];
-  let startYr=slog.length?slog[0].y:sznYr(1),endYr=slog.length?slog[slog.length-1].y:sznYr(D.s);
-  let bDateStr=fmtBday(s);
+function load(){
+  let raw=localStorage.getItem('fis_wc_career_v18')||localStorage.getItem('fis_wc_career_v17')||localStorage.getItem('fis_wc_career_save');
+  if(raw){
+    try{D=JSON.parse(raw);migrateSave();}catch(e){D=null;}
+  }
+  if(!D)createNewCareer('Luka Horvat','CRO','ALL');
+  if(localStorage.getItem('fis_dark')==='1'){
+    document.body.classList.add('dark');
+    document.getElementById('btn-dark').textContent='☀️ Light';
+  }
+  updateHeader();
+}
 
-  let intro=`<b>${s.n}</b> (${s.bday&&s.bmon?'rođen '+bDateStr:'rođen '+bDateStr}, ${natName}) bivši je ${adj} alpski skijaš koji se natjecao u FIS Svjetskom kupu od sezone <b>${startYr}</b> do <b>${endYr}</b>. Tijekom profesionalne karijere zabilježio je ukupno <b>${s.st}</b> nastupa u Svjetskom kupu, ostvarivši <b>${s.cw}</b> pobjeda i <b>${s.pod}</b> plasmana na pobjedničko postolje, a najzapaženije nastupe pružao je u <b>${dNames[bestD]}</b>.`;
+function toggleDark(){
+  document.body.classList.toggle('dark');
+  let isD=document.body.classList.contains('dark');
+  localStorage.setItem('fis_dark',isD?'1':'0');
+  document.getElementById('btn-dark').textContent=isD?'☀️ Light':'🌙 Dark';
+}
 
-  let wcSec=`<h2>Karijera u Svjetskom kupu</h2>`;
-  let bTotStr=s.bestTot&&s.bestTot<900?`Najbolji plasman u ukupnom poretku Svjetskog kupa ostvario je osvajanjem <b>${s.bestTot}. mjesta</b>${s.bestTotYr?' ('+s.bestTotYr+')':''}.`:`U ukupnom poretku Svjetskog kupa natjecao se u konkurenciji najjačih svjetskih skijaša.`;
-  let discParts=['SL','GS','SG','DH','AC'].filter(d=>s.best[d]<90).map(d=>`${d}: <b>${s.best[d]}. mjesto</b>${s.wd[d]>0?' ('+s.wd[d]+' pob.)':''}`);
-  let discSummary=discParts.length?`Po pojedinačnim disciplinama najbolji rezultati karijere bili su mu: ${discParts.join(', ')}.`:'';
+function updateHeader(){
+  if(!D)return;
+  let u=userSk();
+  document.getElementById('hdr-yr').textContent=sznLabel(D.s);
+  let nxt=D.cal.find(r=>!r.done);
+  document.getElementById('hdr-sub').textContent=`${u?u.name:'Karijera'} (${u?u.age+' god.':''}) • ${nxt?'Sljedeće: '+nxt.loc+' ('+nxt.d+')':'Kraj sezone'}`;
+}
 
-  if(s.g.tot>0||smG>0){
-    let gList=[];
-    if(s.g.tot>0)gList.push(`<b>${s.g.tot} Veliki kristalni globus</b> za ukupnog pobjednika Svjetskog kupa`);
-    if(s.g.SL>0)gList.push(`${s.g.SL}× Mali globus u slalomu`);
-    if(s.g.GS>0)gList.push(`${s.g.GS}× Mali globus u veleslalomu`);
-    if(s.g.SG>0)gList.push(`${s.g.SG}× Mali globus u superveleslalomu`);
-    if(s.g.DH>0)gList.push(`${s.g.DH}× Mali globus u spustu`);
-    if(s.g.AC>0)gList.push(`${s.g.AC}× Mali globus u alpskoj kombinaciji`);
-    wcSec+=`<p>Svojim je rezultatima obilježio svoju skijašku generaciju. U riznici trofeja Svjetskog kupa osvojio je ${gList.join(', ')}. ${bTotStr} ${discSummary}</p>`;
-  }else if(s.cw>0){
-    wcSec+=`<p>Iako tijekom karijere nije uspio osvojiti kristalni globus, etablirao se kao jedan od najopasnijih natjecatelja na stazi upisavši ukupno <b>${s.cw} pobjeda</b> i <b>${s.pod} postolja</b> u Svjetskom kupu. ${bTotStr} ${discSummary}</p>`;
+function pushNews(txt,warn=false){
+  D.news.unshift({s:D.s+1,txt,warn});
+  if(D.news.length>80)D.news.pop();
+}
+
+function goTab(t,btn){
+  curTab=t;
+  document.querySelectorAll('#main-nav button').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  render();
+}
+
+// Startna lista po WCSL poretku (55-75+ natjecatelja po disciplini, AC 45+)
+function eligibleField(disc){
+  let minRt=disc==='AC'?71:56;
+  let pool=actSk().filter(s=>s.rt[disc]>=minRt || s.isUser);
+  pool.sort((a,b)=>(b.wcsl[disc]||0)-(a.wcsl[disc]||0) || b.rt[disc]-a.rt[disc]);
+  let g1=pool.slice(0,7).sort(()=>Math.random()-0.5);
+  let g2=pool.slice(7,15).sort(()=>Math.random()-0.5);
+  let g3=pool.slice(15,30).sort(()=>Math.random()-0.5);
+  let rest=pool.slice(30);
+  return [...g1,...g2,...g3,...rest];
+}
+
+function simRace(race,userPlays=true){
+  let field=eligibleField(race.d);
+  let is2Run=(race.d==='SL'||race.d==='GS'||race.d==='AC');
+  let r1=[];
+  field.forEach((s,idx)=>{
+    let bib=idx+1;
+    let trackWear=Math.min(2.6,bib*0.032);
+    let fatPen=s.isUser?(s.fatigue*0.045):0;
+    let formMod=s.isUser?(s.form*0.25):0;
+    let dnfProb=0.065 + (s.isUser?s.fatigue*0.0012:0) + (race.d==='SL'?0.03:0);
+    if(Math.random()<dnfProb){
+      r1.push({s,bib,dnf:true,t1:999,t2:999,tot:999});
+    }else{
+      let skill=s.rt[race.d]+formMod-fatPen-trackWear;
+      let baseT=race.d==='SL'?52:race.d==='GS'?72:race.d==='SG'?78:race.d==='DH'?108:115;
+      let t1=baseT + (100-skill)*0.16 + (Math.random()*2.3 - 1.15);
+      r1.push({s,bib,dnf:false,t1,t2:0,tot:t1});
+    }
+  });
+  r1.sort((a,b)=>a.tot-b.tot);
+  let valid1=r1.filter(x=>!x.dnf);
+
+  if(is2Run){
+    let top30=valid1.slice(0,30);
+    let outside=valid1.slice(30).map(x=>({...x,dnq:true}));
+    let rev=[...top30].reverse();
+    rev.forEach((x,i)=>{
+      let wear2=i*0.025;
+      let dnf2=0.055 + (x.s.isUser?x.s.fatigue*0.001:0);
+      if(Math.random()<dnf2){
+        x.dnf=true;x.tot=999;
+      }else{
+        let skill=x.s.rt[race.d]+(x.s.isUser?x.s.form*0.25-x.s.fatigue*0.04:0)-wear2;
+        let base2=race.d==='AC'?50:(race.d==='SL'?52:71);
+        x.t2=base2 + (100-skill)*0.15 + (Math.random()*2.1 - 1.05);
+        x.tot=x.t1+x.t2;
+      }
+    });
+    let fin2=rev.filter(x=>!x.dnf).sort((a,b)=>a.tot-b.tot);
+    let dnfs=r1.filter(x=>x.dnf).concat(rev.filter(x=>x.dnf));
+    r1=[...fin2,...outside,...dnfs];
   }else{
-    wcSec+=`<p>${bTotStr} ${discSummary} Ukupno je u utrkama Svjetskog kupa prikupio <b>${s.ptsAll}</b> bodova.</p>`;
+    let dnfs=r1.filter(x=>x.dnf);
+    r1=[...valid1,...dnfs];
   }
 
-  let clEntries=Object.entries(s.clWins||{}).filter(([,v])=>v>0);
-  if(clEntries.length){
-    wcSec+=`<p>Posebno se istaknuo na kultnim stazama Svjetskog kupa, gdje je upisao pobjede na sljedećim klasicima: ${clEntries.map(([k,v])=>`<b>${k}</b> (${v}×)`).join(', ')}.</p>`;
-  }
+  let bestT=r1[0]&&!r1[0].dnf?r1[0].tot:0;
+  let results=r1.map((x,idx)=>{
+    let pos=x.dnf?999:(x.dnq?31+idx:idx+1);
+    let pts=(!x.dnf && !x.dnq && race.m===0 && pos<=30)?WC_PTS[pos-1]:0;
+    return {
+      id:x.s.id,name:x.s.name,nat:x.s.nat,isUser:x.s.isUser,bib:x.bib,
+      pos,dnf:x.dnf,dnq:!!x.dnq,diff:x.dnf?'DNF':(x.dnq?'DNQ (2. vožnja)':(idx===0?'0.00':'+'+(x.tot-bestT).toFixed(2))),
+      pts
+    };
+  });
 
-  let totMed=z[0]+z[1]+z[2]+sp[0]+sp[1]+sp[2];
-  let majSec=`<h2>Zimske olimpijske igre i Svjetska prvenstva</h2>`;
-  if(totMed>0){
-    let mLines=(s.med.log||[]).map(x=>`${x.m} u disciplini <b>${x.d}</b> (${fmtEv(x.ev)}, ${x.y}.)`);
-    majSec+=`<p>Na velikim natjecanjima predstavljao je ${natName} i osvojio ukupno <b>${totMed}</b> odličja — na Zimskim olimpijskim igrama 🥇 ${z[0]}, 🥈 ${z[1]}, 🥉 ${z[2]}, te na Svjetskim prvenstvima 🥇 ${sp[0]}, 🥈 ${sp[1]}, 🥉 ${sp[2]}.</p><ul>`+mLines.map(l=>`<li>${l}</li>`).join('')+'</ul>';
+  // Ažuriraj statistike svih skijaša
+  results.forEach(r=>{
+    let sk=D.skiers.find(z=>z.id===r.id);
+    if(!sk)return;
+    if(sk.isUser){
+      sk.starts++;
+      if(userPlays){
+        sk.fatigue=Math.min(100,sk.fatigue+14);
+        sk.form=Math.max(-3,Math.min(5,sk.form+(r.pos<=15?1:(r.dnf?-1:0))));
+      }
+    }
+    if(race.m===0){
+      if(r.pts>0){
+        sk.pts[race.d]=(sk.pts[race.d]||0)+r.pts;
+        sk.wcsl[race.d]=(sk.wcsl[race.d]||0)+r.pts*0.85;
+      }
+      if(!r.dnf && !r.dnq){
+        if(r.pos===1){sk.wins++;sk.dw[race.d]=(sk.dw[race.d]||0)+1;}
+        if(r.pos<=3)sk.pods++;
+        // Dinamični osobni rekord po disciplini u Dnevniku karijere
+        if(r.pos < (sk.bestRes[race.d]||999)){
+          sk.bestRes[race.d]=r.pos;
+          addDiary(sk,`best_${race.d}`,`🏅 Najbolji plasman u karijeri (${race.d}): ${r.pos}. mjesto — ${race.loc}`);
+        }
+        if(sk.isUser && r.pts>0 && !sk.firstPts){
+          sk.firstPts=true;
+          addDiary(sk,'first_pts',`${skFlag(sk.nat)} Prvi bodovi u Svjetskom kupu (${race.loc} — ${race.d}, ${r.pos}. mjesto)`);
+        }
+        if(sk.isUser && r.pos<=3 && !sk.firstPod){
+          sk.firstPod=true;
+          addDiary(sk,'first_pod',`${skFlag(sk.nat)} Prvo postolje u karijeri (${race.loc} — ${race.d}, ${r.pos}. mjesto)`);
+        }
+        if(sk.isUser && r.pos===1 && !sk.firstWin){
+          sk.firstWin=true;
+          addDiary(sk,'first_win',`🏆 Prva pobjeda u Svjetskom kupu (${race.loc} — ${race.d})!`);
+        }
+      }
+    }else{
+      // Velika natjecanja (SP m=1, ZOI m=2) — bilježi sve nastupe i plasmane čak i bez medalje!
+      let mType=race.m===2?'ZOI':'SP';
+      sk.majStarts[mType]=(sk.majStarts[mType]||0)+1;
+      let resStr=r.dnf?'DNF':(r.dnq?'DNQ':`${r.pos}. mjesto`);
+      sk.majLog.unshift({yr:2027+D.s,type:mType,loc:race.loc,d:race.d,pos:r.dnf?999:r.pos,resStr});
+      if(!r.dnf && !r.dnq){
+        if(r.pos < (sk.majBest[mType]||999)) sk.majBest[mType]=r.pos;
+        if(r.pos < (sk.bestRes.MAJ||999)){
+          sk.bestRes.MAJ=r.pos;
+          addDiary(sk,'best_MAJ',`🌍 Najbolji plasman na velikim natjecanjima: ${r.pos}. mjesto (${mType} ${2027+D.s}, ${race.d})`);
+        }
+        if(r.pos<=3){
+          if(mType==='ZOI'){
+            if(r.pos===1)sk.medals.og++;else if(r.pos===2)sk.medals.os++;else sk.medals.ob++;
+          }else{
+            if(r.pos===1)sk.medals.wg++;else if(r.pos===2)sk.medals.ws++;else sk.medals.wb++;
+          }
+        }
+      }
+    }
+  });
+
+  race.done=true;
+  race.res=results;
+  D.lastSim={race,results};
+
+  let win=results[0];
+  let uRes=results.find(r=>r.isUser);
+  if(win && !win.dnf){
+    let tag=race.m===2?'[ZOI] ':race.m===1?'[SP] ':'';
+    pushNews(`${tag}${skFlag(win.nat)} 🏆 <b>${win.name}</b> slavi u ${race.loc} (${race.d})!`,false);
+  }
+  if(uRes && uRes.dnf){
+    pushNews(`${skFlag(uRes.nat)} 😱 Drama: <b>${uRes.name}</b> nije završio utrku (DNF) u ${race.loc} (${race.d})!`,true);
+  }
+  save();
+}
+
+function playNextRace(skipUser=false){
+  let nxt=D.cal.find(r=>!r.done);
+  if(!nxt)return;
+  if(skipUser){
+    let u=userSk();
+    u.fatigue=Math.max(0,u.fatigue-22);
+    // Simuliraj bez nastupa korisnika
+    let origUser=u.isUser;
+    u.isUser=false;
+    // Privremeno ga makni iz baze za tu utrku
+    D.skiers=D.skiers.filter(s=>s.id!==u.id);
+    simRace(nxt,false);
+    u.isUser=origUser;
+    D.skiers.unshift(u);
+    save();
   }else{
-    majSec+=`<p>Nastupao je za reprezentaciju ${natName} na Zimskim olimpijskim igrama i Svjetskim prvenstvima, ali na velikim natjecanjima nije uspio doći do pobjedničkog postolja.</p>`;
+    simRace(nxt,true);
   }
-
-  let sznTbl=slog.length?`<h2>Pregled rezultata po sezonama</h2><table class="vit-tbl"><tr><th>Sezona</th><th>Dob</th><th>Ukupno SK</th><th>SL</th><th>GS</th><th>SG</th><th>DH</th><th>AC</th><th>Pob / Post.</th></tr>`+
-    slog.map(x=>`<tr><td><b>${x.y}</b></td><td>${x.a}</td><td><b>${x.totRk}.</b> (${x.totPts} b.)</td><td>${x.dRk.SL}</td><td>${x.dRk.GS}</td><td>${x.dRk.SG}</td><td>${x.dRk.DH}</td><td>${x.dRk.AC}</td><td>${x.w} / ${x.pod}</td></tr>`).join('')+'</table>':'';
-
-  let dr=s.diary||[],drHtml=dr.length?`<h2>Kronologija i prijelomni trenutci karijere</h2><ul>`+dr.map(x=>`<li><b>${x.y} (${x.a} god.):</b> ${fmtEv(x.txt)}</li>`).join('')+'</ul>':'';
-
-  document.getElementById('modBody').innerHTML=`<div class="wiki-wrap">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-      <span style="font-family:sans-serif;font-size:12px;color:var(--muted)">🌐 Wikipedija, slobodna enciklopedija</span>
-      <button class="btn" onclick="openSk(${s.id})">← Natrag na profil</button>
-    </div>
-    <h1>${s.n}</h1><div class="wiki-sub">Izvor: FIS Karijera Pro Enciklopedija • Biografija umirovljenog sportaša</div>
-    <div class="wiki-info">
-      <div class="wiki-info-hd">${s.n}</div>
-      <table>
-        <tr><td><b>Rođenje</b></td><td>${bDateStr}</td></tr>
-        <tr><td><b>Država</b></td><td>${fTxt(s.c)} (${natName})</td></tr>
-        <tr><td><b>Karijera</b></td><td>${startYr} – ${endYr}</td></tr>
-        <tr><td><b>Status</b></td><td>Umirovljen (${s.a} god.)</td></tr>
-        <tr><td><b>Najbolji SK</b></td><td><b>${s.bestTot<900?s.bestTot+'. mjesto':'-'}</b></td></tr>
-      </table>
-      <div class="wiki-info-sub">Svjetski kup</div>
-      <table>
-        <tr><td><b>Nastupi</b></td><td>${s.st}</td></tr>
-        <tr><td><b>Pobjede</b></td><td><b>${s.cw}</b> (SL:${s.wd.SL} GS:${s.wd.GS} SG:${s.wd.SG} DH:${s.wd.DH} AC:${s.wd.AC||0})</td></tr>
-        <tr><td><b>Postolja</b></td><td>${s.pod}</td></tr>
-        <tr><td><b>Veliki globus</b></td><td>${BIG_GL_SVG} <b>${s.g.tot}</b></td></tr>
-        <tr><td><b>Mali globusi</b></td><td>${SML_GL_SVG} <b>${smG}</b></td></tr>
-      </table>
-      <div class="wiki-info-sub">Medalje (ZOI / SP)</div>
-      <table>
-        <tr><td><b>ZOI</b></td><td>🥇${z[0]} 🥈${z[1]} 🥉${z[2]}</td></tr>
-        <tr><td><b>Svj. prv.</b></td><td>🥇${sp[0]} 🥈${sp[1]} 🥉${sp[2]}</td></tr>
-      </table>
-    </div>
-    <p>${intro}</p>${wcSec}${majSec}${sznTbl}${drHtml}
-  </div>`;
-  document.getElementById('skMod').classList.add('open');
+  curTab='race';
+  document.querySelectorAll('#main-nav button').forEach((b,i)=>b.classList.toggle('active',i===1));
+  render();
 }
 
-function yrBadges(arr){return `<div class="yr-wrap">${arr.map(y=>`<span class="yr-tag">${y}</span>`).join('')}</div>`}
-
-function vitrineHTML(m){
-  let gl=m.g.log||[],lg=m.med.log||[],dr=m.diary||[],slog=m.sznLog||[],out='';
-  let totR=gl.filter(x=>x.c=='tot').sort((a,b)=>(a.rk||1)-(b.rk||1));
-  if(totR.length){
-    out+=`<h4>${BIG_GL_SVG} Vitrina — Ukupni poredak Svjetskog kupa (1. – 3. mjesto):</h4><table class="vit-tbl"><tr><th>Plasman</th><th>Broj</th><th>Sezone</th></tr>`+
-    [1,2,3].map(rk=>{let yrs=totR.filter(x=>(x.rk||1)==rk).map(x=>x.y);return yrs.length?`<tr><td><b>${rk==1?BIG_GL_SVG+' 1. mjesto (Veliki globus)':(rk==2?'🥈 2. mjesto':'🥉 3. mjesto')}</b></td><td><b>${yrs.length}x</b></td><td>${yrBadges(yrs)}</td></tr>`:''}).join('')+'</table>';
-  }
-  const dNm={SL:'🎿 Slalom (SL)',GS:'⛷️ Veleslalom (GS)',SG:'⚡ Super-G (SG)',DH:'🏔️ Spust (DH)',AC:'🔀 Kombinacija (AC)'};
-  let smRows=[];
-  [1,2,3].forEach(rk=>{['SL','GS','SG','DH','AC'].forEach(c=>{let yrs=gl.filter(x=>x.c==c&&(x.rk||1)==rk).map(x=>x.y);if(yrs.length)smRows.push({rk,c,cnt:yrs.length,yrs})})});
-  smRows.sort((a,b)=>a.rk-b.rk||b.cnt-a.cnt);
-  if(smRows.length){
-    out+=`<h4>${SML_GL_SVG} Vitrina — Poredak po disciplinama (1. – 3. mjesto):</h4><table class="vit-tbl"><tr><th>Plasman i disciplina</th><th>Broj</th><th>Sezone</th></tr>`+
-    smRows.map(r=>`<tr><td><b>${r.rk==1?SML_GL_SVG+' Mali globus — ':r.rk+'. mjesto — '}${dNm[r.c]}</b></td><td><b>${r.cnt}x</b></td><td>${yrBadges(r.yrs)}</td></tr>`).join('')+'</table>';
-  }
-  const mBox=(type,title)=>{let arr=lg.filter(x=>(x.t||'SP')==type).sort((a,b)=>(a.rk||1)-(b.rk||1)||a.y-b.y);return arr.length?`<h4>${title}</h4><table class="vit-tbl"><tr><th>Medalja</th><th>God.</th><th>Domaćin</th><th>Disc.</th></tr>`+arr.map(x=>`<tr><td><b>${x.m}</b></td><td>${x.y}.</td><td>${fmtEv(x.ev)}</td><td><b>${x.d}</b></td></tr>`).join('')+'</table>':''};
-  out+=mBox('ZOI',`${OLY_SVG} Vitrina — Zimske olimpijske igre (ZOI)`)+mBox('SP','🏅 Vitrina — Svjetsko prvenstvo (SP)');
-  if(slog.length){
-    out+=`<h4>📊 Plasmani po sezonama u karijeri:</h4><table class="vit-tbl"><tr><th>Sezona</th><th>Dob</th><th>Ukupno SK</th><th>SL</th><th>GS</th><th>SG</th><th>DH</th><th>AC</th><th>Pob / Post.</th></tr>`+
-    slog.map(x=>`<tr><td><b>${x.y}</b></td><td>${x.a}</td><td><b>${x.totRk}. mjesto</b> (${x.totPts} b.)</td><td>${x.dRk.SL}</td><td>${x.dRk.GS}</td><td>${x.dRk.SG}</td><td>${x.dRk.DH}</td><td>${x.dRk.AC}</td><td>${x.w} / ${x.pod}</td></tr>`).join('')+'</table>';
-  }
-  if(dr.length)out+=`<h4>📜 Dnevnik karijere (Prijelomni trenutci):</h4><table class="vit-tbl"><tr><th>Dob / Sezona</th><th>Postignuće</th></tr>`+dr.map(x=>`<tr><td><b>${x.a} god.</b><br><small>${x.y}</small></td><td>${fmtEv(x.txt)}</td></tr>`).join('')+'</table>';
-  return out;
+function restUser(){
+  let u=userSk();
+  u.fatigue=Math.max(0,u.fatigue-25);
+  u.form=Math.min(5,u.form+1);
+  save();render();
 }
 
-function trainUp(id,disc){let s=D.sk.find(x=>x.id==id);if(!s||(s.tp||0)<=0||s[disc]>=99)return;s[disc]++;s.tp--;sv();drawProf()}
-function togDisc(id,disc,val){let s=D.sk.find(x=>x.id==id);if(!s)return;if(!s.discs)s.discs={SL:true,GS:true,SG:true,DH:true,AC:true};s.discs[disc]=val;sv();drawProf()}
-function signSpon(id,key){
-  let s=D.sk.find(x=>x.id==id);if(!s)return;
-  if(!key){s.spon=null;s.sponYrs=0;sv();drawProf();return}
-  let yrs=+(document.getElementById('sponLen')?.value)||3;
-  s.spon=key;s.sponYrs=yrs;
-  addDiary(s,'spon_'+key+'_'+D.s,`Potpisan ${yrs}-godišnji ugovor sa sponzorom skija ${SPONSORS[key].name}!`);
-  sv();drawProf();
+function simRestOfSeason(){
+  while(D.cal.some(r=>!r.done)){
+    let nxt=D.cal.find(r=>!r.done);
+    let u=userSk();
+    if(u.fatigue>70)u.fatigue=Math.max(0,u.fatigue-25);
+    simRace(nxt,true);
+  }
+  render();
 }
 
-function sponsorHTML(m,canEdit){
-  let hasPts=m.ptsAll>0;
-  if(!hasPts)return `<div class="spon-card"><small style="color:var(--muted)">🎿 <b>Oprema i sponzor skija:</b> Osvoji prve bodove u Svjetskom kupu da otključaš višegodišnje ugovore s proizvođačima (Atomic, Head, Rossignol, Fischer, Stöckli).</small></div>`;
-  if(m.spon&&SPONSORS[m.spon]){
-    let sp=SPONSORS[m.spon],bTxt=Object.entries(sp.bonus).map(([k,v])=>`+${v} ${k}`).join(', ');
-    let yrsTxt=m.sponYrs>1?`još <b>${m.sponYrs} sezone</b>`:'<b>zadnja godina ugovora</b>';
-    return `<div class="spon-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-      <div>🎿 <b>Sponzor skija: ${sp.name}</b> (<span style="color:#10b981;font-weight:bold">${bTxt}</span>) • Trajanje ugovora: ${yrsTxt}<br><small style="color:var(--muted)">Sezonski uvjet: ${sp.goal}</small></div>
-      ${canEdit?`<button class="btn br" style="padding:6px 10px;font-size:12px" onclick="if(confirm('Želiš li prijevremeno raskinuti ugovor sa sponzorom?'))signSpon(${m.id},null)">Raskini ugovor</button>`:''}
+function finishSeason(){
+  let yr=sznLabel(D.s);
+  let active=actSk();
+
+  // Poredak ukupno i po disciplinama
+  let ovSort=[...active].sort((a,b)=>totPts(b)-totPts(a));
+  let ovWin=ovSort[0];
+  if(ovWin && totPts(ovWin)>0)ovWin.globes.OV++;
+
+  let dWins={};
+  DISCS.forEach(d=>{
+    let ds=[...active].sort((a,b)=>(b.pts[d]||0)-(a.pts[d]||0));
+    if(ds[0] && ds[0].pts[d]>0){
+      ds[0].globes[d]++;
+      dWins[d]=ds[0].name;
+    }else dWins[d]='-';
+  });
+
+  // Rookie of the Year — isključivo jednom u debitantskoj sezoni (!s.rookieWon)
+  let rookies=active.filter(s=>s.age<=21 && !s.rookieWon).sort((a,b)=>totPts(b)-totPts(a));
+  let rkWin=rookies[0] && totPts(rookies[0])>0 ? rookies[0] : null;
+  if(rkWin){
+    rkWin.rookieWon=true;
+    addDiary(rkWin,'rookie',`🌟 Proglašen za Rookie of the Year (${yr})!`);
+  }
+
+  D.hofSeasons.unshift({
+    yr,ov:ovWin?`${ovWin.name} (${totPts(ovWin)} b.)`:'-',
+    sl:dWins.SL,gs:dWins.GS,sg:dWins.SG,dh:dWins.DH,ac:dWins.AC,
+    rk:rkWin?rkWin.name:'-'
+  });
+
+  pushNews(`🏁 Kraj sezone ${yr}! 🏆 Veliki globus osvaja <b>${ovWin?ovWin.name:'-'}</b> (${ovWin?totPts(ovWin):0} b.). 🌟 Rookie godine: <b>${rkWin?rkWin.name:'-'}</b>.`,true);
+
+  // Spremi sezonsku statistiku svakom aktivnom skijašu + razvoj/pad
+  let growthLog=[];
+  active.forEach(s=>{
+    let ovRank=ovSort.findIndex(x=>x.id===s.id)+1;
+    let dRanks={},dPts={};
+    let sWins=0,sPods=0;
+    D.cal.forEach(r=>{
+      if(r.m===0 && r.res){
+        let f=r.res.find(x=>x.id===s.id);
+        if(f && !f.dnf && !f.dnq){
+          if(f.pos===1)sWins++;
+          if(f.pos<=3)sPods++;
+        }
+      }
+    });
+    DISCS.forEach(d=>{
+      let ds=[...active].sort((a,b)=>(b.pts[d]||0)-(a.pts[d]||0));
+      let rk=ds.findIndex(x=>x.id===s.id)+1;
+      dRanks[d]=(s.pts[d]||0)>0?rk:'-';
+      dPts[d]=s.pts[d]||0;
+    });
+    s.seasons.push({
+      yr,age:s.age,ovRank:totPts(s)>0?ovRank:'-',ovPts:totPts(s),
+      dRanks,dPts,wins:sWins,pods:sPods
+    });
+    if(totPts(s)>0 && ovRank<(s.bestRes.OV||999)){
+      s.bestRes.OV=ovRank;
+      addDiary(s,'best_OV',`🏆 Najbolji ukupni plasman u Svjetskom kupu: ${ovRank}. mjesto (${yr}, ${totPts(s)} bod.)`);
+    }
+
+    // Starenje, razvoj (+4 po disciplini u fazi rasta) + godišnji bonus sponzora opreme
+    s.age++;
+    s.fatigue=0;
+    s.form=0;
+    let isGrowing=s.age<=27;
+    let isPrime=s.age>=28 && s.age<=31;
+    DISCS.forEach(d=>{
+      let delta=0;
+      if(s.isUser){
+        if(isGrowing)delta=4;
+        else if(isPrime)delta=1;
+        else if(s.age>=34)delta=-(s.age-33);
+      }else{
+        if(s.age<=26)delta=Math.floor(Math.random()*3)+1;
+        else if(s.age>=34)delta=-(Math.floor(Math.random()*2)+1);
+      }
+      s.rt[d]=Math.max(40,Math.min(99,s.rt[d]+delta));
+    });
+
+    // Godišnji dodatni bod iz doživotnog ugovora skija tijekom faze rasta
+    if(s.isUser && s.sponsor && isGrowing){
+      let b=brandObj(s.sponsor);
+      if(b){
+        let bTxt=[];
+        Object.keys(b.bonus).forEach(d=>{
+          s.rt[d]=Math.min(99,s.rt[d]+b.bonus[d]);
+          bTxt.push(`+${b.bonus[d]} ${d}`);
+        });
+        growthLog.push(`🎿 Godišnji bonus opreme (${b.name}): <b>${bTxt.join(', ')}</b>`);
+      }
+    }
+    if(s.isUser){
+      D.lastGrowth={age:s.age,isGrowing,notes:growthLog};
+    }
+
+    // Reset bodova za novu sezonu, WCSL djelomično ostaje
+    DISCS.forEach(d=>{
+      s.wcsl[d]=Math.round((s.pts[d]||0)*0.65 + (s.wcsl[d]||0)*0.25);
+      s.pts[d]=0;
+    });
+
+    // Mirovina AI skijaša
+    if(!s.isUser && s.age>=35 && Math.random()<(s.age-34)*0.22){
+      s.ret=true;
+      pushNews(`👋 <b>${s.name}</b> (${NAT_NAMES[s.nat]}, ${s.age} god.) odlazi u skijašku mirovinu!`,false);
+    }
+  });
+
+  // Dodaj nove mlade regene iz svih 32 države da baza uvijek ima 130+ aktivnih skijaša
+  let nats=Object.keys(FLAGS);
+  while(actSk().length<132){
+    let nat=nats[Math.floor(Math.random()*nats.length)];
+    let fn=FIRST_NAMES[nat][Math.floor(Math.random()*FIRST_NAMES[nat].length)];
+    let ln=LAST_NAMES[nat][Math.floor(Math.random()*LAST_NAMES[nat].length)];
+    let full=`${fn} ${ln}`;
+    if(D.skiers.some(x=>x.name===full))continue;
+    let spec=Math.floor(Math.random()*3);
+    let rt={
+      SL:spec===0?76+Math.floor(Math.random()*8):44+Math.floor(Math.random()*16),
+      GS:spec===0?76+Math.floor(Math.random()*8):58+Math.floor(Math.random()*14),
+      SG:spec===1?76+Math.floor(Math.random()*8):48+Math.floor(Math.random()*16),
+      DH:spec===1?76+Math.floor(Math.random()*8):40+Math.floor(Math.random()*16),
+      AC:72+Math.floor(Math.random()*10)
+    };
+    D.skiers.push(makeSkier(D.nextId++,full,nat,19+Math.floor(Math.random()*3),rt,false));
+  }
+
+  D.s++;
+  D.cal=buildCalendar(D.s);
+  D.lastSim=null;
+  save();
+  render();
+}
+
+function signSponsor(id){
+  let u=userSk();
+  if(u.sponsor)return;
+  let b=brandObj(id);
+  if(!b)return;
+  u.sponsor=id;
+  let bTxt=[];
+  Object.keys(b.bonus).forEach(d=>{
+    u.rt[d]=Math.min(99,u.rt[d]+b.bonus[d]);
+    bTxt.push(`+${b.bonus[d]} ${d}`);
+  });
+  addDiary(u,'sponsor',`🎿 Potpisan doživotni ugovor za opremu s brendom <b>${b.name}</b> (${bTxt.join(', ')})!`);
+  pushNews(`${skFlag(u.nat)} <b>${u.name}</b> potpisao je doživotni ugovor s proizvođačem skija <b>${b.name}</b>!`,false);
+  save();render();
+}
+
+function cancelSponsor(){
+  let u=userSk();
+  if(!u.sponsor)return;
+  let b=brandObj(u.sponsor);
+  u.sponsor=null;
+  pushNews(`${skFlag(u.nat)} <b>${u.name}</b> raskinuo je ugovor za skije s brendom <b>${b?b.name:''}</b>.`,true);
+  save();render();
+}
+
+function retireUser(){
+  let u=userSk();
+  if(!confirm(`Poslati skijaša ${u.name} (${u.age} god.) u zasluženu mirovinu i započeti novog talenta?`))return;
+  u.ret=true;u.isUser=false;
+  D.retiredUsers.unshift(JSON.parse(JSON.stringify(u)));
+  save();
+  openNewCareer();
+}
+
+function openNewCareer(){
+  let opts=Object.keys(FLAGS).map(c=>`<option value="${c}" ${c==='CRO'?'selected':''}>${NAT_NAMES[c]} (${c})</option>`).join('');
+  document.getElementById('modal-root').innerHTML=`
+    <div class="modal-bg" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <h3>🎿 Novi skijaš (Karijera)</h3>
+        <label>Ime i prezime skijaša</label>
+        <input id="nc-name" value="Luka Horvat" placeholder="Upiši ime i prezime">
+        <label>Država</label>
+        <select id="nc-nat">${opts}</select>
+        <label>Početni profil talenta</label>
+        <select id="nc-foc">
+          <option value="ALL">Svestrani (All-rounder — sve discipline)</option>
+          <option value="TECH">Tehničar (Slalom & Veleslalom)</option>
+          <option value="SPEED">Brzinac (Spust & Super-G)</option>
+        </select>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="btn" onclick="startFromModal()">🚀 Započni karijeru</button>
+          <button class="btn btn-sec" onclick="closeModal()">Odustani</button>
+        </div>
+      </div>
+    </div>`;
+}
+function closeModal(){document.getElementById('modal-root').innerHTML='';}
+function startFromModal(){
+  let n=document.getElementById('nc-name').value;
+  let c=document.getElementById('nc-nat').value;
+  let f=document.getElementById('nc-foc').value;
+  closeModal();
+  createNewCareer(n,c,f);
+  curTab='dash';
+  render();
+}
+
+function render(){
+  let app=document.getElementById('app');
+  if(!D)return;
+  if(curTab==='dash')app.innerHTML=renderDash();
+  else if(curTab==='race')app.innerHTML=renderRace();
+  else if(curTab==='stand')app.innerHTML=renderStand();
+  else if(curTab==='cal')app.innerHTML=renderCal();
+  else if(curTab==='wiki')app.innerHTML=renderWiki();
+  else if(curTab==='hof')app.innerHTML=renderHof();
+  else if(curTab==='all')app.innerHTML=renderAll();
+  else if(curTab==='news')app.innerHTML=renderNews();
+}
+
+function renderDash(){
+  let u=userSk();
+  let nxt=D.cal.find(r=>!r.done);
+  let active=actSk().sort((a,b)=>totPts(b)-totPts(a));
+  let ovRank=active.findIndex(s=>s.id===u.id)+1;
+  let curBrand=u.sponsor?brandObj(u.sponsor):null;
+
+  let spHtml='';
+  if(curBrand){
+    spHtml=`<div class="stat-box" style="border-color:var(--success);margin-top:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <div class="stat-lbl">🎿 Doživotni sponzor opreme</div>
+          <div class="stat-val" style="color:var(--success);">${curBrand.name} (${curBrand.desc})</div>
+        </div>
+        <button class="btn-del" onclick="cancelSponsor()">Raskini</button>
+      </div>
+    </div>`;
+  }else{
+    spHtml=`<div style="margin-top:10px;">
+      <div class="stat-lbl" style="margin-bottom:6px;">🎿 Odaberi doživotnog sponzora skija (vrijedi do kraja karijere):</div>
+      <div class="grid-2">
+        ${BRANDS.map(b=>`<button class="btn btn-sec" style="flex-direction:column;align-items:flex-start;padding:8px;" onclick="signSponsor('${b.id}')">
+          <b>${b.name}</b><span style="font-size:11px;color:var(--muted);">${b.desc}</span>
+        </button>`).join('')}
+      </div>
     </div>`;
   }
-  if(!canEdit)return '';
-  return `<div class="spon-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-      <b>🎿 Potpiši ugovor s proizvođačem skija:</b>
-      <select id="sponLen" style="width:auto;padding:6px 10px;font-size:13px">
-        <option value="2">Trajanje: 2 sezone</option>
-        <option value="3" selected>Trajanje: 3 sezone</option>
-        <option value="4">Trajanje: 4 sezone</option>
-      </select>
+
+  let growthBanner=D.lastGrowth?`<div class="news-item news-warn">
+    📈 <b>Napredak u novu sezonu (${u.age} god.):</b> ${D.lastGrowth.isGrowing?'+4 boda razvoja po svim disciplinama!':'Održavanje forme.'}
+    ${D.lastGrowth.notes.length?'<br>'+D.lastGrowth.notes.join('<br>'):''}
+  </div>`:'';
+
+  let actionHtml=nxt?`
+    <div class="stat-box" style="margin-bottom:10px;border-left:4px solid var(--primary);">
+      <div class="stat-lbl">Sljedeća utrka u kalendaru (${D.cal.filter(x=>x.done).length+1}/${D.cal.length})</div>
+      <div class="stat-val">${skFlag(nxt.nat)} ${nxt.loc} — <span class="pill p-${nxt.d}">${DISC_NAME[nxt.d]}</span> ${nxt.m===2?'<span class="pill p-MAJ">ZOI</span>':(nxt.m===1?'<span class="pill p-MAJ">SP</span>':'')}</div>
     </div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">`+
-    Object.entries(SPONSORS).map(([k,v])=>{
-      let bTxt=Object.entries(v.bonus).map(([d,val])=>`+${val} ${d}`).join(', ');
-      return `<button class="btn bt" style="padding:7px 10px;font-size:12.5px" onclick="signSpon(${m.id},'${k}')" title="${v.goal}">${v.name} (${bTxt})</button>`;
-    }).join('')+`</div></div>`;
-}
-
-function cardHTML(m,canRet){
-  let bStr=v=>v<90?v+'. mjesto':'Nema plasmana',z=m.med.zoi,sp=m.med.sp,tp=m.tp||0,dc=m.discs||{SL:true,GS:true,SG:true,DH:true,AC:true};
-  let fat=fatigueInfo(m,D.r);
-  let bTotTxt=m.bestTot&&m.bestTot<900?`${m.bestTot}. mjesto (${m.bestTotYr||''})`:'Još bez završenog poretka';
-  let bDayInfo=m.bday&&m.bmon?` • Rođen: <b>${fmtBday(m)}</b>`:'';
-  let trBox=canRet&&tp>0?`<div style="background:#fef3c7;color:#111;border:1px solid #f59e0b;padding:10px 12px;border-radius:6px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><b>💪 Trening bodovi na raspolaganju: ${tp}</b><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn bg" onclick="trainUp(${m.id},'SL')">+1 SL</button><button class="btn bg" onclick="trainUp(${m.id},'GS')">+1 GS</button><button class="btn bg" onclick="trainUp(${m.id},'SG')">+1 SG</button><button class="btn bg" onclick="trainUp(${m.id},'DH')">+1 DH</button></div></div>`:'';
-  let dBox=canRet?`<div class="disc-box" style="margin-top:12px;margin-bottom:0"><b>🎿 Aktivne discipline:</b>`+['SL','GS','SG','DH','AC'].map(k=>`<label class="disc-lbl"><input type="checkbox" ${dc[k]?'checked':''} onchange="togDisc(${m.id},'${k}',this.checked)"> ${k}</label>`).join('')+`<span class="fat-badge" style="margin-left:auto;background:${fat.col}22;color:${fat.col};border:1px solid ${fat.col}">${fat.lbl}</span></div>`:'';
-  let wikiBtn=m.ret?`<button class="btn bp" onclick="openWiki(${m.id})">📖 Wikipedia</button>`:'';
-  return `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-    <div><h2 style="margin:0;color:#38bdf8">${m.m?'⭐ ':''}${m.n} (${fTxt(m.c)}) • ${m.a} god. ${m.ret?'<small>(Mirovina)</small>':''}</h2><small>Ocjene: SL <b>${effSkill(m,'SL')}</b> | GS <b>${effSkill(m,'GS')}</b> | SG <b>${effSkill(m,'SG')}</b> | DH <b>${effSkill(m,'DH')}</b> | AC <b>${effSkill(m,'AC')}</b>${bDayInfo}</small></div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap">
-      ${wikiBtn}
-      ${canRet?`<button class="btn br" onclick="retireMe(${m.id})">🏅 U mirovinu</button>`:`<button class="btn" onclick="document.getElementById('skMod').classList.remove('open')">Zatvori</button>`}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+      <button class="btn" onclick="playNextRace(false)">🎿 Vozi utrku</button>
+      <button class="btn btn-sec" onclick="playNextRace(true)">⏭️ Preskoči (Odmor)</button>
     </div>
-  </div>${trBox}${dBox}${sponsorHTML(m,canRet)}
-  <div class="rec-grid" style="margin-top:15px">
-    <div class="rec-box"><small>Nastupi (SK)</small><strong>${m.st}</strong><span>utrka</span></div>
-    <div class="rec-box"><small>SK Pobjede (${m.cw})</small><strong>SL:${m.wd.SL} GS:${m.wd.GS}</strong><span>SG:${m.wd.SG} DH:${m.wd.DH} AC:${m.wd.AC||0}</span></div>
-    <div class="rec-box"><small>SK Postolja</small><strong>${m.pod}</strong><span>Top 3</span></div>
-    <div class="rec-box"><small>Globusi</small><strong>${BIG_GL_SVG} ${m.g.tot} • ${SML_GL_SVG} ${m.g.SL+m.g.GS+m.g.SG+m.g.DH+(m.g.AC||0)}</strong><span>Veliki • Mali</span></div>
-    <div class="rec-box"><small>Najbolji ukupni SK</small><strong>${bTotTxt}</strong><span>karijera</span></div>
-    <div class="rec-box"><small>${OLY_SVG} ZOI / 🏅 SP</small><strong>ZOI:${z[0]+z[1]+z[2]} • SP:${sp[0]+sp[1]+sp[2]}</strong><span>🥇${z[0]+sp[0]} 🥈${z[1]+sp[1]} 🥉${z[2]+sp[2]}</span></div>
-  </div>
-  <h4>Najbolji rezultat u utrci Svjetskog kupa po disciplini:</h4>
-  <table class="vit-tbl"><tr><th>SL</th><th>GS</th><th>SG</th><th>DH</th><th>AC</th></tr>
-  <tr><td><b>${bStr(m.best.SL)}</b></td><td><b>${bStr(m.best.GS)}</b></td><td><b>${bStr(m.best.SG)}</b></td><td><b>${bStr(m.best.DH)}</b></td><td><b>${bStr(m.best.AC||99)}</b></td></tr></table>${vitrineHTML(m)}`;
+    <button class="btn btn-warn" onclick="simRestOfSeason()">⏩ Simuliraj ostatak sezone</button>
+  `:`
+    <div class="news-item news-warn">🏁 Sve utrke sezone ${sznLabel(D.s)} su završene!</div>
+    <button class="btn btn-ok" onclick="finishSeason()">🏆 Završi sezonu i dodijeli globuse</button>
+  `;
+
+  return `
+    ${growthBanner}
+    <div class="card">
+      <h2>${skFlag(u.nat)} ${u.name} <span class="pill">${u.age} god.</span> <span class="pill">${NAT_NAMES[u.nat]}</span></h2>
+      <div class="grid-2">
+        <div class="stat-box"><div class="stat-lbl">Ukupni poredak SK</div><div class="stat-val">${totPts(u)>0?ovRank+'. mjesto':'-'} (${totPts(u)} b.)</div></div>
+        <div class="stat-box"><div class="stat-lbl">Pobjede / Postolja</div><div class="stat-val">🏆 ${u.wins} / 🥉 ${u.pods}</div></div>
+        <div class="stat-box"><div class="stat-lbl">Umor / Forma</div><div class="stat-val">🔋 ${100-u.fatigue}% / ⚡ ${u.form>=0?'+'+u.form:u.form}</div></div>
+        <div class="stat-box"><div class="stat-lbl">ZOI / SP nastupi</div><div class="stat-val">🥇 ${u.majStarts.ZOI} ZOI • 🌍 ${u.majStarts.SP} SP</div></div>
+      </div>
+      <div style="margin-top:10px;">
+        <div class="stat-lbl">Ocjene po disciplinama:</div>
+        <div class="grid-2" style="margin-top:4px;">
+          ${DISCS.map(d=>`<div class="stat-box" style="padding:6px 8px;">
+            <div style="display:flex;justify-content:space-between;"><b>${d}</b><b>${u.rt[d]}</b></div>
+            <div class="bar"><div class="bar-fill" style="width:${u.rt[d]}%"></div></div>
+          </div>`).join('')}
+        </div>
+      </div>
+      ${spHtml}
+    </div>
+    <div class="card">
+      <h3>🎬 Upravljanje sezonom</h3>
+      ${actionHtml}
+      ${u.age>=26?`<button class="btn btn-sec" style="margin-top:8px;color:var(--danger);" onclick="retireUser()">👋 Pošalji skijaša u mirovinu</button>`:''}
+    </div>
+  `;
 }
-function openSk(id){let s=D.sk.find(x=>x.id==id);if(!s)return;document.getElementById('modBody').innerHTML=cardHTML(s,false);document.getElementById('skMod').classList.add('open')}
 
-function sim(raceObj){
-  let d=raceObj.d,maj=raceObj.t,fin=raceObj.fin,isAC=(d==='AC');
-  let twoRuns=(d==='SL'||d==='GS'||isAC);
-  let base=d==='SG'?78:(d==='SL'?53:(d==='DH'?115:(isAC?105:66)));
+function renderRace(){
+  let nxt=D.cal.find(r=>!r.done);
+  let topBtn=nxt?`<div class="card" style="display:flex;gap:8px;">
+    <button class="btn" onclick="playNextRace(false)">🎿 Vozi: ${nxt.loc} (${nxt.d})</button>
+    <button class="btn btn-sec" style="width:auto;" onclick="playNextRace(true)">⏭️ Preskoči</button>
+  </div>`:'';
 
-  let pool=actSk().filter(s=>!s.discs||s.discs[d]);
-  pool.sort((a,b)=>(wcslPts(b,d)-wcslPts(a,d))||(effSkill(b,d)-effSkill(a,d)));
-
-  if(fin){
-    let sznTop=actSk().filter(s=>!s.discs||s.discs[d]).sort((a,b)=>(b.p[d]-a.p[d])||(wcslPts(b,d)-wcslPts(a,d))).slice(0,25);
-    let ids=new Set(sznTop.map(x=>x.id));
-    pool=pool.filter(s=>ids.has(s.id));
-  }else if(maj){
-    let natCnt={},qPool=[];
-    pool.forEach(s=>{natCnt[s.c]=(natCnt[s.c]||0)+1;if(natCnt[s.c]<=4)qPool.push(s)});
-    pool=qPool;
+  if(!D.lastSim){
+    return `${topBtn}<div class="card"><p style="color:var(--muted);">Još nema odvožene utrke u ovoj sezoni. Klikni <b>Vozi utrku</b> za start!</p></div>`;
   }
-
-  let top7=pool.slice(0,7).sort(()=>Math.random()-.5);
-  let grp8_15=pool.slice(7,15).sort(()=>Math.random()-.5);
-  let grp16_30=pool.slice(15,30).sort(()=>Math.random()-.5);
-  let restGrp=pool.slice(30);
-  let startList=[...top7,...grp8_15,...grp16_30,...restGrp].map((s,idx)=>({s,bib:idx+1}));
-
-  let r=startList.map(({s,bib})=>{
-    if(!maj)s.st++;
-    let fat=fatigueInfo(s,D.r);
-    let sk1=isAC?effSkill(s,'DH'):effSkill(s,d);
-    let bibPen=bib<=15?0:(bib<=30?0.16:Math.min(0.80,0.20+(bib-30)*0.018));
-    let dnf1=(twoRuns?.085:.07)+((100-sk1)*.001)+fat.dnfMod;
-    if(Math.random()<Math.max(0.02,dnf1))return{s,bib,st:'DNF1',t1:9999,t2:0,tot:9999};
-    let t1=base-((sk1-50)*.08)-fat.mod+bibPen+((Math.random()-.5)*1.85);
-    return{s,bib,st:'OK',t1,t2:0,tot:t1};
-  }).sort((a,b)=>a.tot-b.tot);
-
-  if(twoRuns){
-    let q=r.filter(x=>x.st==='OK');
-    q.slice(30).forEach(x=>{x.st='DNQ';x.tot=9998});
-    q.slice(0,30).reverse().forEach(x=>{
-      let fat=fatigueInfo(x.s,D.r);
-      let sk2=isAC?effSkill(x.s,'SL'):effSkill(x.s,d);
-      let base2=isAC?52:base;
-      let dnf2=.06+((100-sk2)*.0008)+fat.dnfMod;
-      if(Math.random()<Math.max(0.02,dnf2)){x.st='DNF2';x.tot=9997}
-      else{x.t2=base2-((sk2-50)*.08)-fat.mod+((Math.random()-.5)*1.85);x.tot=x.t1+x.t2}
-    });
-    r.sort((a,b)=>a.tot-b.tot);
-  }
-
-  let k=0,yr=2026+D.s;
-  r.forEach(x=>{
-    if(x.st==='OK'){
-      let rk=k+1;
-      if(maj){
-        x.pt=rk===1?'🥇 Zlato':(rk===2?'🥈 Srebro':(rk===3?'🥉 Bronca':'-'));
-        if(rk<=3){
-          x.s.med[maj==='ZOI'?'zoi':'sp'][rk-1]++;
-          if(!x.s.med.log)x.s.med.log=[];
-          x.s.med.log.push({t:maj,rk,m:x.pt,y:yr,ev:raceObj.l,d});
-          if(x.s.m)addDiary(x.s,'med_'+maj,`Osvojena prva medalja na ${maj} (${raceObj.l} — ${d}, ${x.pt})!`);
-        }
-      }else{
-        let ptsTbl=fin?FIN_PTS:PTS;
-        x.pt=k<ptsTbl.length?ptsTbl[k]:0;
-        x.s.p[d]+=x.pt;
-        x.s.ptsAll+=x.pt;
-        if(rk<x.s.best[d])x.s.best[d]=rk;
-        if(x.s.m&&x.pt>0)addDiary(x.s,'pts',`Prvi bodovi u Svjetskom kupu (${raceObj.l} — ${d}, ${rk}. mjesto)`);
-        if(rk<=3){x.s.pod++;if(x.s.m)addDiary(x.s,'pod',`Prvo postolje u karijeri (${raceObj.l} — ${d}, ${rk}. mjesto)`)}
-        if(rk===1){
-          x.s.w++;x.s.cw++;x.s.wd[d]++;
-          let clKey=CLASSICS_KEY.find(ck=>raceObj.l.includes(ck));
-          if(clKey){if(!x.s.clWins)x.s.clWins={};x.s.clWins[clKey]=(x.s.clWins[clKey]||0)+1}
-          if(x.s.m)addDiary(x.s,'win',`🏆 Prva pobjeda u Svjetskom kupu (${raceObj.l} — ${d})!`);
-        }
-      }
-      k++;
-    }else x.pt=maj?'-':0;
-  });
-
-  let win=r.find(x=>x.st==='OK');
-  let mine=r.find(x=>x.s.m);
-  D.r++;
-  if(win)addNews(`🏆 <b>${win.s.n}</b> slavi u ${raceObj.l} (${d})!`,win.s.m?'var(--mine-bg)':'var(--box-bg)');
-  if(mine){
-    let mRk=r.filter(x=>x.st==='OK').findIndex(x=>x.s.id===mine.s.id)+1;
-    if(mine.st!=='OK')addNews(`😱 Drama: <b>${mine.s.n}</b> nije završio utrku (${mine.st}) u ${raceObj.l}!`,'#fef3c7');
-    else if(mRk>1&&mRk<=3)addNews(`🎉 Postolje! <b>${mine.s.n}</b> osvaja ${mRk}. mjesto u ${raceObj.l} (${d})!`,'var(--mine-bg)');
-  }
-  return r;
+  let {race,results}=D.lastSim;
+  return `${topBtn}
+    <div class="card">
+      <h2>${skFlag(race.nat)} ${race.loc} — <span class="pill p-${race.d}">${DISC_NAME[race.d]}</span> (${results.length} skijaša)</h2>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>#</th><th>Bib</th><th>Skijaš</th><th class="num">Zaostatak</th><th class="num">Bod.</th></tr></thead>
+          <tbody>
+            ${results.map((r,i)=>`<tr class="${r.isUser?'user-row':''}">
+              <td><b>${r.dnf?'DNF':(r.dnq?'DNQ':r.pos+'.')}</b></td>
+              <td>${r.bib}</td>
+              <td>${skFlag(r.nat)} ${r.name}</td>
+              <td class="num">${r.diff}</td>
+              <td class="num"><b>${r.pts>0?'+'+r.pts:'-'}</b></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
 }
 
-function race1(){
-  if(D.r>=D.cal.length)return;
-  let c=D.cal[D.r],isAC=(c.d==='AC'),two=(c.d==='SL'||c.d==='GS'||isAC),r=sim(c),wt=r.find(x=>x.st==='OK')?.tot||0;
-  sv();
-  let mySk=actSk().find(s=>s.m);
-  let myBanner='';
-  if(mySk){
-    let myEntry=r.find(x=>x.s.id===mySk.id);
-    if(!myEntry){
-      let rsn=c.fin?'nije izborio Top 25 u ovoj disciplini za Finale':(c.t?'nije upao u kvotu od 4 skijaša svoje države':'ne vozi ovu disciplinu');
-      myBanner=`<div class="my-banner"><span>⭐ <b>${mySk.n}</b> nije nastupio (${rsn}).</span></div>`;
-    }else if(myEntry.st==='OK'){
-      let okList=r.filter(x=>x.st==='OK');
-      let rk=okList.findIndex(x=>x.s.id===mySk.id)+1;
-      let diff=rk===1?'Pobjedničko vrijeme ('+fmtMin(myEntry.tot)+')':'+'+(myEntry.tot-wt).toFixed(2)+'s';
-      let ptTxt=c.t?(myEntry.pt!=='-'?`Medalja: <b>${myEntry.pt}</b>`:'Bez medalje'):`Osvojeno: <b>${myEntry.pt} bod.</b>`;
-      myBanner=`<div class="my-banner"><div>⭐ <b>${mySk.n}</b>: <span style="font-size:17px"><b>${rk}. mjesto</b></span> (${diff}) • <small>WCSL startni br. ${myEntry.bib}</small></div><div>${ptTxt}</div></div>`;
-    }else{
-      myBanner=`<div class="my-banner"><div>⭐ <b>${mySk.n}</b>: <b>${myEntry.st}</b> (Bez plasmana) • <small>WCSL startni br. ${myEntry.bib}</small></div><div>0 bodova</div></div>`;
-    }
-  }
-  let h=`<h3 style="margin-top:0">Rezultati: ${fmtEv(c.l)} (${c.d}) ${two?(isAC?'• DH + SL':'• 2 vožnje'):''}</h3>${myBanner}<table><tr><th>#</th><th>Skijaš</th><th>Država</th>${two?(isAC?'<th>Spust</th><th>Slalom</th>':'<th>1. vož</th><th>2. vož</th>'):''}<th>Ukupno</th><th>${c.t?'Medalja':'Bod'}</th><th>St.</th></tr>`;
-  let okCnt=0;
-  r.forEach(x=>{
-    if(x.st==='OK')okCnt++;
-    let cl=x.s.m?'mine':(x.st==='OK'&&okCnt<=3?'p'+okCnt:''),tm='';
-    if(x.st==='DNF1')tm='<b style="color:#ef4444">DNF (1. vož)</b>';
-    else if(x.st==='DNF2')tm='<b style="color:#ef4444">DNF (2. vož)</b>';
-    else if(x.st==='DNQ')tm='<span style="color:var(--muted)">DNQ (>30.)</span>';
-    else tm=okCnt===1?fmtMin(x.tot):'+'+(x.tot-wt).toFixed(2)+'s';
-    h+=`<tr class="${cl}"><td>${x.st==='OK'?okCnt:'-'}</td><td>${skLink(x.s)}</td><td>${fTxt(x.s.c)}</td>${two?`<td>${x.t1<9000?x.t1.toFixed(2)+'s':'-'}</td><td>${x.t2>0?x.t2.toFixed(2)+'s':'-'}</td>`:''}<td>${tm}</td><td><b>${x.pt}</b></td><td><small style="color:var(--muted)">#${x.bib}</small></td></tr>`;
-  });
-  document.getElementById('res').innerHTML=h+'</table>';
-}
-
-function raceAll(){while(D.r<D.cal.length)sim(D.cal[D.r]);sv();document.getElementById('res').innerHTML=`<p style="color:#10b981;font-weight:bold;margin:0">✅ Sve utrke sezone (${D.cal.length}) su odvožene! Sada možete kliknuti "Završi & Nova Sezona".</p>`}
-
-function totPts(s){return s.p.SL+s.p.GS+s.p.SG+s.p.DH+(s.p.AC||0)}
-function getTop3(cat){return actSk().sort((a,b)=>(cat=='tot'?totPts(b):b.p[cat])-(cat=='tot'?totPts(a):a.p[cat])).slice(0,3)}
-function sVal(s,c){if(c=='tot')return totPts(s);if(c=='w')return s.w;return s.p[c]||0}
-function sortSt(col){if(sCol==col)sDir*=-1;else{sCol=col;sDir=-1}document.getElementById('flt').value=col;drawSt()}
-function drawSt(){let a=actSk().sort((x,y)=>(sVal(x,sCol)-sVal(y,sCol))*sDir);document.getElementById('stb').innerHTML=a.map((s,i)=>`<tr class="${s.m?'mine':(i<3?'p'+(i+1):'')}"><td>${i+1}</td><td>${skLink(s)}</td><td>${fTxt(s.c)}</td><td>${s.a}</td><td><b>${totPts(s)}</b></td><td>${s.p.SL}</td><td>${s.p.GS}</td><td>${s.p.SG}</td><td>${s.p.DH}</td><td>${s.p.AC||0}</td><td>${s.w}</td></tr>`).join('')}
-
-function drawProf(){
-  let m=actSk().find(s=>s.m);
-  document.getElementById('myProf').innerHTML=m?cardHTML(m,true):`<h3>Trenutno nemate aktivnog ⭐ skijaša</h3><p>Idite na karticu <b>✏️ Svi Skijaši</b> i kreirajte svog novog skijaša!</p>`;
-  let myRet=D.sk.filter(s=>s.m&&s.ret);
-  document.getElementById('myRetList').innerHTML=myRet.length?`<h3 style="margin-top:0">🏛️ Moji umirovljeni skijaši (Legende)</h3><table><thead><tr><th>Skijaš</th><th>Članak</th><th>Država</th><th>God</th><th>Najbolji SK</th><th>SK Pobjede</th><th>Globusi</th><th>Medalje (ZOI+SP)</th></tr></thead><tbody>`+myRet.map(r=>`<tr class="mine"><td>${skLink(r)}</td><td><button class="btn bp" onclick="openWiki(${r.id})">📖 Wiki</button></td><td>${fTxt(r.c)}</td><td>${r.a}</td><td><b>${r.bestTot<900?r.bestTot+'. mj.':'-'}</b></td><td><b>${r.cw}</b></td><td>${BIG_GL_SVG} <b>${r.g.tot}</b> | ${SML_GL_SVG} <b>${r.g.SL+r.g.GS+r.g.SG+r.g.DH+(r.g.AC||0)}</b></td><td>🥇${r.med.zoi[0]+r.med.sp[0]} 🥈${r.med.zoi[1]+r.med.sp[1]} 🥉${r.med.zoi[2]+r.med.sp[2]}</td></tr>`).join('')+'</tbody></table>':'<p style="color:var(--muted);margin:0">Ovdje će ostati spremljeni svi vaši skijaši koje pošaljete u mirovinu.</p>';
-}
-function retireMe(id){let s=D.sk.find(x=>x.id==id);if(s){s.ret=1;sv();drawProf()}}
-
-function updFatPrev(){
-  let cnt=['dsl','dgs','dsg','ddh','dac'].filter(id=>document.getElementById(id).checked).length;
-  let el=document.getElementById('fatPrev');
-  if(!el)return;
-  if(cnt<=2)el.innerHTML='<span style="color:#10b981;font-weight:bold">⚡ Specijalist (Bonus svježine)</span>';
-  else if(cnt===3)el.innerHTML='<span style="color:#3b82f6;font-weight:bold">⚖️ Uravnoteženo</span>';
-  else if(cnt===4)el.innerHTML='<span style="color:#f59e0b;font-weight:bold">⚠️ Umor u završnici sezone</span>';
-  else el.innerHTML='<span style="color:#ef4444;font-weight:bold">🥵 Ekstremni umor u 2. dijelu sezone</span>';
-}
-
-function setArch(v){
-  let o=v=='tech'?[76,76,48,48]:(v=='spd'?[48,48,76,76]:[64,64,64,64]);
-  ['ssl','sgs','ssg','sdh'].forEach((id,i)=>document.getElementById(id).value=o[i]);
-  document.getElementById('dsl').checked=(v!='spd');
-  document.getElementById('dgs').checked=(v!='spd');
-  document.getElementById('dsg').checked=(v!='tech');
-  document.getElementById('ddh').checked=(v!='tech');
-  document.getElementById('dac').checked=(v=='all');
-  updFatPrev();
-}
-
-function sortHof(col){if(hCol==col)hDir*=-1;else{hCol=col;hDir=-1}drawHof()}
-function sortMed(col){if(mCol==col)mDir*=-1;else{mCol=col;mDir=-1}drawHof()}
-function hVal(s,c){if(c=='cw')return s.cw;if(c=='smallG')return s.g.SL+s.g.GS+s.g.SG+s.g.DH+(s.g.AC||0);if(c=='allG')return s.g.tot+s.g.SL+s.g.GS+s.g.SG+s.g.DH+(s.g.AC||0);return s.g[c]||0}
-function mVal(s,c){let z=s.med.zoi,p=s.med.sp;if(c=='totG')return z[0]+p[0];if(c=='totS')return z[1]+p[1];if(c=='totB')return z[2]+p[2];if(c=='allM')return z[0]+z[1]+z[2]+p[0]+p[1]+p[2];if(c=='zoi')return z[0]*100+z[1]*10+z[2];return p[0]*100+p[1]*10+p[2]}
-function recCard(lbl,cat,unit){let b=[...D.sk].sort((x,y)=>hVal(y,cat)-hVal(x,cat))[0],v=b?hVal(b,cat):0;return `<div class="rec-box"><small>${lbl}</small><strong>${v>0?skLink(b):'-'}</strong><span>${v>0?v+' '+unit:'0'}</span></div>`}
-function classicCard(st){let b=[...D.sk].sort((x,y)=>((y.clWins&&y.clWins[st])||0)-((x.clWins&&x.clWins[st])||0))[0],v=(b&&b.clWins&&b.clWins[st])||0;return `<div class="rec-box"><small>🏰 ${fSvg(VENUE_NAT[st])}${st}</small><strong>${v>0?skLink(b):'-'}</strong><span>${v>0?v+' pobj.':'0'}</span></div>`}
-
-function drawHof(){
-  document.getElementById('hofCards').innerHTML=recCard('🏆 Najviše SK pobjeda','cw','pobjeda')+recCard(`${BIG_GL_SVG} Veliki globusi`,'tot','globusa')+recCard(`${SML_GL_SVG} Mali globusi`,'smallG','malih')+recCard('🎿 Slalom','SL','SL')+recCard('⛷️ Veleslalom','GS','GS')+recCard('⚡ Super-G','SG','SG')+recCard('🏔️ Spust','DH','DH')+recCard('🔀 Kombinacija','AC','AC');
-  document.getElementById('hofClassics').innerHTML=CLASSICS_KEY.map(st=>classicCard(st)).join('');
-  let a=[...D.sk].filter(s=>s.cw>0||hVal(s,'allG')>0).sort((x,y)=>(hVal(x,hCol)-hVal(y,hCol))*hDir);
-  document.getElementById('hofAll').innerHTML=a.length?a.map((s,i)=>`<tr class="${s.m?'mine':''}"><td>${i+1}.</td><td><b>${skLink(s)}</b>${s.ret?' <small>(Mirovina)</small>':''}</td><td>${fTxt(s.c)}</td><td><b>${s.g.tot}</b></td><td>${s.g.SL}</td><td>${s.g.GS}</td><td>${s.g.SG}</td><td>${s.g.DH}</td><td>${s.g.AC||0}</td><td><b>${hVal(s,'smallG')}</b></td><td><b>${hVal(s,'allG')}</b></td><td><b>${s.cw}</b></td></tr>`).join(''):'<tr><td colspan="12">Još nema pobjeda.</td></tr>';
-  let ma=[...D.sk].filter(s=>mVal(s,'allM')>0).sort((x,y)=>(mVal(x,mCol)-mVal(y,mCol))*mDir);
-  document.getElementById('hofMed').innerHTML=ma.length?ma.map((s,i)=>{let z=s.med.zoi,p=s.med.sp;return `<tr class="${s.m?'mine':''}"><td>${i+1}.</td><td><b>${skLink(s)}</b>${s.ret?' <small>(Mirovina)</small>':''}</td><td>${fTxt(s.c)}</td><td><b>${z[0]+p[0]}</b></td><td>${z[1]+p[1]}</td><td>${z[2]+p[2]}</td><td><b>${mVal(s,'allM')}</b></td><td>🥇${z[0]} 🥈${z[1]} 🥉${z[2]}</td><td>🥇${p[0]} 🥈${p[1]} 🥉${p[2]}</td></tr>`}).join(''):'<tr><td colspan="9">Još nije održano SP ni ZOI.</td></tr>';
-  document.getElementById('hofSzn').innerHTML=D.hist.length?D.hist.map(h=>`<tr><td><b>Sezona ${h.s} (${sznYr(h.s)})</b></td><td>${BIG_GL_SVG} <b>${h.tot}</b></td><td>${h.SL}</td><td>${h.GS}</td><td>${h.SG}</td><td>${h.DH}</td><td>${h.AC||'-'}</td><td>${h.rk||'-'}</td></tr>`).join(''):'<tr><td colspan="8">Završite prvu sezonu.</td></tr>';
-}
-
-function drawEd(){
-  document.getElementById('elb').innerHTML=actSk().map(s=>{
-    let dc=s.discs||{SL:true,GS:true,SG:true,DH:true,AC:true};
-    let dList=['SL','GS','SG','DH','AC'].filter(k=>dc[k]).join(',');
-    return `<tr class="${s.m?'mine':''}"><td><b>${skLink(s)}</b></td><td>${fTxt(s.c)}</td><td>${s.a}</td><td><small>${dList}</small></td><td>${s.SL}</td><td>${s.GS}</td><td>${s.SG}</td><td>${s.DH}</td><td><button class="btn" onclick="ed(${s.id})">Uredi</button> <button class="btn br" onclick="dl(${s.id})">X</button></td></tr>`;
-  }).join('');
-}
-
-function rndIdentity(){
-  let countries=Object.keys(FN);
-  let c=countries[Math.floor(Math.random()*countries.length)];
-  let fn=FN[c][Math.floor(Math.random()*FN[c].length)];
-  let ln=LN[c][Math.floor(Math.random()*LN[c].length)];
-  document.getElementById('sc').value=c;
-  document.getElementById('sn').value=fn+' '+ln;
-  rndBday();
-}
-function rndSkills(){let r=()=>Math.floor(Math.random()*74)+25;actSk().forEach(s=>{if(!s.m){s.SL=r();s.GS=r();s.SG=r();s.DH=r();s.wcsl=seedWcsl(s)}});sv();drawEd()}
-function defSkills(){actSk().forEach(s=>{let o=DEF.find(x=>x.id==s.id);if(o)Object.assign(s,{SL:o.SL,GS:o.GS,SG:o.SG,DH:o.DH,discs:{...o.discs},wcsl:seedWcsl(o)})});sv();drawEd()}
-
-function saveSk(){
-  let id=document.getElementById('eid').value,n=document.getElementById('sn').value.trim(),c=document.getElementById('sc').value||'CRO',a=+document.getElementById('sage').value||19,SL=+document.getElementById('ssl').value||50,GS=+document.getElementById('sgs').value||50,SG=+document.getElementById('ssg').value||50,DH=+document.getElementById('sdh').value||50;
-  let bday=+document.getElementById('sbday').value||15,bmon=+document.getElementById('sbmon').value||1;
-  let discs={SL:document.getElementById('dsl').checked,GS:document.getElementById('dgs').checked,SG:document.getElementById('dsg').checked,DH:document.getElementById('ddh').checked,AC:document.getElementById('dac').checked};
-  if(!n)return;
-  if(id){let s=D.sk.find(x=>x.id==id);Object.assign(s,{n,c,a,bday,bmon,SL,GS,SG,DH,discs})}
-  else D.sk.push({id:Date.now(),n,c,a,bday,bmon,SL,GS,SG,DH,discs,m:1,ret:0,pot:99,tp:0,spon:null,sponYrs:0,diary:[{a,y:sznYr(D.s),txt:'Debi u Svjetskom kupu!'}],ms:{},p:{SL:0,GS:0,SG:0,DH:0,AC:0},wcsl:{SL:0,GS:0,SG:0,DH:0,AC:0},w:0,cw:0,wd:{SL:0,GS:0,SG:0,DH:0,AC:0},pod:0,st:0,ptsAll:0,best:{SL:99,GS:99,SG:99,DH:99,AC:99},bestTot:999,sznLog:[],g:{tot:0,SL:0,GS:0,SG:0,DH:0,AC:0,log:[]},med:{zoi:[0,0,0],sp:[0,0,0],log:[]},clWins:{}});
-  sv();clr();drawEd();
-}
-function ed(id){
-  let s=D.sk.find(x=>x.id==id);
-  document.getElementById('ft').innerText='Uredi: '+s.n;
-  document.getElementById('eid').value=s.id;
-  document.getElementById('sn').value=s.n;
-  document.getElementById('sc').value=s.c;
-  document.getElementById('sage').value=s.a;
-  document.getElementById('sbmon').value=s.bmon||1;
-  fillDays(s.bday||15);
-  document.getElementById('ssl').value=s.SL;
-  document.getElementById('sgs').value=s.GS;
-  document.getElementById('ssg').value=s.SG;
-  document.getElementById('sdh').value=s.DH;
-  let dc=s.discs||{SL:true,GS:true,SG:true,DH:true,AC:true};
-  ['SL','GS','SG','DH','AC'].forEach(k=>document.getElementById('d'+k.toLowerCase()).checked=!!dc[k]);
-  updFatPrev();
-  window.scrollTo(0,0);
-}
-function dl(id){D.sk=D.sk.filter(x=>x.id!=id);sv();drawEd()}
-function clr(){document.getElementById('ft').innerText='Kreiraj svog novog skijaša (svijetli plavo ⭐)';['eid','sn'].forEach(i=>document.getElementById(i).value='');document.getElementById('sc').value='CRO';document.getElementById('sarch').value='all';document.getElementById('sage').value=19;document.getElementById('sbmon').value=1;fillDays(15);setArch('all')}
-
-function drawCal(){
-  document.getElementById('clb').innerHTML=D.cal.map((c,i)=>{
-    let tp=c.t?c.t:(c.fin?'Finale':(c.cl?'Klasik':'Rotacija'));
-    let n=venueNat(c.l),flg=n?fSvg(n):'';
-    return `<tr><td>${i+1}</td><td><div style="display:flex;align-items:center;gap:6px">${flg}<input value="${c.l}" onchange="D.cal[${i}].l=this.value;sv();drawCal()"></div></td><td><select onchange="D.cal[${i}].d=this.value;sv()"><option ${c.d=='SL'?'selected':''}>SL</option><option ${c.d=='GS'?'selected':''}>GS</option><option ${c.d=='SG'?'selected':''}>SG</option><option ${c.d=='DH'?'selected':''}>DH</option><option ${c.d=='AC'?'selected':''}>AC</option></select></td><td><small>${tp}</small></td><td>${i<D.r?'Odvoženo':'Čeka'}</td><td><button class="btn br" onclick="D.cal.splice(${i},1);if(D.r>${i})D.r--;sv();drawCal()">X</button></td></tr>`;
-  }).join('');
-}
-function addCal(){let l=document.getElementById('nl').value.trim(),d=document.getElementById('nd').value;if(!l)return;D.cal.push({l,d});document.getElementById('nl').value='';sv();drawCal()}
-function rerollCal(){if(D.r>0&&!confirm('Trenutna sezona je već započela. Želite li resetirati kalendar ove sezone i generirati novi?'))return;D.r=0;D.cal=buildCal(D.s);sv();drawCal()}
-
-function spawnRegen(country){
-  let keys=Object.keys(FN),c=FN[country]?country:keys[Math.floor(Math.random()*keys.length)],nm='';
-  for(let t=0;t<25;t++){nm=FN[c][Math.floor(Math.random()*FN[c].length)]+' '+LN[c][Math.floor(Math.random()*LN[c].length)];if(!D.sk.some(x=>x.n==nm))break}
-  let arch=Math.random(),sk={SL:42,GS:42,SG:42,DH:42},discs={SL:false,GS:false,SG:false,DH:false,AC:false};
-  let pot=Math.random()<.25?Math.floor(Math.random()*5)+94:Math.floor(Math.random()*14)+80;
-  if(arch<0.42){
-    sk.SL=Math.floor(Math.random()*12)+70;sk.GS=Math.floor(Math.random()*12)+68;
-    discs.SL=true;if(Math.random()<0.7)discs.GS=true;
-  }else if(arch<0.84){
-    sk.SG=Math.floor(Math.random()*12)+68;sk.DH=Math.floor(Math.random()*12)+70;
-    discs.SG=true;discs.DH=true;
-  }else{
-    sk.SL=66;sk.GS=70;sk.SG=68;sk.DH=65;
-    discs={SL:true,GS:true,SG:true,DH:false,AC:true};
-  }
-  D.sk.push({id:Date.now()+Math.random(),n:nm,c,a:19,...sk,discs,m:0,ret:0,pot,tp:0,spon:null,sponYrs:0,diary:[],ms:{},p:{SL:0,GS:0,SG:0,DH:0,AC:0},wcsl:{SL:0,GS:0,SG:0,DH:0,AC:0},w:0,cw:0,wd:{SL:0,GS:0,SG:0,DH:0,AC:0},pod:0,st:0,ptsAll:0,best:{SL:99,GS:99,SG:99,DH:99,AC:99},bestTot:999,sznLog:[],g:{tot:0,SL:0,GS:0,SG:0,DH:0,AC:0,log:[]},med:{zoi:[0,0,0],sp:[0,0,0],log:[]},clWins:{}});
-}
-
-function recPod(cat,yr){
-  let top=getTop3(cat);
-  top.forEach((s,i)=>{
-    if(i==0){
-      s.g[cat]=(s.g[cat]||0)+1;
-      if(s.m)addDiary(s,'gl_'+cat,cat=='tot'?'Osvojen Veliki kristalni globus!':`Osvojen Mali globus (${cat})!`);
-    }
-    if(!s.g.log)s.g.log=[];
-    s.g.log.push({c:cat,rk:i+1,y:yr});
-  });
-  return top[0];
-}
-
-function updateSponsorSeason(s){
-  if(!s.spon||!SPONSORS[s.spon])return;
-  let spName=SPONSORS[s.spon].name;
-  let ok=false;
-  if(s.spon==='atomic'||s.spon==='head')ok=totPts(s)>=120;
-  else if(s.spon==='rossignol'||s.spon==='fischer')ok=(s.best.SL<=12||s.best.GS<=12||s.best.SG<=12||s.best.DH<=12||s.best.AC<=12);
-  else if(s.spon==='stockli')ok=s.pod>0;
-
-  if(!ok){
-    addNews(`📉 <b>${s.n}</b> nije ispunio sezonski cilj pa je <b>${spName}</b> raskinuo ugovor!`,'#fef3c7','Sponzor');
-    s.spon=null;s.sponYrs=0;
-    return;
-  }
-  s.sponYrs=(s.sponYrs||1)-1;
-  if(s.sponYrs<=0){
-    addNews(`📄 Višegodišnji ugovor između <b>${s.n}</b> i proizvođača <b>${spName}</b> je uspješno istekao — dostupan je novi ugovor!`,'var(--box-bg)','Sponzor');
-    s.spon=null;s.sponYrs=0;
-  }
-}
-
-function recordSeasonStandings(yr){
+function renderStand(){
   let active=actSk();
-  let totOrder=[...active].sort((a,b)=>(totPts(b)-totPts(a))||(b.w-a.w));
-  let discOrders={};
-  ['SL','GS','SG','DH','AC'].forEach(d=>{
-    discOrders[d]=[...active].filter(s=>(s.p[d]||0)>0).sort((a,b)=>b.p[d]-a.p[d]);
+  let list=[...active].sort((a,b)=>{
+    if(standSub==='OV')return totPts(b)-totPts(a) || b.wins-a.wins;
+    return (b.pts[standSub]||0)-(a.pts[standSub]||0) || (b.dw[standSub]||0)-(a.dw[standSub]||0);
   });
-  totOrder.forEach((s,idx)=>{
-    let rk=idx+1,tp=totPts(s);
-    if(tp>0&&rk<(s.bestTot||999)){s.bestTot=rk;s.bestTotYr=yr}
-    if(s.m||tp>0){
-      if(!s.sznLog)s.sznLog=[];
-      let dRk={};
-      ['SL','GS','SG','DH','AC'].forEach(d=>{
-        let i=discOrders[d].findIndex(x=>x.id===s.id);
-        dRk[d]=i>=0?`${i+1}. (${s.p[d]})`:'-';
-      });
-      s.sznLog.push({y:yr,a:s.a,totRk:rk,totPts:tp,dRk,w:s.w,pod:s.pod});
-    }
-  });
+  return `<div class="card">
+    <h2>🏆 Poredak Svjetskog kupa ${sznLabel(D.s)}</h2>
+    <div class="subtabs">
+      <button class="${standSub==='OV'?'active':''}" onclick="standSub='OV';render()">Ukupno</button>
+      ${DISCS.map(d=>`<button class="${standSub===d?'active':''}" onclick="standSub='${d}';render()">${d}</button>`).join('')}
+    </div>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>#</th><th>Skijaš</th><th>Dob</th><th class="num">Bodovi</th><th class="num">Pob.</th><th class="num">WCSL</th></tr></thead>
+        <tbody>
+          ${list.slice(0,80).map((s,i)=>{
+            let p=standSub==='OV'?totPts(s):(s.pts[standSub]||0);
+            let w=standSub==='OV'?s.wins:(s.dw[standSub]||0);
+            let wc=standSub==='OV'?DISCS.reduce((a,d)=>a+(s.wcsl[d]||0),0):(s.wcsl[standSub]||0);
+            return `<tr class="${s.isUser?'user-row':''}">
+              <td><b>${i+1}.</b></td>
+              <td>${skFlag(s.nat)} ${s.name}</td>
+              <td>${s.age}</td>
+              <td class="num"><b>${p}</b></td>
+              <td class="num">${w}</td>
+              <td class="num">${Math.round(wc)}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
 }
 
-function newSzn(){
-  if(D.r<D.cal.length)return;
-  let yr=sznYr(D.s);
-  recordSeasonStandings(yr);
-  let wTot=recPod('tot',yr),wSL=recPod('SL',yr),wGS=recPod('GS',yr),wSG=recPod('SG',yr),wDH=recPod('DH',yr),wAC=recPod('AC',yr);
-  let rookies=actSk().filter(s=>s.a<=21).sort((a,b)=>totPts(b)-totPts(a));
-  let rkWin=rookies[0]&&totPts(rookies[0])>0?rookies[0]:null;
-  if(rkWin)addDiary(rkWin,'rookie_'+D.s,`🌟 Proglašen za Rookie of the Year (${yr})!`);
+function renderCal(){
+  return `<div class="card">
+    <h2>📅 Kalendar sezone ${sznLabel(D.s)} (${D.cal.filter(x=>x.done).length}/${D.cal.length})</h2>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>#</th><th>Domaćin</th><th>Disc.</th><th>Status / Pobjednik</th></tr></thead>
+        <tbody>
+          ${D.cal.map((r,i)=>{
+            let win=r.res&&r.res[0]?r.res[0]:null;
+            return `<tr>
+              <td>${i+1}.</td>
+              <td>${skFlag(r.nat)} ${r.loc} ${r.m===2?'<span class="pill p-MAJ">ZOI</span>':(r.m===1?'<span class="pill p-MAJ">SP</span>':'')}</td>
+              <td><span class="pill p-${r.d}">${r.d}</span></td>
+              <td>${r.done&&win?`${skFlag(win.nat)} <b>${win.name}</b>`:'<span style="color:var(--muted);">Na rasporedu</span>'}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
 
-  D.hist.unshift({s:D.s,tot:wTot.n,SL:wSL.n,GS:wGS.n,SG:wSG.n,DH:wDH.n,AC:wAC.n,rk:rkWin?`${rkWin.n} (${totPts(rkWin)} b.)`:'-'});
-  addNews(`${BIG_GL_SVG} Veliki globus osvaja <b>${wTot.n}</b> (${totPts(wTot)} bod.)! ${rkWin?`🌟 Rookie godine: <b>${rkWin.n}</b>.`:''}`,'#fef3c7',`Sez ${D.s} • Kraj sezone`);
+function renderWiki(){
+  let u=userSk();
+  let allList=[u,...D.retiredUsers];
+  let sel=allList.find(x=>x.id===wikiSub)||u;
+  let totGlobes=Object.values(sel.globes).reduce((a,b)=>a+b,0);
 
-  D.s++;D.r=0;D.cal=buildCal(D.s);let retiredC=[];
-  actSk().forEach(s=>{
-    if(s.m)updateSponsorSeason(s);
-    if(!s.wcsl)s.wcsl={SL:0,GS:0,SG:0,DH:0,AC:0};
-    ['SL','GS','SG','DH','AC'].forEach(d=>{
-      s.wcsl[d]=Math.round((s.wcsl[d]||0)*0.45+(s.p[d]||0));
+  return `<div class="card">
+    <h2>📖 Wikipedia — Biografija skijaša</h2>
+    ${allList.length>1?`<div class="subtabs">${allList.map(x=>`<button class="${sel.id===x.id?'active':''}" onclick="wikiSub=${x.id};render()">${x.name}</button>`).join('')}</div>`:''}
+    <div class="grid-2" style="margin-bottom:10px;">
+      <div class="stat-box"><div class="stat-lbl">Pobjede u SK</div><div class="stat-val">🏆 ${sel.wins} (SL:${sel.dw.SL} GS:${sel.dw.GS} SG:${sel.dw.SG} DH:${sel.dw.DH} AC:${sel.dw.AC})</div></div>
+      <div class="stat-box"><div class="stat-lbl">Postolja / Globusi</div><div class="stat-val">🥉 ${sel.pods} • 🔮 ${totGlobes} (Veliki: ${sel.globes.OV})</div></div>
+      <div class="stat-box"><div class="stat-lbl">ZOI nastupi i najbolji plasman</div><div class="stat-val">${sel.majStarts.ZOI} nastupa • Najbolje: ${sel.majBest.ZOI<999?sel.majBest.ZOI+'. mjesto':'-'}</div></div>
+      <div class="stat-box"><div class="stat-lbl">SP nastupi i najbolji plasman</div><div class="stat-val">${sel.majStarts.SP} nastupa • Najbolje: ${sel.majBest.SP<999?sel.majBest.SP+'. mjesto':'-'}</div></div>
+    </div>
+
+    <h3>🌍 Nastupi i plasmani na ZOI i SP (svi rezultati)</h3>
+    ${sel.majLog && sel.majLog.length?`<div class="tbl-scroll" style="margin-bottom:12px;">
+      <table>
+        <thead><tr><th>God.</th><th>Natjecanje</th><th>Disc.</th><th>Plasman</th></tr></thead>
+        <tbody>
+          ${sel.majLog.map(m=>`<tr>
+            <td><b>${m.yr}</b></td>
+            <td><span class="pill p-MAJ">${m.type}</span> ${m.loc}</td>
+            <td><span class="pill p-${m.d}">${m.d}</span></td>
+            <td><b>${m.pos===1?'🥇 1. mjesto':(m.pos===2?'🥈 2. mjesto':(m.pos===3?'🥉 3. mjesto':m.resStr))}</b></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`:`<p style="color:var(--muted);font-size:12.5px;">Još nema zabilježenih nastupa na ZOI ili Svjetskom prvenstvu (prvo SP je 2027. u Crans-Montani).</p>`}
+
+    <h3>📊 Plasmani po sezonama u karijeri</h3>
+    <div class="tbl-scroll" style="margin-bottom:12px;">
+      <table>
+        <thead><tr><th>Sezona</th><th>Dob</th><th>Ukupno SK</th><th>SL</th><th>GS</th><th>SG</th><th>DH</th><th>AC</th><th class="ctr">🏆/🥉</th></tr></thead>
+        <tbody>
+          ${sel.seasons.length?sel.seasons.map(s=>`<tr>
+            <td><b>${s.yr}</b></td>
+            <td>${s.age}</td>
+            <td><b>${s.ovRank==='-'?'-':s.ovRank+'.'} (${s.ovPts})</b></td>
+            <td>${s.dRanks.SL==='-'?'-':s.dRanks.SL+'. ('+s.dPts.SL+')'}</td>
+            <td>${s.dRanks.GS==='-'?'-':s.dRanks.GS+'. ('+s.dPts.GS+')'}</td>
+            <td>${s.dRanks.SG==='-'?'-':s.dRanks.SG+'. ('+s.dPts.SG+')'}</td>
+            <td>${s.dRanks.DH==='-'?'-':s.dRanks.DH+'. ('+s.dPts.DH+')'}</td>
+            <td>${s.dRanks.AC==='-'?'-':s.dRanks.AC+'. ('+s.dPts.AC+')'}</td>
+            <td class="ctr">${s.wins} / ${s.pods}</td>
+          </tr>`).join(''):`<tr><td colspan="9" style="color:var(--muted);">Prva sezona je još u tijeku.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+
+    <h3>📜 Dnevnik karijere (Osobni rekordi i prijelomni trenutci)</h3>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Dob / Sezona</th><th>Postignuće</th></tr></thead>
+        <tbody>
+          ${sel.diary.map(d=>`<tr>
+            <td><b>${d.age} god.</b><br><span style="font-size:11px;color:var(--muted);">${d.szn}</span></td>
+            <td class="diary-txt">${d.txt}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function buildAllTimePool(){
+  // Spoji stvarne legende + sve skijaše iz igre (kojima su već pribrojane brojke do prosinca 2026.)
+  let map=new Map();
+  LEGENDS.forEach(l=>{
+    map.set(l.n,{
+      name:l.n,nat:l.c,isUser:false,leg:true,
+      w:l.w,dw:{...l.dw},g:{...l.g},
+      medals:{og:l.og,os:l.os,ob:l.ob,wg:l.wg,ws:l.ws,wb:l.wb}
     });
-    s.p={SL:0,GS:0,SG:0,DH:0,AC:0};s.w=0;
-    if(D.ageOn){
-      s.a++;
-      if(s.m){if(s.a<=31)s.tp=(s.tp||0)+4;else if(s.a>=33)['SL','GS','SG','DH'].forEach(k=>{s[k]=Math.max(40,s[k]-Math.floor(Math.random()*2)-1)})}
-      else{
-        if(s.a<=25)['SL','GS','SG','DH'].forEach(k=>{if(s[k]<s.pot)s[k]=Math.min(s.pot,s[k]+Math.floor(Math.random()*4)+1)});
-        else if(s.a>=31)['SL','GS','SG','DH'].forEach(k=>{s[k]=Math.max(30,s[k]-Math.floor(Math.random()*3)-1)});
-        if(s.a>=36&&Math.random()<.55){s.ret=1;retiredC.push(s.c)}
-      }
+  });
+  D.skiers.forEach(s=>{
+    if(s.isUser || s.wins>0 || Object.values(s.globes).some(v=>v>0) || Object.values(s.medals).some(v=>v>0)){
+      map.set(s.name,{
+        name:s.name,nat:s.nat,isUser:s.isUser,leg:false,
+        w:s.wins,dw:{...s.dw},g:{...s.globes},medals:{...s.medals}
+      });
     }
   });
-  retiredC.forEach(c=>spawnRegen(c));
-  sv();drawSt();drawWcsl();drawHof();drawProf();
-  document.getElementById('res').innerHTML=`<p style="margin:0">Nova sezona <b>${sznYr(D.s)}</b> je spremna!</p>`;
+  return Array.from(map.values());
 }
-function rst(){localStorage.removeItem('fisWC17');location.reload()}
-fillDays(15);
-updFatPrev();
-sv();
+
+function renderHof(){
+  let pool=buildAllTimePool();
+  let recW=[...pool].sort((a,b)=>b.w-a.w)[0];
+  let recG=[...pool].sort((a,b)=>b.g.OV-a.g.OV)[0];
+  let recSL=[...pool].sort((a,b)=>b.dw.SL-a.dw.SL)[0];
+  let recGS=[...pool].sort((a,b)=>b.dw.GS-a.dw.GS)[0];
+  let recDH=[...pool].sort((a,b)=>b.dw.DH-a.dw.DH)[0];
+  let recSG=[...pool].sort((a,b)=>b.dw.SG-a.dw.SG)[0];
+
+  let sorted=[...pool].sort((a,b)=>{
+    if(hofSub==='alltime')return b.w-a.w || b.g.OV-a.g.OV;
+    if(hofSub==='globes')return b.g.OV-a.g.OV || Object.values(b.g).reduce((x,y)=>x+y,0)-Object.values(a.g).reduce((x,y)=>x+y,0);
+    if(hofSub==='medals'){
+      let ma=a.medals.og*100+a.medals.os*10+a.medals.ob+a.medals.wg*50+a.medals.ws*5+a.medals.wb;
+      let mb=b.medals.og*100+b.medals.os*10+b.medals.ob+b.medals.wg*50+b.medals.ws*5+b.medals.wb;
+      return mb-ma;
+    }
+    return (b.dw[hofSub]||0)-(a.dw[hofSub]||0) || b.w-a.w;
+  });
+
+  return `<div class="card">
+    <h2>🏛️ Hall of Fame — Stvarna vječna ljestvica (baza prosinac 2026.)</h2>
+    <div class="grid-2" style="margin-bottom:12px;">
+      <div class="stat-box"><div class="stat-lbl">👑 Najviše pobjeda u SK</div><div class="stat-val">${skFlag(recW.nat)} ${recW.name} (${recW.w})</div></div>
+      <div class="stat-box"><div class="stat-lbl">🔮 Najviše Velikih globusa</div><div class="stat-val">${skFlag(recG.nat)} ${recG.name} (${recG.g.OV})</div></div>
+      <div class="stat-box"><div class="stat-lbl">SL / GS rekorderi</div><div class="stat-val">${recSL.name.split(' ').pop()} (${recSL.dw.SL}) • ${recGS.name.split(' ').pop()} (${recGS.dw.GS})</div></div>
+      <div class="stat-box"><div class="stat-lbl">DH / SG rekorderi</div><div class="stat-val">${recDH.name.split(' ').pop()} (${recDH.dw.DH}) • ${recSG.name.split(' ').pop()} (${recSG.dw.SG})</div></div>
+    </div>
+
+    <div class="subtabs">
+      <button class="${hofSub==='alltime'?'active':''}" onclick="hofSub='alltime';render()">🏆 Ukupne pobjede</button>
+      <button class="${hofSub==='globes'?'active':''}" onclick="hofSub='globes';render()">🔮 Globusi</button>
+      <button class="${hofSub==='medals'?'active':''}" onclick="hofSub='medals';render()">🥇 ZOI & SP Medalje</button>
+      ${DISCS.map(d=>`<button class="${hofSub===d?'active':''}" onclick="hofSub='${d}';render()">${d}</button>`).join('')}
+    </div>
+
+    <div class="tbl-scroll" style="margin-bottom:14px;">
+      ${hofSub==='medals'?`
+        <table>
+          <thead><tr><th>#</th><th>Skijaš</th><th class="ctr">ZOI 🥇/🥈/🥉</th><th class="ctr">SP 🥇/🥈/🥉</th><th class="num">Ukupno</th></tr></thead>
+          <tbody>
+            ${sorted.slice(0,40).map((p,i)=>{
+              let totM=p.medals.og+p.medals.os+p.medals.ob+p.medals.wg+p.medals.ws+p.medals.wb;
+              return `<tr class="${p.isUser?'user-row':''}">
+                <td><b>${i+1}.</b></td>
+                <td>${skFlag(p.nat)} ${p.name} ${p.isUser?'⭐':''}</td>
+                <td class="ctr">${p.medals.og} / ${p.medals.os} / ${p.medals.ob}</td>
+                <td class="ctr">${p.medals.wg} / ${p.medals.ws} / ${p.medals.wb}</td>
+                <td class="num"><b>${totM}</b></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      `:`
+        <table>
+          <thead><tr><th>#</th><th>Skijaš</th><th class="num">Pob.</th><th class="num">SL</th><th class="num">GS</th><th class="num">SG</th><th class="num">DH</th><th class="num">AC</th><th class="num">Veliki</th><th class="num">Mali</th></tr></thead>
+          <tbody>
+            ${sorted.slice(0,45).map((p,i)=>{
+              let smallG=p.g.SL+p.g.GS+p.g.SG+p.g.DH+p.g.AC;
+              return `<tr class="${p.isUser?'user-row':''}">
+                <td><b>${i+1}.</b></td>
+                <td>${skFlag(p.nat)} ${p.name} ${p.isUser?'⭐':''}</td>
+                <td class="num"><b>${p.w}</b></td>
+                <td class="num">${p.dw.SL}</td>
+                <td class="num">${p.dw.GS}</td>
+                <td class="num">${p.dw.SG}</td>
+                <td class="num">${p.dw.DH}</td>
+                <td class="num">${p.dw.AC}</td>
+                <td class="num"><b>${p.g.OV}</b></td>
+                <td class="num">${smallG}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      `}
+    </div>
+
+    <h3>📜 Osvajači globusa u tvojoj karijeri (od 2026/27)</h3>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Sezona</th><th>Veliki globus</th><th>SL</th><th>GS</th><th>SG</th><th>DH</th><th>AC</th><th>Rookie</th></tr></thead>
+        <tbody>
+          ${D.hofSeasons.length?D.hofSeasons.map(h=>`<tr>
+            <td><b>${h.yr}</b></td><td><b>${h.ov}</b></td><td>${h.sl}</td><td>${h.gs}</td><td>${h.sg}</td><td>${h.dh}</td><td>${h.ac}</td><td>${h.rk}</td>
+          </tr>`).join(''):`<tr><td colspan="8" style="color:var(--muted);">Odigraj prvu sezonu do kraja za upis prvih osvajača.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderAll(){
+  let list=actSk().sort((a,b)=>{
+    if(allSub==='ALL')return Math.max(...Object.values(b.rt))-Math.max(...Object.values(a.rt));
+    return b.rt[allSub]-a.rt[allSub];
+  });
+  return `<div class="card">
+    <h2>🎿 Aktivni skijaši Svjetskog kupa (${list.length} skijaša iz ${new Set(list.map(x=>x.nat)).size} država)</h2>
+    <div class="subtabs">
+      <button class="${allSub==='ALL'?'active':''}" onclick="allSub='ALL';render()">Svi</button>
+      ${DISCS.map(d=>`<button class="${allSub===d?'active':''}" onclick="allSub='${d}';render()">${d}</button>`).join('')}
+    </div>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>#</th><th>Skijaš</th><th>Dob</th><th class="num">SL</th><th class="num">GS</th><th class="num">SG</th><th class="num">DH</th><th class="num">AC</th></tr></thead>
+        <tbody>
+          ${list.map((s,i)=>`<tr class="${s.isUser?'user-row':''}">
+            <td>${i+1}.</td>
+            <td>${skFlag(s.nat)} ${s.name}</td>
+            <td>${s.age}</td>
+            <td class="num">${s.rt.SL}</td>
+            <td class="num">${s.rt.GS}</td>
+            <td class="num">${s.rt.SG}</td>
+            <td class="num">${s.rt.DH}</td>
+            <td class="num">${s.rt.AC}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderNews(){
+  return `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="margin:0;">📰 FIS Vijesti</h2>
+      <button class="btn-del" onclick="D.news=[];save();render()">Očisti</button>
+    </div>
+    ${D.news.length?D.news.map(n=>{
+      let isW=n.warn || (n.txt&&(n.txt.includes('DNF')||n.txt.includes('Veliki globus')||n.txt.includes('Rookie')||n.txt.includes('ugovor')));
+      return `<div class="news-item ${isW?'news-warn':''}"><b>[Sez ${n.s}]</b> ${n.txt}</div>`;
+    }).join(''):'<p style="color:var(--muted);">Nema novih vijesti.</p>'}
+  </div>`;
+}
+
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+load();render();
 </script>
 </body>
 </html>
-<script>
-document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="manifest.json">');
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-</script>
