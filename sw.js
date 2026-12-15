@@ -1,4 +1,4 @@
-const CACHE = 'fis-wc-v17';
+const CACHE = 'fis-wc-v18';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 
 self.addEventListener('install', e => {
