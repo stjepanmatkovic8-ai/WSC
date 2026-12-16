@@ -230,9 +230,23 @@
     .stat-header {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-size: 13px;
       font-weight: 700;
       margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .plus-btn {
+      background: var(--success);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-left: 6px;
     }
 
     .bar-bg {
@@ -247,6 +261,21 @@
       background: var(--primary);
       border-radius: 99px;
       transition: width 0.3s;
+    }
+
+    .tp-banner {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #34d399;
+      margin-bottom: 10px;
+    }
+
+    body.light .tp-banner {
+      color: #047857;
     }
 
     .disc-grid {
@@ -403,6 +432,7 @@
 
     .badge-sp  { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
     .badge-zoi { background: rgba(16, 185, 129, 0.22); color: #34d399; }
+    .badge-fin { background: rgba(168, 85, 247, 0.22); color: #c084fc; }
 
     table {
       width: 100%;
@@ -648,7 +678,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'fis_wc_career_v6';
+    const STORAGE_KEY = 'fis_wc_career_v7';
     const WC_POINTS = [100, 80, 60, 50, 45, 40, 36, 32, 29, 26, 24, 22, 20, 18, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
     const DISCS = ['SL', 'GS', 'SG', 'DH', 'AC'];
     const DISC_NAMES = {
@@ -673,13 +703,15 @@
       { code: 'CA', name: 'Kanada', flag: '🇨🇦', first: ['James', 'Cameron', 'Erik', 'Jeffrey', 'Brodie', 'Liam', 'Asher', 'Riley', 'Kyle', 'Sam'], last: ['Crawford', 'Alexander', 'Read', 'Read', 'Seger', 'Wallace', 'Jordan', 'Seger', 'Alexander', 'Mulligan'] }
     ];
 
+    // Sponzori opreme: najviše +1 po disciplini + opcija bez ikakvih bonusa (+0)
     const SPONSORS = [
-      { id: 'atomic', name: 'Atomic Racing', bonus: { SL: 2, GS: 2, SG: 0, DH: 0, AC: 1 }, desc: '+2 SL, +2 GS, +1 AC (doživotni ugovor)' },
-      { id: 'head', name: 'HEAD Worldcup Rebels', bonus: { SL: 0, GS: 1, SG: 2, DH: 2, AC: 0 }, desc: '+2 DH, +2 SG, +1 GS (doživotni ugovor)' },
-      { id: 'fischer', name: 'Fischer RC4', bonus: { SL: 3, GS: 0, SG: 0, DH: 0, AC: 1 }, desc: '+3 SL, +1 AC (doživotni ugovor)' },
-      { id: 'rossignol', name: 'Rossignol Hero', bonus: { SL: 1, GS: 2, SG: 1, DH: 0, AC: 1 }, desc: '+2 GS, +1 SL, +1 SG, +1 AC (doživotni ugovor)' },
-      { id: 'salomon', name: 'Salomon S/Race', bonus: { SL: 1, GS: 1, SG: 1, DH: 1, AC: 1 }, desc: '+1 u svim disciplinama (doživotni ugovor)' },
-      { id: 'stoeckli', name: 'Stöckli Laser', bonus: { SL: 0, GS: 2, SG: 1, DH: 1, AC: 0 }, desc: '+2 GS, +1 SG, +1 DH (doživotni ugovor)' }
+      { id: 'atomic', name: 'Atomic Racing', bonus: { SL: 1, GS: 1, SG: 0, DH: 0, AC: 0 }, desc: '+1 SL, +1 GS (doživotni ugovor)' },
+      { id: 'head', name: 'HEAD Worldcup Rebels', bonus: { SL: 0, GS: 0, SG: 1, DH: 1, AC: 0 }, desc: '+1 DH, +1 SG (doživotni ugovor)' },
+      { id: 'fischer', name: 'Fischer RC4', bonus: { SL: 1, GS: 0, SG: 0, DH: 0, AC: 1 }, desc: '+1 SL, +1 AC (doživotni ugovor)' },
+      { id: 'rossignol', name: 'Rossignol Hero', bonus: { SL: 0, GS: 1, SG: 1, DH: 0, AC: 0 }, desc: '+1 GS, +1 SG (doživotni ugovor)' },
+      { id: 'salomon', name: 'Salomon S/Race', bonus: { SL: 0, GS: 0, SG: 0, DH: 1, AC: 1 }, desc: '+1 DH, +1 AC (doživotni ugovor)' },
+      { id: 'stoeckli', name: 'Stöckli Laser', bonus: { SL: 0, GS: 1, SG: 0, DH: 0, AC: 1 }, desc: '+1 GS, +1 AC (doživotni ugovor)' },
+      { id: 'vandeer_clean', name: 'Van Deer-Red Bull (Bez bonusa)', bonus: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, desc: 'Bez bonusa na ocjene — čista karijera (doživotni ugovor)' }
     ];
 
     const VENUES_POOL = {
@@ -717,6 +749,18 @@
       ]
     };
 
+    // Skijališta koja ugošćuju sve 4 discipline Finala SK na jednom mjestu
+    const FINALS_VENUES = [
+      { venue: 'Sun Valley', flag: '🇺🇸' },
+      { venue: 'Saalbach', flag: '🇦🇹' },
+      { venue: 'Soldeu', flag: '🇦🇩' },
+      { venue: 'Hafjell', flag: '🇳🇴' },
+      { venue: 'Lenzerheide', flag: '🇨🇭' },
+      { venue: 'Åre', flag: '🇸🇪' },
+      { venue: 'Courchevel / Méribel', flag: '🇫🇷' },
+      { venue: 'St. Moritz', flag: '🇨🇭' }
+    ];
+
     const MAJOR_EVENTS = {
       2026: { type: 'ZOI', host: 'Milano Cortina 2026', flag: '🇮🇹' },
       2027: { type: 'SP',  host: 'SP Crans-Montana 2027', flag: '🇨🇭' },
@@ -730,56 +774,54 @@
       2038: { type: 'ZOI', host: 'ZOI Švicarska 2038', flag: '🇨🇭' }
     };
 
-    // Glavne zvijezde Svjetskog kupa + nadopuna do ~130 aktivnih muških skijaša
     const CORE_RIVALS = [
-      { name: 'Marco Odermatt', flag: '🇨🇭', age: 28, SL: 72, GS: 96, SG: 95, DH: 93, wins: { SL: 0, GS: 23, SG: 13, DH: 4, AC: 0 }, globes: { overall: 4, SL: 0, GS: 4, SG: 3, DH: 2, AC: 0 }, zoi: { g: 1, s: 0, b: 0 }, sp: { g: 3, s: 0, b: 0 } },
-      { name: 'Henrik Kristoffersen', flag: '🇳🇴', age: 31, SL: 93, GS: 91, SG: 64, DH: 58, wins: { SL: 24, GS: 8, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 3, GS: 1, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 1, b: 1 }, sp: { g: 2, s: 0, b: 1 } },
+      { name: 'Marco Odermatt', flag: '🇨🇭', age: 28, SL: 68, GS: 96, SG: 95, DH: 93, wins: { SL: 0, GS: 23, SG: 13, DH: 4, AC: 0 }, globes: { overall: 4, SL: 0, GS: 4, SG: 3, DH: 2, AC: 0 }, zoi: { g: 1, s: 0, b: 0 }, sp: { g: 3, s: 0, b: 0 } },
+      { name: 'Henrik Kristoffersen', flag: '🇳🇴', age: 31, SL: 93, GS: 91, SG: 62, DH: 56, wins: { SL: 24, GS: 8, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 3, GS: 1, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 1, b: 1 }, sp: { g: 2, s: 0, b: 1 } },
       { name: 'Loïc Meillard', flag: '🇨🇭', age: 29, SL: 91, GS: 91, SG: 80, DH: 68, wins: { SL: 2, GS: 4, SG: 1, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 1, s: 2, b: 2 } },
-      { name: 'Clément Noël', flag: '🇫🇷', age: 28, SL: 94, GS: 70, SG: 58, DH: 55, wins: { SL: 14, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 1, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Atle Lie McGrath', flag: '🇳🇴', age: 25, SL: 90, GS: 87, SG: 74, DH: 62, wins: { SL: 3, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 1, b: 0 } },
-      { name: 'Lucas Pinheiro Braathen', flag: '🇧🇷', age: 25, SL: 92, GS: 89, SG: 70, DH: 60, wins: { SL: 3, GS: 2, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 1, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Manuel Feller', flag: '🇦🇹', age: 33, SL: 91, GS: 85, SG: 60, DH: 55, wins: { SL: 6, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 1, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 1, b: 0 } },
-      { name: 'Timon Haugan', flag: '🇳🇴', age: 29, SL: 89, GS: 84, SG: 65, DH: 58, wins: { SL: 3, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Linus Straßer', flag: '🇩🇪', age: 33, SL: 89, GS: 76, SG: 60, DH: 55, wins: { SL: 5, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Alexander Steen Olsen', flag: '🇳🇴', age: 24, SL: 87, GS: 89, SG: 68, DH: 58, wins: { SL: 1, GS: 2, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Filip Zubčić', flag: '🇭🇷', age: 33, SL: 81, GS: 89, SG: 68, DH: 58, wins: { SL: 0, GS: 3, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 1, b: 0 } },
-      { name: 'Žan Kranjec', flag: '🇸🇮', age: 33, SL: 76, GS: 90, SG: 65, DH: 56, wins: { SL: 0, GS: 2, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 1, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Marco Schwarz', flag: '🇦🇹', age: 30, SL: 88, GS: 88, SG: 82, DH: 76, wins: { SL: 2, GS: 1, SG: 0, DH: 0, AC: 3 }, globes: { overall: 0, SL: 1, GS: 0, SG: 0, DH: 0, AC: 1 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 1, s: 2, b: 4 } },
-      { name: 'Alexis Pinturault', flag: '🇫🇷', age: 34, SL: 83, GS: 87, SG: 83, DH: 74, wins: { SL: 3, GS: 18, SG: 1, DH: 0, AC: 10 }, globes: { overall: 1, SL: 0, GS: 1, SG: 0, DH: 0, AC: 4 }, zoi: { g: 0, s: 1, b: 2 }, sp: { g: 3, s: 1, b: 4 } },
-      { name: 'Cyprien Sarrazin', flag: '🇫🇷', age: 31, SL: 62, GS: 76, SG: 89, DH: 93, wins: { SL: 0, GS: 0, SG: 1, DH: 4, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Franjo von Allmen', flag: '🇨🇭', age: 24, SL: 60, GS: 72, SG: 90, DH: 92, wins: { SL: 0, GS: 0, SG: 1, DH: 2, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 2, s: 0, b: 0 } },
-      { name: 'Vincent Kriechmayr', flag: '🇦🇹', age: 34, SL: 60, GS: 74, SG: 91, DH: 91, wins: { SL: 0, GS: 0, SG: 9, DH: 9, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 1, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 2, s: 1, b: 1 } },
-      { name: 'Aleksander Aamodt Kilde', flag: '🇳🇴', age: 33, SL: 62, GS: 78, SG: 91, DH: 92, wins: { SL: 0, GS: 0, SG: 9, DH: 12, AC: 0 }, globes: { overall: 1, SL: 0, GS: 0, SG: 1, DH: 2, AC: 0 }, zoi: { g: 0, s: 1, b: 1 }, sp: { g: 0, s: 2, b: 0 } },
-      { name: 'Dominik Paris', flag: '🇮🇹', age: 36, SL: 56, GS: 66, SG: 87, DH: 90, wins: { SL: 0, GS: 0, SG: 4, DH: 18, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 1, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 1, s: 1, b: 0 } },
-      { name: 'James Crawford', flag: '🇨🇦', age: 28, SL: 64, GS: 75, SG: 88, DH: 89, wins: { SL: 0, GS: 0, SG: 0, DH: 1, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 1 }, sp: { g: 1, s: 0, b: 0 } },
-      { name: 'Raphael Haaser', flag: '🇦🇹', age: 28, SL: 68, GS: 84, SG: 88, DH: 82, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 1, s: 1, b: 0 } },
-      { name: 'Mattia Casse', flag: '🇮🇹', age: 35, SL: 56, GS: 66, SG: 88, DH: 88, wins: { SL: 0, GS: 0, SG: 1, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Stefan Rogentin', flag: '🇨🇭', age: 31, SL: 58, GS: 72, SG: 88, DH: 86, wins: { SL: 0, GS: 0, SG: 1, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Justin Murisier', flag: '🇨🇭', age: 34, SL: 72, GS: 83, SG: 85, DH: 86, wins: { SL: 0, GS: 0, SG: 0, DH: 1, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Nils Allègre', flag: '🇫🇷', age: 32, SL: 58, GS: 70, SG: 87, DH: 86, wins: { SL: 0, GS: 0, SG: 1, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Ryan Cochran-Siegle', flag: '🇺🇸', age: 33, SL: 60, GS: 74, SG: 86, DH: 87, wins: { SL: 0, GS: 0, SG: 1, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 1, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Alex Vinatzer', flag: '🇮🇹', age: 26, SL: 87, GS: 82, SG: 60, DH: 55, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 1 } },
-      { name: 'Daniel Yule', flag: '🇨🇭', age: 33, SL: 87, GS: 68, SG: 55, DH: 52, wins: { SL: 7, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Kristoffer Jakobsen', flag: '🇸🇪', age: 31, SL: 86, GS: 72, SG: 56, DH: 52, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Dave Ryding', flag: '🇬🇧', age: 39, SL: 85, GS: 64, SG: 54, DH: 50, wins: { SL: 1, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Albert Popov', flag: '🇧🇬', age: 28, SL: 86, GS: 74, SG: 56, DH: 52, wins: { SL: 1, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Tanguy Nef', flag: '🇨🇭', age: 29, SL: 85, GS: 72, SG: 56, DH: 52, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Fabio Gstrein', flag: '🇦🇹', age: 28, SL: 85, GS: 74, SG: 58, DH: 54, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Samuel Kolega', flag: '🇭🇷', age: 27, SL: 85, GS: 73, SG: 56, DH: 52, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Istok Rodeš', flag: '🇭🇷', age: 30, SL: 82, GS: 68, SG: 55, DH: 52, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'River Radamus', flag: '🇺🇸', age: 28, SL: 72, GS: 85, SG: 82, DH: 74, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Thomas Tumler', flag: '🇨🇭', age: 36, SL: 68, GS: 87, SG: 80, DH: 70, wins: { SL: 0, GS: 1, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 1, b: 0 } },
-      { name: 'Gino Caviezel', flag: '🇨🇭', age: 33, SL: 66, GS: 85, SG: 83, DH: 74, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Joan Verdú', flag: '🇦🇩', age: 30, SL: 66, GS: 86, SG: 74, DH: 64, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Bryce Bennett', flag: '🇺🇸', age: 33, SL: 54, GS: 62, SG: 81, DH: 87, wins: { SL: 0, GS: 0, SG: 0, DH: 2, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Cameron Alexander', flag: '🇨🇦', age: 28, SL: 56, GS: 66, SG: 84, DH: 88, wins: { SL: 0, GS: 0, SG: 0, DH: 2, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 1 } },
-      { name: 'Miha Hrobat', flag: '🇸🇮', age: 31, SL: 56, GS: 65, SG: 84, DH: 87, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Florian Schieder', flag: '🇮🇹', age: 30, SL: 55, GS: 64, SG: 81, DH: 86, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
-      { name: 'Alexis Monney', flag: '🇨🇭', age: 26, SL: 56, GS: 66, SG: 85, DH: 88, wins: { SL: 0, GS: 0, SG: 0, DH: 1, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 1 } },
-      { name: 'Fredrik Møller', flag: '🇳🇴', age: 25, SL: 60, GS: 74, SG: 86, DH: 82, wins: { SL: 0, GS: 0, SG: 1, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } }
+      { name: 'Clément Noël', flag: '🇫🇷', age: 28, SL: 94, GS: 68, SG: 56, DH: 53, wins: { SL: 14, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 1, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Atle Lie McGrath', flag: '🇳🇴', age: 25, SL: 90, GS: 87, SG: 72, DH: 60, wins: { SL: 3, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 1, b: 0 } },
+      { name: 'Lucas Pinheiro Braathen', flag: '🇧🇷', age: 25, SL: 92, GS: 89, SG: 68, DH: 58, wins: { SL: 3, GS: 2, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 1, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Manuel Feller', flag: '🇦🇹', age: 33, SL: 91, GS: 85, SG: 58, DH: 54, wins: { SL: 6, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 1, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 1, b: 0 } },
+      { name: 'Timon Haugan', flag: '🇳🇴', age: 29, SL: 89, GS: 84, SG: 64, DH: 56, wins: { SL: 3, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Linus Straßer', flag: '🇩🇪', age: 33, SL: 89, GS: 74, SG: 58, DH: 54, wins: { SL: 5, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Alexander Steen Olsen', flag: '🇳🇴', age: 24, SL: 87, GS: 89, SG: 66, DH: 56, wins: { SL: 1, GS: 2, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Filip Zubčić', flag: '🇭🇷', age: 33, SL: 81, GS: 89, SG: 66, DH: 56, wins: { SL: 0, GS: 3, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 1, b: 0 } },
+      { name: 'Žan Kranjec', flag: '🇸🇮', age: 33, SL: 74, GS: 90, SG: 64, DH: 55, wins: { SL: 0, GS: 2, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 1, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Marco Schwarz', flag: '🇦🇹', age: 30, SL: 88, GS: 88, SG: 82, DH: 77, wins: { SL: 2, GS: 1, SG: 0, DH: 0, AC: 3 }, globes: { overall: 0, SL: 1, GS: 0, SG: 0, DH: 0, AC: 1 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 1, s: 2, b: 4 } },
+      { name: 'Alexis Pinturault', flag: '🇫🇷', age: 34, SL: 83, GS: 87, SG: 83, DH: 76, wins: { SL: 3, GS: 18, SG: 1, DH: 0, AC: 10 }, globes: { overall: 1, SL: 0, GS: 1, SG: 0, DH: 0, AC: 4 }, zoi: { g: 0, s: 1, b: 2 }, sp: { g: 3, s: 1, b: 4 } },
+      { name: 'Cyprien Sarrazin', flag: '🇫🇷', age: 31, SL: 58, GS: 72, SG: 89, DH: 93, wins: { SL: 0, GS: 0, SG: 1, DH: 4, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Franjo von Allmen', flag: '🇨🇭', age: 24, SL: 58, GS: 70, SG: 90, DH: 92, wins: { SL: 0, GS: 0, SG: 1, DH: 2, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 2, s: 0, b: 0 } },
+      { name: 'Vincent Kriechmayr', flag: '🇦🇹', age: 34, SL: 58, GS: 72, SG: 91, DH: 91, wins: { SL: 0, GS: 0, SG: 9, DH: 9, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 1, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 2, s: 1, b: 1 } },
+      { name: 'Aleksander Aamodt Kilde', flag: '🇳🇴', age: 33, SL: 60, GS: 74, SG: 91, DH: 92, wins: { SL: 0, GS: 0, SG: 9, DH: 12, AC: 0 }, globes: { overall: 1, SL: 0, GS: 0, SG: 1, DH: 2, AC: 0 }, zoi: { g: 0, s: 1, b: 1 }, sp: { g: 0, s: 2, b: 0 } },
+      { name: 'Dominik Paris', flag: '🇮🇹', age: 36, SL: 55, GS: 64, SG: 87, DH: 90, wins: { SL: 0, GS: 0, SG: 4, DH: 18, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 1, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 1, s: 1, b: 0 } },
+      { name: 'James Crawford', flag: '🇨🇦', age: 28, SL: 62, GS: 74, SG: 88, DH: 89, wins: { SL: 0, GS: 0, SG: 0, DH: 1, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 1 }, sp: { g: 1, s: 0, b: 0 } },
+      { name: 'Raphael Haaser', flag: '🇦🇹', age: 28, SL: 66, GS: 84, SG: 88, DH: 82, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 1, s: 1, b: 0 } },
+      { name: 'Mattia Casse', flag: '🇮🇹', age: 35, SL: 55, GS: 64, SG: 88, DH: 88, wins: { SL: 0, GS: 0, SG: 1, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Stefan Rogentin', flag: '🇨🇭', age: 31, SL: 56, GS: 70, SG: 88, DH: 86, wins: { SL: 0, GS: 0, SG: 1, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Justin Murisier', flag: '🇨🇭', age: 34, SL: 68, GS: 83, SG: 85, DH: 86, wins: { SL: 0, GS: 0, SG: 0, DH: 1, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Nils Allègre', flag: '🇫🇷', age: 32, SL: 56, GS: 68, SG: 87, DH: 86, wins: { SL: 0, GS: 0, SG: 1, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Ryan Cochran-Siegle', flag: '🇺🇸', age: 33, SL: 58, GS: 72, SG: 86, DH: 87, wins: { SL: 0, GS: 0, SG: 1, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 1, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Alex Vinatzer', flag: '🇮🇹', age: 26, SL: 87, GS: 82, SG: 58, DH: 54, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 1 } },
+      { name: 'Daniel Yule', flag: '🇨🇭', age: 33, SL: 87, GS: 66, SG: 55, DH: 52, wins: { SL: 7, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Kristoffer Jakobsen', flag: '🇸🇪', age: 31, SL: 86, GS: 70, SG: 55, DH: 52, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Dave Ryding', flag: '🇬🇧', age: 39, SL: 85, GS: 62, SG: 54, DH: 50, wins: { SL: 1, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Albert Popov', flag: '🇧🇬', age: 28, SL: 86, GS: 72, SG: 55, DH: 52, wins: { SL: 1, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Tanguy Nef', flag: '🇨🇭', age: 29, SL: 85, GS: 70, SG: 55, DH: 52, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Fabio Gstrein', flag: '🇦🇹', age: 28, SL: 85, GS: 72, SG: 56, DH: 53, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Samuel Kolega', flag: '🇭🇷', age: 27, SL: 85, GS: 72, SG: 55, DH: 52, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Istok Rodeš', flag: '🇭🇷', age: 30, SL: 82, GS: 66, SG: 55, DH: 52, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'River Radamus', flag: '🇺🇸', age: 28, SL: 70, GS: 85, SG: 82, DH: 72, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Thomas Tumler', flag: '🇨🇭', age: 36, SL: 66, GS: 87, SG: 80, DH: 68, wins: { SL: 0, GS: 1, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 1, b: 0 } },
+      { name: 'Gino Caviezel', flag: '🇨🇭', age: 33, SL: 64, GS: 85, SG: 83, DH: 72, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Joan Verdú', flag: '🇦🇩', age: 30, SL: 64, GS: 86, SG: 72, DH: 62, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Bryce Bennett', flag: '🇺🇸', age: 33, SL: 54, GS: 60, SG: 81, DH: 87, wins: { SL: 0, GS: 0, SG: 0, DH: 2, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Cameron Alexander', flag: '🇨🇦', age: 28, SL: 55, GS: 64, SG: 84, DH: 88, wins: { SL: 0, GS: 0, SG: 0, DH: 2, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 1 } },
+      { name: 'Miha Hrobat', flag: '🇸🇮', age: 31, SL: 55, GS: 64, SG: 84, DH: 87, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Florian Schieder', flag: '🇮🇹', age: 30, SL: 55, GS: 62, SG: 81, DH: 86, wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } },
+      { name: 'Alexis Monney', flag: '🇨🇭', age: 26, SL: 55, GS: 64, SG: 85, DH: 88, wins: { SL: 0, GS: 0, SG: 0, DH: 1, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 1 } },
+      { name: 'Fredrik Møller', flag: '🇳🇴', age: 25, SL: 58, GS: 72, SG: 86, DH: 82, wins: { SL: 0, GS: 0, SG: 1, DH: 0, AC: 0 }, globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 }, zoi: { g: 0, s: 0, b: 0 }, sp: { g: 0, s: 0, b: 0 } }
     ];
 
-    // Dodatnih 85 muških skijaša Svjetskog kupa (ukupno ~130 aktivnih skijaša da startne liste imaju 65-90 natjecatelja i realistične startne brojeve 30+)
     const EXTRA_ROSTER_NAMES = [
       ['Johannes Strolz', '🇦🇹', 33, 'tech'], ['Stefan Brennsteiner', '🇦🇹', 34, 'tech'], ['Dominik Raschner', '🇦🇹', 31, 'tech'],
       ['Michael Matt', '🇦🇹', 32, 'tech'], ['Adrian Pertl', '🇦🇹', 29, 'tech'], ['Joshua Sturm', '🇦🇹', 24, 'tech'],
@@ -818,22 +860,22 @@
     function buildFullInitialRivals() {
       const list = CORE_RIVALS.map(r => JSON.parse(JSON.stringify(r)));
       EXTRA_ROSTER_NAMES.forEach(([name, flag, age, style]) => {
-        let SL = 58, GS = 60, SG = 58, DH = 56;
+        let SL = 55, GS = 56, SG = 55, DH = 53;
         if (style === 'tech') {
-          SL = 74 + Math.floor(Math.random() * 10);
-          GS = 73 + Math.floor(Math.random() * 10);
-          SG = 56 + Math.floor(Math.random() * 8);
-          DH = 53 + Math.floor(Math.random() * 7);
+          SL = 78 + Math.floor(Math.random() * 8);
+          GS = 76 + Math.floor(Math.random() * 9);
+          SG = 55 + Math.floor(Math.random() * 7);
+          DH = 52 + Math.floor(Math.random() * 6);
         } else if (style === 'speed') {
-          SL = 53 + Math.floor(Math.random() * 7);
-          GS = 60 + Math.floor(Math.random() * 9);
-          SG = 75 + Math.floor(Math.random() * 10);
-          DH = 75 + Math.floor(Math.random() * 10);
+          SL = 52 + Math.floor(Math.random() * 6);
+          GS = 58 + Math.floor(Math.random() * 8);
+          SG = 76 + Math.floor(Math.random() * 9);
+          DH = 76 + Math.floor(Math.random() * 9);
         } else {
-          SL = 70 + Math.floor(Math.random() * 9);
-          GS = 72 + Math.floor(Math.random() * 9);
-          SG = 71 + Math.floor(Math.random() * 9);
-          DH = 70 + Math.floor(Math.random() * 9);
+          SL = 76 + Math.floor(Math.random() * 7);
+          GS = 76 + Math.floor(Math.random() * 7);
+          SG = 76 + Math.floor(Math.random() * 7);
+          DH = 75 + Math.floor(Math.random() * 7);
         }
         list.push({
           name, flag, age, SL, GS, SG, DH,
@@ -846,7 +888,6 @@
       return list;
     }
 
-    // Isključivo muške legende u Hall of Fameu
     const LEGENDS_HOF = [
       { name: 'Ingemar Stenmark', flag: '🇸🇪', wins: { SL: 40, GS: 46, SG: 0, DH: 0, AC: 0 }, globes: { overall: 3, SL: 8, GS: 7, SG: 0, DH: 0, AC: 0 }, zoi: { g: 2, s: 0, b: 1 }, sp: { g: 5, s: 1, b: 1 } },
       { name: 'Marcel Hirscher', flag: '🇦🇹', wins: { SL: 32, GS: 31, SG: 1, DH: 0, AC: 3 }, globes: { overall: 8, SL: 6, GS: 6, SG: 0, DH: 0, AC: 0 }, zoi: { g: 2, s: 1, b: 0 }, sp: { g: 7, s: 4, b: 0 } },
@@ -896,45 +937,56 @@
       return base;
     }
 
-    // Default kalendar: 35 utrka SK (8 SL, 8 GS, 8 DH, 7 SG, 4 AC) + 5 ZOI/SP u godinama velikih natjecanja
+    // Pragovi po disciplini tako da specijalisti voze samo svoje discipline (Odermatt NE vozi SL/AC, Noël samo SL, Paris samo DH/SG)
+    function pickRivalDisciplines(r) {
+      const ac = calcAC(r.SL, r.DH);
+      return {
+        SL: r.SL >= 78,
+        GS: r.GS >= 76,
+        SG: r.SG >= 76,
+        DH: r.DH >= 76,
+        AC: r.SL >= 76 && r.DH >= 74 && ac >= 76
+      };
+    }
+
     function buildDefaultCalendar(seasonStartYear) {
       const endYear = seasonStartYear + 1;
       const races = [
-        { venue: 'Sölden', flag: '🇦🇹', disc: 'GS', major: null },
-        { venue: 'Levi', flag: '🇫🇮', disc: 'SL', major: null },
-        { venue: 'Gurgl', flag: '🇦🇹', disc: 'SL', major: null },
-        { venue: 'Beaver Creek', flag: '🇺🇸', disc: 'DH', major: null },
-        { venue: 'Beaver Creek', flag: '🇺🇸', disc: 'SG', major: null },
-        { venue: 'Beaver Creek', flag: '🇺🇸', disc: 'GS', major: null },
-        { venue: 'Val d\'Isère', flag: '🇫🇷', disc: 'GS', major: null },
-        { venue: 'Val d\'Isère', flag: '🇫🇷', disc: 'SL', major: null },
-        { venue: 'Val Gardena', flag: '🇮🇹', disc: 'SG', major: null },
-        { venue: 'Val Gardena', flag: '🇮🇹', disc: 'DH', major: null },
-        { venue: 'Alta Badia', flag: '🇮🇹', disc: 'SL', major: null },
-        { venue: 'Bormio', flag: '🇮🇹', disc: 'DH', major: null },
-        { venue: 'Bormio', flag: '🇮🇹', disc: 'SG', major: null },
-        { venue: 'Bormio', flag: '🇮🇹', disc: 'AC', major: null },
-        { venue: 'Madonna di Campiglio', flag: '🇮🇹', disc: 'SL', major: null },
-        { venue: 'Adelboden', flag: '🇨🇭', disc: 'GS', major: null },
-        { venue: 'Adelboden', flag: '🇨🇭', disc: 'SL', major: null },
-        { venue: 'Wengen', flag: '🇨🇭', disc: 'SG', major: null },
-        { venue: 'Wengen', flag: '🇨🇭', disc: 'DH', major: null },
-        { venue: 'Wengen', flag: '🇨🇭', disc: 'AC', major: null },
-        { venue: 'Kitzbühel', flag: '🇦🇹', disc: 'DH', major: null },
-        { venue: 'Kitzbühel', flag: '🇦🇹', disc: 'SG', major: null },
-        { venue: 'Kitzbühel', flag: '🇦🇹', disc: 'AC', major: null },
-        { venue: 'Schladming', flag: '🇦🇹', disc: 'GS', major: null },
-        { venue: 'Schladming', flag: '🇦🇹', disc: 'SL', major: null },
-        { venue: 'Garmisch-Partenkirchen', flag: '🇩🇪', disc: 'DH', major: null },
-        { venue: 'Chamonix', flag: '🇫🇷', disc: 'AC', major: null },
-        { venue: 'Kvitfjell', flag: '🇳🇴', disc: 'DH', major: null },
-        { venue: 'Kvitfjell', flag: '🇳🇴', disc: 'SG', major: null },
-        { venue: 'Kranjska Gora', flag: '🇸🇮', disc: 'GS', major: null },
-        { venue: 'Kranjska Gora', flag: '🇸🇮', disc: 'SL', major: null },
-        { venue: 'Sun Valley (Finale)', flag: '🇺🇸', disc: 'DH', major: null },
-        { venue: 'Sun Valley (Finale)', flag: '🇺🇸', disc: 'SG', major: null },
-        { venue: 'Sun Valley (Finale)', flag: '🇺🇸', disc: 'GS', major: null },
-        { venue: 'Sun Valley (Finale)', flag: '🇺🇸', disc: 'SL', major: null }
+        { venue: 'Sölden', flag: '🇦🇹', disc: 'GS', major: null, isFinale: false },
+        { venue: 'Levi', flag: '🇫🇮', disc: 'SL', major: null, isFinale: false },
+        { venue: 'Gurgl', flag: '🇦🇹', disc: 'SL', major: null, isFinale: false },
+        { venue: 'Beaver Creek', flag: '🇺🇸', disc: 'DH', major: null, isFinale: false },
+        { venue: 'Beaver Creek', flag: '🇺🇸', disc: 'SG', major: null, isFinale: false },
+        { venue: 'Beaver Creek', flag: '🇺🇸', disc: 'GS', major: null, isFinale: false },
+        { venue: 'Val d\'Isère', flag: '🇫🇷', disc: 'GS', major: null, isFinale: false },
+        { venue: 'Val d\'Isère', flag: '🇫🇷', disc: 'SL', major: null, isFinale: false },
+        { venue: 'Val Gardena', flag: '🇮🇹', disc: 'SG', major: null, isFinale: false },
+        { venue: 'Val Gardena', flag: '🇮🇹', disc: 'DH', major: null, isFinale: false },
+        { venue: 'Alta Badia', flag: '🇮🇹', disc: 'SL', major: null, isFinale: false },
+        { venue: 'Bormio', flag: '🇮🇹', disc: 'DH', major: null, isFinale: false },
+        { venue: 'Bormio', flag: '🇮🇹', disc: 'SG', major: null, isFinale: false },
+        { venue: 'Bormio', flag: '🇮🇹', disc: 'AC', major: null, isFinale: false },
+        { venue: 'Madonna di Campiglio', flag: '🇮🇹', disc: 'SL', major: null, isFinale: false },
+        { venue: 'Adelboden', flag: '🇨🇭', disc: 'GS', major: null, isFinale: false },
+        { venue: 'Adelboden', flag: '🇨🇭', disc: 'SL', major: null, isFinale: false },
+        { venue: 'Wengen', flag: '🇨🇭', disc: 'SG', major: null, isFinale: false },
+        { venue: 'Wengen', flag: '🇨🇭', disc: 'DH', major: null, isFinale: false },
+        { venue: 'Wengen', flag: '🇨🇭', disc: 'AC', major: null, isFinale: false },
+        { venue: 'Kitzbühel', flag: '🇦🇹', disc: 'DH', major: null, isFinale: false },
+        { venue: 'Kitzbühel', flag: '🇦🇹', disc: 'SG', major: null, isFinale: false },
+        { venue: 'Kitzbühel', flag: '🇦🇹', disc: 'AC', major: null, isFinale: false },
+        { venue: 'Schladming', flag: '🇦🇹', disc: 'GS', major: null, isFinale: false },
+        { venue: 'Schladming', flag: '🇦🇹', disc: 'SL', major: null, isFinale: false },
+        { venue: 'Garmisch-Partenkirchen', flag: '🇩🇪', disc: 'DH', major: null, isFinale: false },
+        { venue: 'Chamonix', flag: '🇫🇷', disc: 'AC', major: null, isFinale: false },
+        { venue: 'Kvitfjell', flag: '🇳🇴', disc: 'DH', major: null, isFinale: false },
+        { venue: 'Kvitfjell', flag: '🇳🇴', disc: 'SG', major: null, isFinale: false },
+        { venue: 'Kranjska Gora', flag: '🇸🇮', disc: 'GS', major: null, isFinale: false },
+        { venue: 'Kranjska Gora', flag: '🇸🇮', disc: 'SL', major: null, isFinale: false },
+        { venue: 'Sun Valley (Finale)', flag: '🇺🇸', disc: 'DH', major: null, isFinale: true },
+        { venue: 'Sun Valley (Finale)', flag: '🇺🇸', disc: 'SG', major: null, isFinale: true },
+        { venue: 'Sun Valley (Finale)', flag: '🇺🇸', disc: 'GS', major: null, isFinale: true },
+        { venue: 'Sun Valley (Finale)', flag: '🇺🇸', disc: 'SL', major: null, isFinale: true }
       ];
 
       const maj = MAJOR_EVENTS[endYear];
@@ -943,7 +995,8 @@
           venue: maj.host,
           flag: maj.flag,
           disc: d,
-          major: maj.type
+          major: maj.type,
+          isFinale: false
         }));
         races.splice(23, 0, ...majorRaces);
       }
@@ -956,13 +1009,14 @@
       }));
     }
 
-    // Random kalendar: točno 35 utrka SK (8 SL, 8 GS, 8 DH, 7 SG, 4 AC) + 5 ZOI/SP
+    // Random kalendar: točno 35 utrka SK (8 SL, 8 GS, 8 DH, 7 SG, 4 AC) + sva 4 Finala na ISTOM skijalištu domaćinu + 5 ZOI/SP
     function buildRandomCalendar(seasonStartYear) {
       const endYear = seasonStartYear + 1;
-      const quotas = { SL: 8, GS: 8, DH: 8, SG: 7, AC: 4 };
+      // 31 regularna utrka + 4 utrke Finala (1 DH, 1 SG, 1 GS, 1 SL) = točno 35 SK utrka
+      const regularQuotas = { SL: 7, GS: 7, DH: 7, SG: 6, AC: 4 };
       const picked = [];
 
-      Object.entries(quotas).forEach(([disc, count]) => {
+      Object.entries(regularQuotas).forEach(([disc, count]) => {
         const pool = [...VENUES_POOL[disc]].sort(() => Math.random() - 0.5);
         for (let i = 0; i < count; i++) {
           const item = pool[i % pool.length];
@@ -970,18 +1024,9 @@
             venue: item.venue,
             flag: item.flag,
             disc,
-            major: null
+            major: null,
+            isFinale: false
           });
-        }
-      });
-
-      // Odvoji 4 utrke za Finale na kraju sezone (1 DH, 1 SG, 1 GS, 1 SL)
-      const finals = [];
-      ['DH', 'SG', 'GS', 'SL'].forEach(d => {
-        const idx = picked.findIndex(r => r.disc === d);
-        if (idx !== -1) {
-          const f = picked.splice(idx, 1)[0];
-          finals.push({ ...f, venue: `${f.venue} (Finale)` });
         }
       });
 
@@ -993,10 +1038,21 @@
           venue: maj.host,
           flag: maj.flag,
           disc: d,
-          major: maj.type
+          major: maj.type,
+          isFinale: false
         }));
         picked.splice(21, 0, ...majorRaces);
       }
+
+      // Odaberi JEDNO skijalište domaćina Finala za sve 4 završne utrke
+      const host = FINALS_VENUES[Math.floor(Math.random() * FINALS_VENUES.length)];
+      const finals = ['DH', 'SG', 'GS', 'SL'].map(d => ({
+        venue: `${host.venue} (Finale)`,
+        flag: host.flag,
+        disc: d,
+        major: null,
+        isFinale: true
+      }));
 
       const full = [...picked, ...finals];
       return full.map((r, i) => ({
@@ -1007,34 +1063,26 @@
       }));
     }
 
-    function pickRivalDisciplines(r) {
-      const ac = calcAC(r.SL, r.DH);
-      return {
-        SL: r.SL >= 68,
-        GS: r.GS >= 68,
-        SG: r.SG >= 68,
-        DH: r.DH >= 68,
-        AC: ac >= 68
-      };
-    }
-
     function createInitialState(name, countryObj, stats) {
       const fullRivals = buildFullInitialRivals();
-      const rivals = fullRivals.map((r, idx) => ({
-        id: 'r_' + idx,
-        ...r,
-        pts: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
-        wcsl: {
-          SL: Math.max(15, (r.SL - 55) * 14),
-          GS: Math.max(15, (r.GS - 55) * 14),
-          SG: Math.max(15, (r.SG - 55) * 14),
-          DH: Math.max(15, (r.DH - 55) * 14),
-          AC: Math.max(10, (calcAC(r.SL, r.DH) - 55) * 10)
-        },
-        seasonWins: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
-        activeDiscs: pickRivalDisciplines(r),
-        retired: false
-      }));
+      const rivals = fullRivals.map((r, idx) => {
+        const activeDiscs = pickRivalDisciplines(r);
+        return {
+          id: 'r_' + idx,
+          ...r,
+          pts: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+          wcsl: {
+            SL: activeDiscs.SL ? (r.SL - 55) * 14 : 0,
+            GS: activeDiscs.GS ? (r.GS - 55) * 14 : 0,
+            SG: activeDiscs.SG ? (r.SG - 55) * 14 : 0,
+            DH: activeDiscs.DH ? (r.DH - 55) * 14 : 0,
+            AC: activeDiscs.AC ? (calcAC(r.SL, r.DH) - 55) * 10 : 0
+          },
+          seasonWins: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
+          activeDiscs,
+          retired: false
+        };
+      });
 
       return {
         seasonYear: 2025,
@@ -1050,6 +1098,7 @@
           GS: stats.GS,
           SG: stats.SG,
           DH: stats.DH,
+          trainingPts: 0,
           active: { SL: true, GS: true, SG: true, DH: true, AC: true },
           sponsor: null,
           pts: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
@@ -1058,6 +1107,7 @@
           wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
           podiums: { p1: 0, p2: 0, p3: 0 },
           racesStarts: 0,
+          seasonStarts: 0,
           careerBest: { SL: null, GS: null, SG: null, DH: null, AC: null },
           firstWinInfo: null,
           firstPodiumInfo: null,
@@ -1089,6 +1139,8 @@
           if (!state.player.globeYears) state.player.globeYears = { overall: [], SL: [], GS: [], SG: [], DH: [], AC: [] };
           if (!state.player.seasonHistory) state.player.seasonHistory = [];
           if (typeof state.player.racesStarts !== 'number') state.player.racesStarts = 0;
+          if (typeof state.player.seasonStarts !== 'number') state.player.seasonStarts = 0;
+          if (typeof state.player.trainingPts !== 'number') state.player.trainingPts = 0;
           state.rivals.forEach(r => {
             if (!r.seasonWins) r.seasonWins = { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 };
           });
@@ -1143,7 +1195,18 @@
       render();
     }
 
-    // Otvaranje profila bilo kojeg skijaša na klik
+    function spendTrainingPoint(disc) {
+      if (state.retired || state.player.trainingPts <= 0) return;
+      if (state.player[disc] >= 97) {
+        alert('Dostigao si maksimalnu ocjenu (97) u ovoj disciplini!');
+        return;
+      }
+      state.player[disc] += 1;
+      state.player.trainingPts -= 1;
+      saveState();
+      render();
+    }
+
     function openSkierProfile(skierIdOrName) {
       let person = null;
       let isPlayer = false;
@@ -1217,13 +1280,43 @@
       document.getElementById('skierProfileModal').classList.add('hidden');
     }
 
+    // Provjera ima li igrač pravo nastupa na određenoj utrci (uzimajući u obzir aktivnu disciplinu, Top 25 na Finalu i nacionalnu kvotu od 4 na ZOI/SP)
+    function canPlayerEnterRace(race) {
+      if (state.retired) return false;
+      const disc = race.disc;
+      if (!state.player.active[disc]) return false;
+
+      if (race.isFinale) {
+        const discStanding = buildStandingsList(disc);
+        const top25Ids = new Set(discStanding.slice(0, 25).filter(x => x.pts > 0).map(x => x.id));
+        const has500Overall = state.player.pts.overall >= 500;
+        return top25Ids.has('player') || has500Overall;
+      }
+
+      if (race.major) {
+        // FIS nacionalna kvota: najviše 4 skijaša iste zastave po disciplini
+        const compatriots = state.rivals
+          .filter(r => !r.retired && r.flag === state.player.flag && r.activeDiscs[disc])
+          .map(r => ({
+            id: r.id,
+            score: (r.pts[disc] || 0) * 10 + (r.wcsl[disc] || 0) + getEffectiveStat(r, disc, false)
+          }));
+        const myScore = (state.player.pts[disc] || 0) * 10 + (state.player.wcsl[disc] || 0) + getEffectiveStat(state.player, disc, true);
+        const allFlag = [...compatriots, { id: 'player', score: myScore }].sort((a, b) => b.score - a.score);
+        const myNationRank = allFlag.findIndex(x => x.id === 'player');
+        return myNationRank !== -1 && myNationRank < 4;
+      }
+
+      return true;
+    }
+
     function getNextRace() {
       return state.calendar.find(r => !r.done) || null;
     }
 
     function getNextPlayerRace() {
       if (state.retired) return getNextRace();
-      return state.calendar.find(r => !r.done && state.player.active[r.disc]) || null;
+      return state.calendar.find(r => !r.done && canPlayerEnterRace(r)) || null;
     }
 
     function toggleDiscipline(disc) {
@@ -1247,7 +1340,6 @@
       render();
     }
 
-    // Sustav opterećenja i forme ovisno o broju aktivnih disciplina (1..5)
     function getWorkloadModifier(activeCount, progressRatio) {
       if (activeCount === 1) {
         return { ratingMod: +1.6, dnfChance: 0.045, label: 'Perfekcija i potpuni fokus (+forma, minimalan rizik)' };
@@ -1269,13 +1361,14 @@
 
     function simulateSingleRace(race, raceIndex, totalRaces) {
       const disc = race.disc;
+      const isFinale = Boolean(race.isFinale || race.venue.includes('(Finale)'));
       const progressRatio = totalRaces > 1 ? raceIndex / (totalRaces - 1) : 0;
-      const starters = [];
+      let starters = [];
 
+      // 1. Prikupi kandidate
       state.rivals.forEach(r => {
         if (r.retired) return;
-        // Na velikim natjecanjima (SP/ZOI) nastupa uži izbor do ~65 najboljih, u SK svi koji voze disciplinu (~65-90)
-        if (!r.activeDiscs[disc] && !race.major) return;
+        if (!r.activeDiscs[disc]) return;
         const rActiveCount = DISCS.filter(d => r.activeDiscs[d]).length || 2;
         const mod = getWorkloadModifier(rActiveCount, progressRatio);
         starters.push({
@@ -1283,6 +1376,8 @@
           name: r.name,
           flag: r.flag,
           isPlayer: false,
+          seasonPts: r.pts[disc] || 0,
+          overallPts: r.pts.overall || 0,
           wcsl: r.wcsl[disc] || 0,
           rating: getEffectiveStat(r, disc, false) + mod.ratingMod,
           dnfChance: mod.dnfChance
@@ -1297,13 +1392,34 @@
           name: state.player.name,
           flag: state.player.flag,
           isPlayer: true,
+          seasonPts: state.player.pts[disc] || 0,
+          overallPts: state.player.pts.overall || 0,
           wcsl: state.player.wcsl[disc] || 0,
           rating: getEffectiveStat(state.player, disc, true) + pMod.ratingMod,
           dnfChance: pMod.dnfChance
         });
       }
 
-      // Sortiranje po WCSL bodovima određuje Bib: kad imaš 0 WCSL bodova u prvoj sezoni, krećeš s Bib #60+
+      // 2. Primijeni posebna FIS pravila za Finale (Top 25 u disciplini + 500+ ukupno) ili ZOI/SP (max 4 po državi)
+      if (isFinale) {
+        const byDiscPts = [...starters].sort((a, b) => b.seasonPts - a.seasonPts || b.wcsl - a.wcsl);
+        const top25Ids = new Set(byDiscPts.slice(0, 25).filter(x => x.seasonPts > 0).map(x => x.id));
+        starters = starters.filter(s => top25Ids.has(s.id) || s.overallPts >= 500);
+      } else if (race.major) {
+        const byNation = {};
+        starters.forEach(s => {
+          if (!byNation[s.flag]) byNation[s.flag] = [];
+          byNation[s.flag].push(s);
+        });
+        const qualified = [];
+        Object.values(byNation).forEach(group => {
+          group.sort((a, b) => (b.seasonPts * 10 + b.wcsl + b.rating) - (a.seasonPts * 10 + a.wcsl + a.rating));
+          qualified.push(...group.slice(0, 4));
+        });
+        starters = qualified;
+      }
+
+      // 3. Startni brojevi (Bib) po WCSL bodovima u disciplini
       starters.sort((a, b) => b.wcsl - a.wcsl || b.rating - a.rating);
       starters.forEach((s, idx) => {
         s.bib = idx + 1;
@@ -1331,11 +1447,12 @@
 
       finished.sort((a, b) => a.time - b.time);
       const leaderTime = finished.length ? finished[0].time : baseTime;
+      const maxScoringPos = isFinale ? 15 : 30;
 
       finished.forEach((f, idx) => {
         f.rank = idx + 1;
         f.gap = idx === 0 ? '0.00' : '+' + (f.time - leaderTime).toFixed(2);
-        if (!race.major && idx < 30) {
+        if (!race.major && idx < maxScoringPos) {
           f.pts = WC_POINTS[idx];
         }
       });
@@ -1345,6 +1462,7 @@
       allResults.forEach(res => {
         if (res.isPlayer) {
           state.player.racesStarts += 1;
+          state.player.seasonStarts += 1;
           if (!res.dnf && res.rank) {
             if (!state.player.careerBest[disc] || res.rank < state.player.careerBest[disc]) {
               state.player.careerBest[disc] = res.rank;
@@ -1423,16 +1541,17 @@
       state.lastRaceId = race.id;
     }
 
-    // Glavni gumb "Vozi": automatski preskače isključene discipline (NE) i vozi prvu sljedeću aktivnu utrku
+    // Glavni gumb "Vozi": automatski preskače utrke u kojima igrač ne nastupa (NE disciplina, izvan kvote 4 na ZOI/SP ili izvan Top 25 na Finalu)
     function driveNextMyRace() {
       const total = state.calendar.length;
       while (true) {
         const idx = state.calendar.findIndex(r => !r.done);
         if (idx === -1) break;
         const race = state.calendar[idx];
+        const playerIn = canPlayerEnterRace(race);
         simulateSingleRace(race, idx, total);
 
-        if (state.retired || state.player.active[race.disc]) {
+        if (state.retired || playerIn) {
           break;
         }
       }
@@ -1515,20 +1634,26 @@
       state.seasonYear += 1;
       if (!state.retired) {
         state.player.age += 1;
-        DISCS.slice(0, 4).forEach(d => {
-          if (!state.player.active[d]) return;
-          if (state.player.age <= 24) {
-            state.player[d] = Math.min(95, state.player[d] + Math.floor(Math.random() * 4) + 2);
-          } else if (state.player.age <= 29) {
-            state.player[d] = Math.min(96, state.player[d] + Math.floor(Math.random() * 3) + 1);
-          } else if (state.player.age >= 33) {
-            state.player[d] = Math.max(60, state.player[d] - Math.floor(Math.random() * 2));
-          }
-        });
+        // Dodijeli bodove za trening koje igrač sam raspoređuje (ovisno o dobi i broju nastupa)
+        let earnedTP = 0;
+        if (state.player.seasonStarts >= 5) {
+          if (state.player.age <= 22) earnedTP = 6;
+          else if (state.player.age <= 26) earnedTP = 4;
+          else if (state.player.age <= 30) earnedTP = 2;
+          else if (state.player.age <= 33) earnedTP = 1;
+        }
+        state.player.trainingPts += earnedTP;
+
+        if (state.player.age >= 35) {
+          DISCS.slice(0, 4).forEach(d => {
+            if (Math.random() < 0.5) state.player[d] = Math.max(60, state.player[d] - 1);
+          });
+        }
       }
 
       state.player.pts = { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 };
       state.player.seasonWins = { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 };
+      state.player.seasonStarts = 0;
 
       state.rivals.forEach(r => {
         r.age += 1;
@@ -1552,20 +1677,27 @@
             name: `${fn} ${ln}`,
             flag: c.flag,
             age: 19 + Math.floor(Math.random() * 3),
-            SL: 72 + Math.floor(Math.random() * 14),
-            GS: 72 + Math.floor(Math.random() * 14),
-            SG: 68 + Math.floor(Math.random() * 14),
-            DH: 68 + Math.floor(Math.random() * 14),
+            SL: 74 + Math.floor(Math.random() * 12),
+            GS: 74 + Math.floor(Math.random() * 12),
+            SG: 70 + Math.floor(Math.random() * 12),
+            DH: 70 + Math.floor(Math.random() * 12),
             wins: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
             globes: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
             zoi: { g: 0, s: 0, b: 0 },
             sp: { g: 0, s: 0, b: 0 },
             pts: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
-            wcsl: { SL: 120, GS: 120, SG: 100, DH: 100, AC: 80 },
+            wcsl: { SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
             seasonWins: { overall: 0, SL: 0, GS: 0, SG: 0, DH: 0, AC: 0 },
             retired: false
           };
           nr.activeDiscs = pickRivalDisciplines(nr);
+          nr.wcsl = {
+            SL: nr.activeDiscs.SL ? 100 : 0,
+            GS: nr.activeDiscs.GS ? 100 : 0,
+            SG: nr.activeDiscs.SG ? 85 : 0,
+            DH: nr.activeDiscs.DH ? 85 : 0,
+            AC: nr.activeDiscs.AC ? 60 : 0
+          };
           state.rivals.push(nr);
         });
       }
@@ -1723,7 +1855,7 @@
       } else if (nextMy) {
         statusTxt = `Sljedeće: ${nextMy.venue} (${nextMy.disc})`;
       } else {
-        statusTxt = 'Sve tvoje utrke u sezoni su odvožene!';
+        statusTxt = 'Nemaš više kvalificiranih utrka u ovoj sezoni';
       }
 
       const roleTxt = state.retired ? `Umirovljen (${state.retiredAge} god.)` : `${state.player.age} god.`;
@@ -1754,17 +1886,26 @@
       const progRatio = state.calendar.length ? doneRaces / state.calendar.length : 0;
       const wl = getWorkloadModifier(activeCount, progRatio);
 
+      const tpBannerHtml = (!state.retired && p.trainingPts > 0) ? `
+        <div class="tp-banner">
+          💪 Imaš <strong>${p.trainingPts}</strong> raspoloživih bodova za trening! Rasporedi ih klikom na <strong>+1</strong> pored željenih disciplina:
+        </div>
+      ` : '';
+
       const statBarsHtml = DISCS.map(d => {
         const base = d === 'AC' ? calcAC(p.SL, p.DH) : p[d];
         const bonus = sp ? (sp.bonus[d] || 0) : 0;
         const eff = base + bonus;
         const bonusTxt = bonus > 0 ? `<span style="color:#10b981"> (${base}+${bonus})</span>` : '';
+        const plusBtn = (!state.retired && d !== 'AC' && p.trainingPts > 0)
+          ? `<button class="plus-btn" onclick="spendTrainingPoint('${d}')">+1</button>`
+          : '';
         const label = d === 'AC' ? 'AC — Kombinacija <span class="muted">(auto SL+DH)</span>' : `${d} — ${DISC_NAMES[d]}`;
         return `
           <div class="stat-row">
             <div class="stat-header">
               <span>${label}</span>
-              <span>${eff}${bonusTxt}</span>
+              <span>${eff}${bonusTxt}${plusBtn}</span>
             </div>
             <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, eff)}%"></div></div>
           </div>
@@ -1823,6 +1964,7 @@
             <span>${p.flag} ${p.name}</span>
             <span class="badge">${state.retired ? 'U mirovini' : p.age + ' god.'}</span>
           </div>
+          ${tpBannerHtml}
           ${statBarsHtml}
           ${pbHtml}
           ${!state.retired ? `
@@ -1942,7 +2084,7 @@
           </div>
 
           <div class="wiki-h">🌍 Nastupi i plasmani na ZOI i SP</div>
-          ${p.majorHistory.length === 0 ? `<p class="muted">Još nema nastupa na ZOI ili Svjetskom prvenstvu.</p>` : `
+          ${p.majorHistory.length === 0 ? `<p class="muted">Još nema nastupa na ZOI ili Svjetskom prvenstvu (potrebno je ući u kvotu 4 najbolja skijaša svoje države).</p>` : `
             <table>
               <thead>
                 <tr>
@@ -2214,13 +2356,14 @@
 
       const raceIndex = state.calendar.findIndex(r => r.id === lastRace.id) + 1;
       const majorBadge = lastRace.major ? `<span class="badge badge-${lastRace.major.toLowerCase()}">${lastRace.major}</span>` : '';
+      const finaleBadge = (lastRace.isFinale || lastRace.venue.includes('(Finale)')) ? `<span class="badge badge-fin">Top 25 / Top 15 bod.</span>` : '';
 
       return `
         <div class="card">${actionBtnHtml}</div>
         ${meBannerHtml}
         <div class="card">
           <div class="card-title">
-            <span>${lastRace.flag} ${lastRace.venue} — <span class="badge">${DISC_NAMES[lastRace.disc]}</span> ${majorBadge} <span class="muted">(${raceIndex}/${state.calendar.length})</span></span>
+            <span>${lastRace.flag} ${lastRace.venue} — <span class="badge">${DISC_NAMES[lastRace.disc]}</span> ${majorBadge} ${finaleBadge} <span class="muted">(${raceIndex}/${state.calendar.length})</span></span>
             <span class="muted">${lastRace.results.startersCount} skijaša</span>
           </div>
           <table>
