@@ -1,5 +1,4 @@
-
-const CACHE_NAME = 'fis-wc-career-v9';
+const CACHE_NAME = 'fis-wc-career-v10';
 const ASSETS = [
   './',
   './index.html',
