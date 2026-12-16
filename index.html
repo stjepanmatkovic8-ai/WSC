@@ -2753,7 +2753,7 @@
       `;
     }
 
-    function renderCalendarTab() {
+     function renderCalendarTab() {
       const anyDone = state.calendar.some(r => r.done);
       const nextIdx = state.calendar.findIndex(r => !r.done);
       const endYear = String(state.seasonYear + 1).slice(-2);
@@ -2764,6 +2764,17 @@
         else counts[r.disc] += 1;
       });
 
+      const seasonBest = { SL: null, GS: null, SG: null, DH: null };
+      state.calendar.forEach(r => {
+        if (!r.done || !r.results || !r.results.rows) return;
+        const me = r.results.rows.find(x => x.isPlayer);
+        if (!me || me.dnf || !me.rank) return;
+        const cur = seasonBest[r.disc];
+        if (!cur || me.rank <= cur.rank) {
+          seasonBest[r.disc] = { rank: me.rank, venue: r.venue.replace(' (Finale)', '') };
+        }
+      });
+
       return `
         <div class="card">
           <div class="card-title"><span>📅 Kalendar sezone ${state.seasonYear}/${endYear}</span></div>
@@ -2771,6 +2782,19 @@
             SK utrke (${state.calendar.length - counts.major}): <strong>${counts.SL} SL • ${counts.GS} GS • ${counts.DH} DH • ${counts.SG} SG</strong>
             ${counts.major > 0 ? ` + <strong>${counts.major} utrke velikog natjecanja</strong>` : ''}
           </p>
+          ${!state.retired ? `
+            <div class="muted" style="font-weight:700;margin-bottom:5px">🏅 Najbolji plasman ove sezone:</div>
+            <div class="pb-grid">
+              ${DISCS.map(d => `
+                <div class="pb-box">
+                  <span>${d}</span>
+                  <strong>${seasonBest[d] ? seasonBest[d].rank + '. mj.' : '—'}</strong>
+                  <span style="font-size:10px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${seasonBest[d] ? seasonBest[d].venue : ''}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
           ${!anyDone ? `
             <div class="btn-row" style="margin-bottom:8px">
               <button class="btn" onclick="applyCalendarMode('default')">📅 Default kalendar</button>
