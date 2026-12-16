@@ -1944,6 +1944,25 @@
       document.getElementById('newCareerModal').classList.add('hidden');
     }
 
+       function applySkierArchetype(type) {
+      if (type === 'tech') {
+        document.getElementById('statSL').value = 72;
+        document.getElementById('statGS').value = 71;
+        document.getElementById('statSG').value = 58;
+        document.getElementById('statDH').value = 57;
+      } else if (type === 'speed') {
+        document.getElementById('statSL').value = 57;
+        document.getElementById('statGS').value = 59;
+        document.getElementById('statSG').value = 71;
+        document.getElementById('statDH').value = 72;
+      } else {
+        document.getElementById('statSL').value = 66;
+        document.getElementById('statGS').value = 66;
+        document.getElementById('statSG').value = 65;
+        document.getElementById('statDH').value = 65;
+      }
+    }
+
     function randomizeNewSkier() {
       const c = RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)];
       const fn = c.first[Math.floor(Math.random() * c.first.length)];
