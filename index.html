@@ -644,6 +644,14 @@
         <label>Ime i prezime skijaša</label>
         <input type="text" id="newSkierName" value="Marko Novak" />
       </div>
+            <div class="form-group">
+        <label>Tip skijaša (brzi odabir)</label>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+          <button type="button" class="btn btn-secondary" style="padding:8px 4px;font-size:12px" onclick="applySkierArchetype('tech')">🎯 Tehničar</button>
+          <button type="button" class="btn btn-secondary" style="padding:8px 4px;font-size:12px" onclick="applySkierArchetype('speed')">⚡ Brzinac</button>
+          <button type="button" class="btn btn-secondary" style="padding:8px 4px;font-size:12px" onclick="applySkierArchetype('all')">⚖️ All-rounder</button>
+        </div>
+      </div>
       <div class="form-group">
         <label>Država</label>
         <select id="newSkierCountry"></select>
